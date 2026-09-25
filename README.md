@@ -284,7 +284,11 @@ errors are caught by an error boundary instead of blanking the page. Bots:
 `smart` (default, `sim/bot.mjs`) is a fair one-turn evaluator that only uses
 what a player sees under Open Team Sheets. It estimates every move with a
 compact Gen 9 damage formula (stats, items, abilities, weather, terrain,
-screens, spread), values KOs and speed order, scores both of its actions
+screens, spread), values KOs and speed order (Trick Room, Tailwind, priority,
+Scarf, paralysis, weather and terrain speed abilities, and Unburden: once a
+Sneasler's Seed, Focus Sash or White Herb is used up or its item is knocked
+off, stolen or Tricked away, it moves at double Speed until it switches out
+or gets an item back, on either side of the field), scores both of its actions
 jointly (no overkill on one target, no Earthquake into its own non-immune
 partner, Helping Hand / Follow Me / Fake Out synergy), predicts the damage it
 takes back this turn and uses Protect with the real consecutive-use odds
@@ -303,7 +307,10 @@ an old sidecar plays random moves for a bot id it does not recognise. `npm test`
 protocol reducer and the bot's decisions (the bot and engine tests need
 `npm install`); `npm run smoke` (both servers up) plays a bot-vs-bot battle
 through the HTTP API end to end. State is reduced from p1's protocol stream,
-so the UI never sees more than a real player would.
+so the UI never sees more than a real player would; the reducer tells an
+item lost since the switch-in (`itemLost`, which Unburden needs) from one not
+yet revealed, including Magician steals and Symbiosis hand-offs, which the
+engine reports without the usual item lines.
 
 **Regulation M-C in the simulator.** The engine build (July 2026) has no
 M-C format, so the sidecar exposes a provisional one,
@@ -326,7 +333,10 @@ out), and the M-C move changes (Slash 80 BP, Meteor Assault 170, Snipe Shot
 ally), plus any `ability_overrides.json` choice for a still-unannounced form.
 `sim/engine.test.mjs` validates a release team in the provisional format,
 checks every patched value, and plays a doubles turn with Psychic Surge, a
-Psychic Seed and an Air Balloon. A mega set's paste names the mega's ability;
+Psychic Seed and an Air Balloon, plus a battle in which Psychic Surge pops an
+Unburden Sneasler's Seed (double Speed, ahead of a 200-Speed Aerodactyl, until
+it switches out), checking that the reducer and the bot's speed agree with the
+engine. A mega set's paste names the mega's ability;
 the sidecar gives the base form one of its own abilities until it Mega
 Evolves (Intimidate Staraptor → Contrary Mega Staraptor), as in the game. The
 champions mod also tags the opponent's HP with a bar-colour letter at exactly

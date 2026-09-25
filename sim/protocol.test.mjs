@@ -138,6 +138,60 @@ test('protect streaks, move attempts and revealed moves are tracked', () => {
   assert.equal(gambit().moveActions, 1);
 });
 
+test('a consumed or removed item is flagged (Unburden) until the holder switches out', () => {
+  const st = newState({ id: 'x', format: 'f', bot: 'smart', p1Name: 'You', p2Name: 'Bot' });
+  const run = (...lines) => lines.forEach((l) => applyLine(st, l));
+  const snea = () => st.sides.p2.active[1];
+  run('|switch|p1a: Indeedee|Indeedee-F, L50, F|145/145', '|switch|p1b: Aegislash|Aegislash, L50, M|167/167',
+      '|switch|p2a: Incineroar|Incineroar, L50, M|100/100', '|switch|p2b: Sneasler|Sneasler, L50, M|100/100');
+  assert.deepEqual([snea().item, snea().itemLost], [undefined, false], 'an unrevealed item is not a lost one');
+  // Psychic Surge pops the Seed as the leads come in (the engine's lines).
+  run('|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee',
+      '|-enditem|p2b: Sneasler|Psychic Seed', '|-boost|p2b: Sneasler|spd|1|[from] item: Psychic Seed', '|turn|1');
+  assert.deepEqual([snea().item, snea().itemLost], ['', true]);
+  assert.equal(st.sides.p2.known.Sneasler.item, '', 'remembered as gone');
+  // Gaining an item (Trick) ends the boost; losing that one (Knock Off) brings it back.
+  run('|-activate|p1a: Indeedee|move: Trick|[of] p2b: Sneasler', '|-item|p2b: Sneasler|Choice Scarf|[from] move: Trick',
+      '|-enditem|p1a: Indeedee|Choice Scarf|[silent]|[from] move: Trick');
+  assert.deepEqual([snea().item, snea().itemLost], ['Choice Scarf', false]);
+  assert.deepEqual([st.sides.p1.active[0].item, st.sides.p1.active[0].itemLost], ['', true], 'Tricked away for nothing');
+  run('|-enditem|p2b: Sneasler|Choice Scarf|[from] move: Knock Off|[of] p2a: Incineroar');
+  assert.deepEqual([snea().item, snea().itemLost], ['', true]);
+  // A forme change keeps the Pokémon's record (and its flag).
+  run('|-enditem|p1b: Aegislash|Sitrus Berry|[eat]', '|-formechange|p1b: Aegislash|Aegislash-Blade|[from] ability: Stance Change');
+  assert.deepEqual([st.sides.p1.active[1].species, st.sides.p1.active[1].itemLost], ['Aegislash-Blade', true]);
+  // Switching out ends Unburden; the item stays gone.
+  run('|switch|p2b: Garchomp|Garchomp, L50, M|100/100', '|switch|p2b: Sneasler|Sneasler, L50, M|100/100');
+  assert.deepEqual([snea().item, snea().itemLost], ['', false]);
+});
+
+test('Magician, Bestow and Symbiosis item moves are tracked without -enditem / -item lines', () => {
+  const st = newState({ id: 'x', format: 'f', bot: 'smart', p1Name: 'You', p2Name: 'Bot' });
+  const run = (...lines) => lines.forEach((l) => applyLine(st, l));
+  run('|switch|p1a: Florges|Florges, L50, F|153/153', '|switch|p1b: Sneasler|Sneasler, L50, M|155/155',
+      '|switch|p2a: Klefki|Klefki, L50, M|100/100', '|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100');
+  const [florges, snea] = st.sides.p1.active;
+  const klefki = st.sides.p2.active[0];
+  // Symbiosis passes Florges' Sitrus Berry to the Sneasler whose Seed just popped: it holds an item, no boost.
+  run('|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee',
+      '|-enditem|p1b: Sneasler|Psychic Seed', '|-boost|p1b: Sneasler|spd|1|[from] item: Psychic Seed',
+      '|-activate|p1a: Florges|ability: Symbiosis|Sitrus Berry|[of] p1b: Sneasler');
+  assert.deepEqual([snea.item, snea.itemLost], ['Sitrus Berry', false]);
+  assert.deepEqual([florges.item, florges.itemLost], ['', true]);
+  // Magician: the engine only reports the thief's -item; the victim has lost its item.
+  run('|move|p2a: Klefki|Flash Cannon|p1b: Sneasler', '|-damage|p1b: Sneasler|120/155',
+      '|-item|p2a: Klefki|Sitrus Berry|[from] ability: Magician|[of] p1b: Sneasler');
+  assert.deepEqual([snea.item, snea.itemLost], ['', true]);
+  assert.deepEqual([klefki.item, klefki.itemLost], ['Sitrus Berry', false]);
+  // Bestow: the giver is the [of] Pokémon.
+  run('|-item|p1b: Sneasler|Sitrus Berry|[from] move: Bestow|[of] p2a: Klefki');
+  assert.deepEqual([snea.item, snea.itemLost, klefki.item, klefki.itemLost], ['Sitrus Berry', false, '', true]);
+  // Frisk only reveals: the [of] Pokémon (the Frisk user) keeps its item.
+  run('|switch|p2b: Grimmsnarl|Grimmsnarl, L50, M|100/100',
+      '|-item|p1b: Sneasler|Sitrus Berry|[from] ability: Frisk|[of] p2b: Grimmsnarl');
+  assert.deepEqual([st.sides.p2.active[1].item, st.sides.p2.active[1].itemLost], [undefined, false]);
+});
+
 test('syncOwnSide follows the request side id', () => {
   const st = newState({ id: 'x', format: 'f', bot: 'smart', p1Name: 'You', p2Name: 'Bot' });
   syncOwnSide(st, { id: 'p2', name: 'Bot', pokemon: [{ ident: 'p2: Kingambit', details: 'Kingambit, L50, M', condition: '207/207', active: true, moves: ['kowtowcleave'], item: 'blackglasses', ability: 'defiant', stats: { atk: 205, def: 140, spa: 80, spd: 105, spe: 70 } }] });
