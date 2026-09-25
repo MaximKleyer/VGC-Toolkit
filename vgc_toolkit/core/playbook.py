@@ -4,9 +4,12 @@ Turns the teambuilding recipes, rules of thumb and the Appendix C worksheet of
 "Wolfe's VGC Playbook" (notes on Wolfe Glick's competitive Pokemon course,
 compiled 2026-09-05 for Pokemon Champions) into checks a team builder can run:
 
-* composition (4 damage dealers, at most 2 support, 1-2 Megas)
+* composition (4 damage dealers, at most 2 support, 1-2 Megas; a base form
+  holding its own stone is analysed as its Mega)
 * the speed-control plan (Trick Room, Tailwind, priority, natural speed,
-  Choice Scarf, speed drops, paralysis) and what plays without it
+  Choice Scarf, speed drops, paralysis, and Pokemon that boost their own
+  Speed: Speed Boost, Unburden, Dragon Dance and similar moves) and what
+  plays without it
 * offensive synergy (80+/90+ base power STAB, 165+ attacking stat, physical /
   special mix, coverage, 2HKOs on the ladder's common sets)
 * defensive synergy (at most 2 of a type, a resistance to every type, two to
@@ -21,11 +24,11 @@ Every rule can be broken for a good reason, so every check carries a status
 """
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass, field as dc_field
+from dataclasses import asdict, dataclass, field as dc_field, replace
 
 from vgc_toolkit.core import dataio, matchup, stats
-from vgc_toolkit.core.damage import Combatant, Field, calculate
-from vgc_toolkit.core.teams import TeamMember, species_root
+from vgc_toolkit.core.damage import Combatant, Field, calculate, _slug
+from vgc_toolkit.core.teams import TeamMember, slot_mega_form, species_root
 
 ALL_TYPES = ["Normal", "Fire", "Water", "Electric", "Grass", "Ice", "Fighting",
              "Poison", "Ground", "Flying", "Psychic", "Bug", "Rock", "Ghost",
@@ -60,6 +63,24 @@ WEATHER_MOVES = {"Rain Dance": "rain", "Sunny Day": "sun", "Sandstorm": "sand",
                  "Snowscape": "snow", "Chilly Reception": "snow"}
 TERRAIN_SETTERS = {"Electric Surge": "electric", "Grassy Surge": "grassy",
                    "Psychic Surge": "psychic", "Misty Surge": "misty"}
+TERRAIN_MOVES = {"Electric Terrain": "electric", "Grassy Terrain": "grassy",
+                 "Psychic Terrain": "psychic", "Misty Terrain": "misty"}
+# Self speed control, reported as its own methods in this order.
+SELF_BOOST_METHODS = ("Speed Boost", "Unburden", "speed-boosting moves")
+# Moves that raise the user's Speed, with the stages they give.
+SPEED_BOOST_MOVES = {"Agility": 2, "Rock Polish": 2, "Autotomize": 2, "Shift Gear": 2,
+                     "Shell Smash": 2, "Fillet Away": 2, "Geomancy": 2,
+                     "Dragon Dance": 1, "Quiver Dance": 1, "Tidy Up": 1, "Victory Dance": 1,
+                     "No Retreat": 1, "Clangorous Soul": 1, "Flame Charge": 1, "Aqua Step": 1,
+                     "Trailblaze": 1, "Rapid Spin": 1, "Aura Wheel": 1, "Esper Wing": 1,
+                     "Scale Shot": 1}
+# Moves that lower the user's own stats: the first use spends a White Herb,
+# which is what switches Unburden on.
+SELF_DROP_MOVES = {"Close Combat", "Superpower", "Headlong Rush", "Armor Cannon",
+                   "Clanging Scales", "Draco Meteor", "Overheat", "Leaf Storm",
+                   "Make It Rain", "Fleur Cannon", "Psycho Boost", "V-create",
+                   "Dragon Ascent", "Hammer Arm", "Ice Hammer", "Spin Out",
+                   "Shell Smash", "Scale Shot"}
 # Abilities that multiply damage enough to excuse an attacking stat under 165.
 DAMAGE_ABILITIES = {"Huge Power", "Pure Power", "Adaptability", "Sheer Force",
                     "Tough Claws", "Technician", "Strong Jaw", "Sharpness", "Iron Fist",
@@ -126,6 +147,13 @@ class Member:
 # ---------------------------------------------------------------- members
 def _resolve(member: TeamMember) -> Member:
     c = member.combatant
+    # A base form holding its own stone ("Blaziken @ Blazikenite") battles as
+    # its Mega: analyse the Mega's stats, typing and ability, not the base's.
+    mega_id = slot_mega_form(c.pokemon_id, c.item)
+    if mega_id and mega_id != c.pokemon_id:
+        mega_abilities = dataio.get_pokemon(mega_id)["abilities"]
+        c = replace(c, pokemon_id=mega_id,
+                    ability=c.ability if c.ability in mega_abilities else None)
     mon, ability, final = c.resolve()
     move_db = dataio.moves()
     moves = [m for m in member.moves if m]
@@ -157,7 +185,7 @@ def _resolve(member: TeamMember) -> Member:
     return Member(id=mon["id"], name=mon["name"], types=list(mon["types"]), ability=ability or "",
                   item=c.item or "", alignment=c.alignment, spread=c.spread.as_dict(), stats=final,
                   moves=moves, combatant=c, damaging=damaging, support=support, role=role, side=side,
-                  attack_stat=attack_stat, is_mega=bool(mon.get("mega_of")))
+                  attack_stat=attack_stat, is_mega=mega_id is not None)
 
 
 def _names(ms) -> str:
@@ -189,6 +217,76 @@ def _pool_speeds(regulation: str) -> list[int]:
     for pid, mon in dataio.pokedex().items():
         if regulation in mon.get("regulations", []):
             out.append(stats.calc_stat(mon["base"]["spe"], 32, 1.1))
+    return out
+
+
+def _outspeeds_pool(spe: int, pool: list[int]) -> bool:
+    """Fast: at most 10% of the legal pool's max-speed benchmarks are faster."""
+    return sum(1 for s in pool if s > spe) <= len(pool) * 0.1
+
+
+def _terrain_sources(ms: list[Member]) -> dict[str, tuple[Member, str]]:
+    """terrain -> (member that sets it, its ability or move); abilities first."""
+    out: dict[str, tuple[Member, str]] = {}
+    for m in ms:
+        if m.ability in TERRAIN_SETTERS:
+            out.setdefault(TERRAIN_SETTERS[m.ability], (m, m.ability))
+    for m in ms:
+        for mv in m.moves:
+            if mv in TERRAIN_MOVES:
+                out.setdefault(TERRAIN_MOVES[mv], (m, mv))
+    return out
+
+
+def _unburden_trigger(m: Member, terrains: dict[str, tuple[Member, str]]) -> str | None:
+    """What spends an Unburden user's item, or None: a terrain Seed with a
+    matching setter on the team, a White Herb with a move that lowers the
+    user's stats, a Gem with an attack of its type, or a Focus Sash breaking."""
+    item = dataio.items().get(_slug(m.item)) or {}
+    name = item.get("name", m.item)
+    seed = item.get("terrain_seed")
+    if seed and seed["terrain"] in terrains:
+        setter, source = terrains[seed["terrain"]]
+        who = "its own" if setter is m else f"{setter.name}'s"
+        return f"{who} {source} triggers its {name}"
+    if name == "White Herb":
+        drop = next((mv for mv in m.moves if mv in SELF_DROP_MOVES), None)
+        if drop:
+            return f"{drop} uses up its White Herb"
+    if item.get("gem_type"):
+        move_db = dataio.moves()
+        attack = next((mv for mv in m.moves if mv in move_db and move_db[mv]["category"] != "Status"
+                       and move_db[mv]["type"] == item["gem_type"]), None)
+        if attack:
+            return f"{attack} uses up its {name}"
+    if item.get("focus_sash"):
+        return f"its {name} breaks"
+    return None
+
+
+def _self_boosts(ms: list[Member], terrains: dict[str, tuple[Member, str]]) -> list[dict]:
+    """Members that raise their own Speed, one entry each by the first that
+    applies: Speed Boost, Unburden with a spent item, a speed-boosting move."""
+    out = []
+    for m in ms:
+        spe = m.stats["spe"]
+        trigger = _unburden_trigger(m, terrains) if m.ability == "Unburden" else None
+        boost_moves = [mv for mv in m.moves if mv in SPEED_BOOST_MOVES]
+        if m.ability == "Speed Boost":
+            # Usually Protect / Detect on turn 1, attacking from +1 on turn 2.
+            guard = next((mv for mv in m.moves if mv in PROTECT_MOVES), None)
+            method, boosted = "Speed Boost", stats.apply_stage(spe, 1)
+            effect = "+1 after turn 1" + (f" behind {guard}" if guard else "")
+        elif trigger:
+            method, boosted, effect = "Unburden", spe * 2, f"x2 once {trigger}"
+        elif boost_moves:
+            move = max(boost_moves, key=SPEED_BOOST_MOVES.get)
+            stage = SPEED_BOOST_MOVES[move]
+            method, boosted = "speed-boosting moves", stats.apply_stage(spe, stage)
+            effect = f"+{stage} from {move}"
+        else:
+            continue
+        out.append({"member": m, "method": method, "effect": effect, "speed": spe, "boosted": boosted})
     return out
 
 
@@ -238,10 +336,15 @@ def _speed_plan(ms: list[Member], regulation: str) -> tuple[dict, list[Check]]:
     para = [(m, mv) for m, mv in para if mv]
     weathers = {WEATHER_SETTERS[m.ability] for m in ms if m.ability in WEATHER_SETTERS}
     weathers |= {WEATHER_MOVES[mv] for m in ms for mv in m.moves if mv in WEATHER_MOVES}
-    terrains = {TERRAIN_SETTERS[m.ability] for m in ms if m.ability in TERRAIN_SETTERS}
+    terrains = _terrain_sources(ms)
     doublers = [(m, m.ability) for m in ms if m.ability in SPEED_ABILITIES
                 and (SPEED_ABILITIES[m.ability] in weathers or SPEED_ABILITIES[m.ability] in terrains)]
-    fast = [m for m in ms if sum(1 for s in pool if s > m.stats["spe"]) <= len(pool) * 0.1]
+    boosts = _self_boosts(ms, terrains)
+    natural = [m for m in ms if _outspeeds_pool(m.stats["spe"], pool)]
+    # A self-booster counts as fast once its boost clears the same bar.
+    fast = natural + [b["member"] for b in boosts
+                      if b["member"] not in natural and _outspeeds_pool(b["boosted"], pool)]
+    fast_boosts = {b["method"] for b in boosts if b["member"] in fast}
     slow = [m for m in ms if m.stats["spe"] <= 85]
 
     methods = []
@@ -249,8 +352,14 @@ def _speed_plan(ms: list[Member], regulation: str) -> tuple[dict, list[Check]]:
         methods.append(("Trick Room", tr, "hard" if len(slow) >= 4 else "flexible"))
     if tw:
         methods.append(("Tailwind", tw, None))
-    if fast:
-        methods.append(("natural speed", fast, None))
+    if natural:
+        methods.append(("natural speed", natural, None))
+    for name in SELF_BOOST_METHODS:
+        group = [b for b in boosts if b["method"] == name]
+        if group:
+            methods.append((name, [b["member"] for b in group],
+                            ", ".join(f"{b['effect']} ({b['member'].name} {b['speed']} -> {b['boosted']})"
+                                      for b in group)))
     if len(prio) >= 1:
         methods.append(("priority", [m for m, _ in prio], None))
     if scarf:
@@ -269,6 +378,10 @@ def _speed_plan(ms: list[Member], regulation: str) -> tuple[dict, list[Check]]:
         primary = "Tailwind"
     elif doublers:
         primary = "weather / terrain speed"
+    elif "Speed Boost" in fast_boosts:
+        primary = "Speed Boost"
+    elif "Unburden" in fast_boosts:
+        primary = "Unburden"
     elif len(fast) >= 3:
         primary = "natural speed"
     elif len(prio) >= 2:
@@ -277,6 +390,8 @@ def _speed_plan(ms: list[Member], regulation: str) -> tuple[dict, list[Check]]:
         primary = "Choice Scarf"
     elif tr:
         primary = "Trick Room"
+    elif "speed-boosting moves" in fast_boosts:
+        primary = "speed-boosting moves"
     elif drops or para:
         primary = "speed drops" if drops else "paralysis"
     backups = [name for name, _, _ in methods if name != primary]
@@ -289,14 +404,18 @@ def _speed_plan(ms: list[Member], regulation: str) -> tuple[dict, list[Check]]:
         "speed_drops": {m.name: mv for m, mv in drops},
         "slow": [m.name for m in slow],
         "fast": [m.name for m in fast],
+        "self_boosts": {b["member"].name: {k: b[k] for k in ("method", "effect", "speed", "boosted")}
+                        for b in boosts},
     }
     if not primary:
         checks.append(Check("speed", "plan", "fail", "No speed-control plan",
                             "Wolfe starts every build here: Tailwind, Trick Room, priority, Scarf, speed "
-                            "drops, paralysis or natural speed. Fixate on the outcome: moving first more "
-                            "often than the opponent.", "1.3, 2.12"))
+                            "drops, paralysis, natural speed, or a Pokemon that boosts its own Speed "
+                            "(Speed Boost, Unburden, Dragon Dance). Fixate on the outcome: moving first "
+                            "more often than the opponent.", "1.3, 2.12"))
     else:
-        detail = "; ".join(f"{name}: {_names(mem)}" for name, mem, _ in methods)
+        detail = "; ".join(f"{name}: {note if name in SELF_BOOST_METHODS else _names(mem)}"
+                           for name, mem, note in methods)
         checks.append(Check("speed", "plan", "pass", f"Primary speed control: {primary}",
                             detail + ". Backups: " + (", ".join(backups) if backups else "none") + ".", "1.3"))
     if tr and primary == "Trick Room":

@@ -152,8 +152,10 @@ compiled for Champions) is wired into three places:
 - **Team Builder → "Wolfe's playbook check"** (`POST /api/team/playbook`,
   `vgc_toolkit/core/playbook.py`): the Appendix C worksheet as live checks with
   pass / warn / fail and the reasoning: composition (4 damage dealers, 1-2
-  support, 1-2 Megas), the speed-control plan and its backups (Trick Room,
-  Tailwind, priority, Scarf, speed drops, paralysis, natural speed) with the
+  support, 1-2 Megas; "Blaziken @ Blazikenite" is analysed as Mega Blaziken),
+  the speed-control plan and its backups (Trick Room, Tailwind, priority,
+  Scarf, speed drops, paralysis, natural speed, and self boosts: Speed Boost,
+  Unburden with an item the team spends, Dragon Dance style moves) with the
   Hard Trick Room recipe (two setters, Fake Out blocker, redirection, Taunt
   answer, what plays without the room) and the Tailwind recipe (a Trick Room
   answer), offensive synergy (80+/90+ BP STAB, 165+ attacking stat with

@@ -64,6 +64,37 @@ def _stone_family(pokemon_id: str) -> str:
     return clause_species(pokemon_id)
 
 
+def slot_mega_form(pokemon_id: str, item: str | None) -> str | None:
+    """The Mega form a team slot battles as, or None if it never Mega Evolves.
+
+    A Mega form is its own answer. A base form holding its own stone
+    ("Blaziken @ Blazikenite", the standard Showdown paste style) maps through
+    the stone's mega_form, so Charizardite X and Y pick different Megas. A
+    gendered species sharing one stone (Meowsticite names the male Mega) gets
+    its own gender's Mega."""
+    mon = dataio.get_pokemon(pokemon_id)
+    if mon.get("mega_of"):
+        return pokemon_id
+    stone = dataio.items().get(_slug(item)) if item else None
+    if not stone or stone.get("category") != "mega_stone" or not stone.get("mega_form"):
+        return None
+    if _stone_family(pokemon_id) != _stone_family(stone["mega_form"]):
+        return None
+    forms = mon.get("mega_forms", [])
+    if stone["mega_form"] in forms:
+        return stone["mega_form"]
+    dex = dataio.pokedex()
+    return next((f for f in forms if dex.get(f, {}).get("mega_stone") == stone["name"]),
+                stone["mega_form"])
+
+
+def is_mega_slot(pokemon_id: str, item: str | None) -> bool:
+    """A slot that will Mega Evolve: a Mega form, or a base form holding its
+    own stone. Only one Pokemon can Mega Evolve per game, so a four may carry
+    at most one of these."""
+    return slot_mega_form(pokemon_id, item) is not None
+
+
 def validate_member(member: TeamMember, regulation: str = dataio.DEFAULT_REGULATION) -> list[str]:
     errors = []
     c = member.combatant

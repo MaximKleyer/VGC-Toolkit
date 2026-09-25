@@ -83,6 +83,27 @@ class TestValidation:
         assert any("ability" in e for e in r["member_errors"][0])
 
 
+class TestMegaSlots:
+    @pytest.mark.parametrize("pid, item, mega", [
+        ("blaziken", "Blazikenite", "blaziken-mega"),
+        ("salamence", "salamencite", "salamence-mega"),     # item text is slugged
+        ("charizard", "Charizardite X", "charizard-mega-x"),
+        ("charizard", "Charizardite Y", "charizard-mega-y"),
+        ("raichu", "Raichunite Y", "raichu-mega-y"),
+        # One stone for both genders; its mega_form names the male Mega.
+        ("meowstic-f", "Meowsticite", "meowstic-f-mega"),
+        ("meowstic-m", "Meowsticite", "meowstic-m-mega"),
+        ("blaziken-mega", "Blazikenite", "blaziken-mega"),
+        ("blaziken-mega", None, "blaziken-mega"),           # a Mega form is its own answer
+        ("blaziken", "Life Orb", None),
+        ("blaziken", None, None),
+        ("salamence", "Blazikenite", None),                 # someone else's stone
+    ])
+    def test_slot_mega_form(self, pid, item, mega):
+        assert teams.slot_mega_form(pid, item) == mega
+        assert teams.is_mega_slot(pid, item) == (mega is not None)
+
+
 class TestPaste:
     def test_round_trip(self):
         team = import_paste(RAIN_PASTE)

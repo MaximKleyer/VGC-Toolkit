@@ -18,12 +18,12 @@ from functools import lru_cache
 from itertools import combinations
 
 from vgc_toolkit.core import dataio
-from vgc_toolkit.core.damage import Combatant, Field, calculate, _slug
+from vgc_toolkit.core.damage import Combatant, Field, calculate
 from vgc_toolkit.core.stats import SPSpread, calc_stat
 from vgc_toolkit.core.matchup import (
     _alignment_mult, defensive_profile, WEATHER_SETTERS,
 )
-from vgc_toolkit.core.teams import _stone_family
+from vgc_toolkit.core.teams import is_mega_slot
 
 TERRAIN_SETTERS = {"Electric Surge": "electric", "Grassy Surge": "grassy",
                    "Misty Surge": "misty", "Psychic Surge": "psychic"}
@@ -36,21 +36,6 @@ TAILWIND_TR = {"Tailwind", "Trick Room"}
 # Abilities that stop a Fake Out aimed at your side (Psychic Surge via the terrain).
 FAKE_OUT_BLOCKERS = {"Armor Tail", "Dazzling", "Queenly Majesty", "Psychic Surge"}
 ANSWER_SCORE = 30        # a matrix cell at or above this counts as an answer
-
-
-def _is_mega_slot(pokemon_id: str, item: str | None) -> bool:
-    """A slot that will Mega Evolve: a Mega form, or a base form holding its
-    own stone. Only one Pokemon can Mega Evolve per game, so a four may carry
-    at most one of these."""
-    mon = dataio.get_pokemon(pokemon_id)
-    if mon.get("mega_of"):
-        return True
-    if not item:
-        return False
-    it = dataio.items().get(_slug(item))
-    if not it or it.get("category") != "mega_stone" or not it.get("mega_form"):
-        return False
-    return _stone_family(pokemon_id) == _stone_family(it["mega_form"])
 
 
 # ----------------------------------------------------------------------------
@@ -280,7 +265,7 @@ def team_preview(my_team: list[dict], opp_team: list[dict],
         my_sides.append(_Side(c, moves, _spe(c)))
 
     my_mega_idx = [i for i, m in enumerate(my_team)
-                   if _is_mega_slot(m["pokemon_id"], m.get("item"))]
+                   if is_mega_slot(m["pokemon_id"], m.get("item"))]
     my_names = [dataio.get_pokemon(m["pokemon_id"])["name"] for m in my_team]
 
     opp_sides, opp_meta = [], []
