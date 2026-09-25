@@ -121,6 +121,7 @@ export function makeFighter(dex, o) {
   return {
     species: sp, types: sp.exists ? sp.types : ['Normal'], weight: (sp.weightkg || 50) * weightMult(ability), stats, maxhp, hpFrac,
     status: o.status && o.status !== 'fnt' ? o.status : null, boosts: o.boosts || {}, item: toID(o.item),
+    itemLost: !!o.itemLost,   // item consumed or removed since it switched in (Unburden)
     ability, moves, side: o.side, slot: o.slot ?? null, index: o.index ?? null,
     protectStreak: o.protectStreak || 0, moveActions: o.moveActions || 0, lastMove: o.lastMove || null,
     fainted: !!o.fainted, exact,
@@ -146,6 +147,10 @@ function ownFighter(dex, view, sideId, index) {
     item: p.item, ability: p.ability, moves: p.moves, stats: p.stats, side: sideId, slot: p.active ? index : null,
     index, protectStreak: act?.protectStreak, moveActions: act?.moveActions ?? 0, lastMove: act?.lastMove,
     fainted: p.fainted,
+    // The request's item is exact ('' once consumed or removed); the reducer says
+    // whether that happened since this switch-in. A benched Pokémon whose item went
+    // earlier comes back in without the Unburden boost, as in the engine.
+    itemLost: !p.item && !!act?.itemLost,
   });
 }
 
@@ -161,6 +166,7 @@ function foeFighter(dex, view, sideId, slot) {
   return makeFighter(dex, {
     species: m.species, hp: m.hp, maxhp: m.maxhp || 100, status: m.status, boosts: m.boosts, item, ability, moves,
     side: sideId, slot, protectStreak: m.protectStreak, moveActions: m.moveActions ?? 1, lastMove: m.lastMove,
+    itemLost: !item && !!m.itemLost,   // lost since this switch-in; '' alone may predate a switch
   });
 }
 
@@ -218,7 +224,8 @@ export function speedOf(f, ctx) {
   const w = ctx.weather;
   if ((f.ability === 'swiftswim' && isRain(w)) || (f.ability === 'chlorophyll' && isSun(w))
     || (f.ability === 'sandrush' && w === 'sandstorm') || (f.ability === 'slushrush' && isSnow(w))
-    || (f.ability === 'surgesurfer' && ctx.terrain === 'electricterrain')) s *= 2;
+    || (f.ability === 'surgesurfer' && ctx.terrain === 'electricterrain')
+    || (f.ability === 'unburden' && f.itemLost)) s *= 2;
   if (f.ability === 'quickfeet' && f.status) s *= 1.5;
   if ((f.ability === 'protosynthesis' || f.ability === 'quarkdrive') && f.item === 'boosterenergy' && highestStat(f) === 'spe') s *= 1.5;
   if (f.status === 'par' && f.ability !== 'quickfeet') s *= 0.5;

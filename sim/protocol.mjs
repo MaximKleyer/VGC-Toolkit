@@ -51,6 +51,7 @@ export function newState({ id, format, bot, p1Name, p2Name }) {
 }
 
 const clean = (s) => String(s || '').replace(/^move:\s*/, '');
+const kwArg = (parts, name) => { const t = parts.find((x) => x.startsWith(`[${name}] `)); return t ? t.slice(name.length + 3) : null; };
 
 /** Fold one protocol line into state. Returns {ended:boolean}. */
 export function applyLine(state, line) {
@@ -58,6 +59,15 @@ export function applyLine(state, line) {
   const cmd = parts[1];
   const sideOf = (pos) => (pos ? state.sides[pos.side] : null);
   const activeOf = (pos) => { const s = sideOf(pos); return s ? s.active[pos.slot] : null; };
+  // A held item changes ('' = consumed or removed). itemLost marks a loss since the
+  // Pokémon switched in: Unburden doubles Speed until it switches out or gains an item.
+  const setItem = (pos, item) => {
+    const mon = activeOf(pos);
+    if (!mon) return;
+    mon.item = item;
+    mon.itemLost = !item;
+    (sideOf(pos).known[mon.species] ||= {}).item = item;
+  };
   switch (cmd) {
     case 'player': {
       const [, , pid, name] = parts;
@@ -83,8 +93,10 @@ export function applyLine(state, line) {
     case 'switch': case 'drag': case 'replace': {
       const pos = parsePos(parts[2]);
       if (!pos) break;
+      // itemLost starts false: a lost item stays gone (remembered below), but
+      // Unburden's boost ends when the holder switches out.
       const mon = { ident: parts[2], species: speciesFromDetails(parts[3]), details: parts[3],
-                    ...parseHP(parts[4]), boosts: {}, mega: false,
+                    ...parseHP(parts[4]), boosts: {}, mega: false, itemLost: false,
                     moveActions: 0, protectStreak: 0, protectedTurn: -1, lastMove: null };
       Object.assign(mon, sideOf(pos).known[mon.species] || {});   // remembered item/ability
       sideOf(pos).active[pos.slot] = mon;
@@ -174,11 +186,19 @@ export function applyLine(state, line) {
       break;
     }
     case '-item': case '-enditem': {
-      const pos = parsePos(parts[2]);
-      const mon = activeOf(pos);
-      if (mon) {
-        mon.item = cmd === '-item' ? parts[3] : '';
-        (sideOf(pos).known[mon.species] ||= {}).item = mon.item;
+      // -enditem: eaten, used (Seeds, Focus Sash, White Herb, ...), knocked off,
+      // Tricked away for nothing. -item: revealed or gained (Trick, Thief, Recycle).
+      setItem(parsePos(parts[2]), cmd === '-item' ? parts[3] : '');
+      // Magician and Bestow take the item without an -enditem for the Pokémon that loses it.
+      const from = kwArg(parts, 'from');
+      if (cmd === '-item' && (from === 'ability: Magician' || from === 'move: Bestow')) setItem(parsePos(kwArg(parts, 'of')), '');
+      break;
+    }
+    case '-activate': {
+      // Symbiosis hands the holder's item to a partner that just used its own, without -item / -enditem.
+      if (parts[3] === 'ability: Symbiosis' && parts[4]) {
+        setItem(parsePos(parts[2]), '');
+        setItem(parsePos(kwArg(parts, 'of')), parts[4]);
       }
       break;
     }

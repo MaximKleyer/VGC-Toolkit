@@ -21,15 +21,19 @@ export function requestMon(o, active) {
     ident: `p2: ${sp.name}`, details: `${sp.name}, L50`, active,
     condition: hp > 0 ? `${hp}/${maxhp}${o.status ? ' ' + o.status : ''}` : '0 fnt',
     stats: { atk: st('atk'), def: st('def'), spa: st('spa'), spd: st('spd'), spe: st('spe') },
-    moves: o.moves.map((m) => dex.moves.get(m).id), baseAbility: toID(o.ability), ability: toID(o.ability), item: toID(o.item || ''),
+    moves: o.moves.map((m) => dex.moves.get(m).id), baseAbility: toID(o.ability), ability: toID(o.ability),
+    item: o.itemLost ? '' : toID(o.item || ''),
   };
 }
+// `itemLost`: the set's item was consumed or removed since it switched in, as the
+// reducer records an -enditem (the request then shows no item; the sheet still lists it).
 export function activeMon(side, slot, o) {
   const sp = dex.species.get(o.species);
   return {
     ident: `${side}${'ab'[slot]}: ${sp.name}`, species: sp.name, details: `${sp.name}, L50`, hp: o.hp ?? 100, maxhp: o.maxhp ?? 100,
     status: o.status || null, fainted: false, boosts: o.boosts || {}, mega: false, moveActions: o.moveActions ?? 1,
     protectStreak: o.protectStreak || 0, protectedTurn: -1, lastMove: o.lastMove || null,
+    itemLost: !!o.itemLost, ...(o.itemLost ? { item: '' } : {}),
   };
 }
 
@@ -40,7 +44,10 @@ export function scenario({ own, foes, field = {}, conds = {}, turn = 2, canMega 
   view.field = { weather: field.weather || null, terrain: field.terrain || null, pseudo: field.pseudo || [] };
   view.sides.p1.conditions = conds.p1 || [];
   view.sides.p2.conditions = conds.p2 || [];
-  view.sides.p1.sheet = foes.map((f) => ({ species: dex.species.get(f.species).name, item: f.item || '', ability: f.ability || '', moves: f.moves || [] }));
+  // Open Team Sheets: both sides' sets, as the server and the lab publish them.
+  const sheet = (sets) => sets.map((o) => ({ species: dex.species.get(o.species).name, item: o.item || '', ability: o.ability || '', moves: o.moves || [] }));
+  view.sides.p1.sheet = sheet(foes);
+  view.sides.p2.sheet = sheet(own);
   foes.forEach((f, i) => { if (!f.bench) view.sides.p1.active[i] = activeMon('p1', i, f); });
   const nActive = teamPreview ? 0 : 2;
   const side = { name: 'Bot', id: 'p2', pokemon: own.map((o, i) => requestMon(o, i < nActive)) };
@@ -84,3 +91,5 @@ export const PRIMARINA = { species: 'Primarina', item: 'Expert Belt', ability: '
 export const SINISTCHA = { species: 'Sinistcha', item: 'Colbur Berry', ability: 'Heatproof', moves: ['Matcha Gotcha', 'Rage Powder', 'Trick Room', 'Protect'], evs: { hp: 252, def: 112, spd: 144 } };
 export const GOLISOPOD = { species: 'Golisopod', item: 'Golisopite', ability: 'Emergency Exit', moves: ['First Impression', 'Iron Head', 'Close Combat', 'Rock Slide'], evs: { hp: 252, atk: 252 }, plus: 'atk' };
 export const WHIMSICOTT = { species: 'Whimsicott', item: 'Focus Sash', ability: 'Prankster', moves: ['Tailwind', 'Moonblast', 'Encore', 'Protect'], evs: { spa: 252, spe: 252 }, plus: 'spe' };
+export const SNEASLER = { species: 'Sneasler', item: 'Psychic Seed', ability: 'Unburden', moves: ['Close Combat', 'Dire Claw', 'Fake Out', 'Protect'], evs: { atk: 252, spe: 252 }, plus: 'spe' };
+export const AERODACTYL = { species: 'Aerodactyl', item: 'Focus Sash', ability: 'Unnerve', moves: ['Rock Slide', 'Dual Wingbeat', 'Tailwind', 'Wide Guard'], evs: { atk: 252, spe: 252 }, plus: 'spe' };   // 200 Speed

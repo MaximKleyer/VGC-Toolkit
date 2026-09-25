@@ -5,6 +5,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import ps from 'pokemon-showdown';
 import { patchChampionsData, resolveFormat, normalizeTeam, validateTeam, SYNTHETIC_FORMATS, Battle } from './server.mjs';
+import { pressure } from './bot.mjs';
+import { parsePos } from './protocol.mjs';
 
 const { Dex, Teams, BattleStream, getPlayerStreams } = ps;
 
@@ -210,6 +212,59 @@ test('Psychic Surge, a Seed and Air Balloon work in a real doubles battle', asyn
   assert.ok(seen.some((l) => l.startsWith('|-fieldstart|move: Psychic Terrain')), 'Psychic Surge set the terrain');
   assert.ok(seen.some((l) => l.startsWith('|-enditem|p1a: Indeedee|Psychic Seed')), 'the Psychic Seed popped on the terrain');
   assert.ok(seen.some((l) => /\|-immune\|p1b: Pawmot/.test(l)), `Air Balloon floated over Earthquake: ${seen.filter((l) => /Pawmot/.test(l)).join(' ; ')}`);
+});
+
+// Unburden: the same Psychic Surge pops Sneasler's Psychic Seed as the leads come
+// in and its Speed doubles, so it moves before a 200-Speed Jolly Aerodactyl;
+// switching out ends the boost although the Seed stays gone. The reducer (both
+// players' views) and the bot's speed estimate have to agree with the engine.
+test('Unburden doubles Speed once the Seed pops, until the holder switches out', async () => {
+  const p1 = Teams.import(`Indeedee-F @ Focus Sash\nAbility: Psychic Surge\nLevel: 50\n- Calm Mind\n\nSneasler @ Psychic Seed\nAbility: Unburden\nLevel: 50\n- Swords Dance\n\nKingambit @ Black Glasses\nAbility: Defiant\nLevel: 50\n- Swords Dance\n`);
+  const p2 = Teams.import(`Aerodactyl @ Focus Sash\nAbility: Pressure\nLevel: 50\nEVs: 32 Spe\nJolly Nature\n- Hone Claws\n\nAmoonguss @ Sitrus Berry\nAbility: Regenerator\nLevel: 50\n- Growth\n`);
+  const battle = new Battle({ format: 'gen9championsdoublescustomgame', p1: { name: 'A', team: p1 }, p2: { name: 'B', team: p2 }, bot: 'default', seed: [1, 2, 3, 4] });
+  // The M-B / M-C formats show the bot p1's Open Team Sheet; this custom game does not.
+  battle.botView.sides.p1.sheet = p1.map((s) => ({ species: s.species, item: s.item, ability: s.ability, moves: s.moves }));
+  const engine = () => battle.stream.battle.p1.active[1];
+  const mine = () => battle.state.sides.p1.active[1];         // p1's own view
+  const botSees = () => battle.botView.sides.p1.active[1];     // the bot's view of p1
+  const settled = () => new Promise((r) => setTimeout(r, 20)); // the bot's stream catches up
+  const movers = (turn) => {   // who moved in that turn, in order
+    const log = battle.state.log;
+    const from = log.indexOf(`|turn|${turn}`), to = log.indexOf(`|turn|${turn + 1}`);
+    return log.slice(from, to < 0 ? undefined : to).filter((l) => l.startsWith('|move|')).map((l) => parsePos(l.split('|')[2]).name);
+  };
+  try {
+    await battle.nextEvent(5000);
+    if (battle.state.request?.teamPreview) await battle.choose('team 123');
+    await settled();
+    assert.ok(battle.state.log.includes('|-enditem|p1b: Sneasler|Psychic Seed'), 'the Seed popped on Psychic Terrain');
+    const raw = engine().storedStats.spe;
+    assert.equal(battle.stream.battle.p2.active[0].getStat('spe'), 200, 'a 200-Speed Aerodactyl');
+    assert.ok(raw < 200 && 2 * raw > 200, `Sneasler (${raw}) is only faster with Unburden`);
+    assert.equal(engine().getStat('spe'), 2 * raw, 'Unburden doubles Speed');
+    assert.deepEqual([mine().item, mine().itemLost], ['', true]);
+    assert.equal(botSees().itemLost, true);
+    assert.equal(pressure(battle.state, battle.dex, 'p1').ours.find((o) => o.species === 'Sneasler').speed, 2 * raw, 'the bot\'s speed for its own Sneasler is the engine\'s');
+    assert.equal(pressure(battle.botView, battle.dex, 'p2').order[0].species, 'Sneasler', 'the bot sees the foe Sneasler outspeed');
+    await battle.choose('move 1, move 1');
+    assert.deepEqual(movers(1), ['Sneasler', 'Aerodactyl', 'Indeedee', 'Amoonguss']);
+
+    await battle.choose('move 1, switch 3');   // Sneasler out for Kingambit
+    await battle.choose('move 1, switch 3');   // and back in
+    await settled();
+    assert.equal(mine().species, 'Sneasler');
+    assert.equal(engine().item, '', 'the Seed stays gone');
+    assert.equal(engine().getStat('spe'), raw, 'the boost ended with the switch');
+    assert.deepEqual([mine().item, mine().itemLost], ['', false]);
+    assert.equal(botSees().itemLost, false);
+    assert.equal(pressure(battle.state, battle.dex, 'p1').ours.find((o) => o.species === 'Sneasler').speed, raw);
+    assert.equal(pressure(battle.botView, battle.dex, 'p2').order[0].species, 'Aerodactyl');
+    await battle.choose('move 1, move 1');
+    assert.deepEqual(movers(4), ['Aerodactyl', 'Sneasler', 'Indeedee', 'Amoonguss']);
+    assert.deepEqual(battle.state.errors, []);
+  } finally {
+    try { battle.stream.destroy(); } catch { /* already ended */ }
+  }
 });
 
 // Play turn 1 of a fixed-seed 1v1 and return the damage Lucario took.

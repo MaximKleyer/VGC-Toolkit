@@ -4,9 +4,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import ps from 'pokemon-showdown';
-import { decide, explain } from './bot.mjs';
+import { decide, explain, pressure } from './bot.mjs';
+import { applyLine } from './protocol.mjs';
 import { validateTeam, normalizeTeam, Battle } from './server.mjs';
-import { dex, scenario, choose, KINGAMBIT, GARCHOMP, SALAMENCE, INCINEROAR, AMOONGUSS, FLUTTER, LUCARIO, ROTOM, CORVIKNIGHT, FARIGIRAF, TORKOAL, STARAPTOR, PRIMARINA, SINISTCHA, GOLISOPOD } from './scenario.mjs';
+import { dex, scenario, choose, KINGAMBIT, GARCHOMP, SALAMENCE, INCINEROAR, AMOONGUSS, FLUTTER, LUCARIO, ROTOM, CORVIKNIGHT, FARIGIRAF, TORKOAL, STARAPTOR, PRIMARINA, SINISTCHA, GOLISOPOD, SNEASLER, AERODACTYL } from './scenario.mjs';
 
 const { Teams } = ps;
 
@@ -63,6 +64,41 @@ test('sets Trick Room when slower and never resets its own', () => {
   assert.equal(farigiraf, 'move 1', `slow team vs fast foes should set Trick Room: ${farigiraf}`);
   const [underTR] = choose(scenario({ own: [FARIGIRAF, TORKOAL], foes: [FLUTTER, GARCHOMP], field: { pseudo: ['Trick Room'] } }));
   assert.ok(!underTR.startsWith('move 1'), `Trick Room is up and helping: ${underTR}`);
+});
+
+test('Unburden: a Sneasler whose Psychic Seed popped outspeeds a 200-Speed foe, on either side, until it switches out', () => {
+  const GARCHOMP_Z = { species: 'Garchomp-Mega-Z', item: 'Garchompite Z', ability: 'Levitate', moves: ['Earthquake', 'Dragon Claw', 'Rock Slide', 'Protect'] };
+  const psychic = { terrain: 'Psychic Terrain' };
+  const speed = (s, species) => pressure(s.view, dex, 'p2').order.find((o) => o.species === species).speed;
+  // Every "moves first" value the bot gives slot 0's attacks into that foe.
+  const first = (s, species) => [...new Set(explain(s.req, s.view, dex, Infinity)
+    .flatMap((pl) => pl.actions[0]?.hits || []).filter((h) => h.foe === species).map((h) => h.first))];
+
+  // Ours: the request shows no item, and the Seed went since it switched in.
+  const held = scenario({ own: [SNEASLER, INCINEROAR], foes: [GARCHOMP_Z, AMOONGUSS] });
+  const popped = scenario({ own: [{ ...SNEASLER, itemLost: true, boosts: { spd: 1 } }, INCINEROAR, KINGAMBIT], foes: [GARCHOMP_Z, AMOONGUSS], field: psychic });
+  assert.equal(speed(held, 'Sneasler'), 189);
+  assert.equal(speed(popped, 'Sneasler'), 2 * 189);
+  assert.equal(speed(popped, 'Garchomp-Mega-Z'), 196, 'Mega Garchomp Z, estimated');
+  assert.deepEqual(first(held, 'Garchomp-Mega-Z'), [0.5], 'a speed tie while it holds the Seed');
+  assert.deepEqual(first(popped, 'Garchomp-Mega-Z'), [1]);
+  // It changes the play: at 15% HP it gets Close Combat in first instead of Protecting.
+  const low = (itemLost) => choose(scenario({ own: [{ ...SNEASLER, itemLost, hpFrac: 0.15 }, INCINEROAR], foes: [GARCHOMP_Z, AMOONGUSS], field: itemLost ? psychic : {} }))[0];
+  assert.equal(low(true), 'move 1 1');
+  assert.equal(low(false), 'move 4');
+  // Out and back in: the request still shows no item (the sheet lists the Seed), but the boost is gone.
+  applyLine(popped.view, '|switch|p2a: Kingambit|Kingambit, L50, M|207/207');
+  applyLine(popped.view, '|switch|p2a: Sneasler|Sneasler, L50, M|155/155');
+  assert.equal(speed(popped, 'Sneasler'), 189);
+
+  // Theirs: the -enditem line is all the bot sees, and our 200-Speed Aerodactyl stops moving first.
+  const theirs = scenario({ own: [AERODACTYL, INCINEROAR], foes: [SNEASLER, AMOONGUSS], field: psychic });
+  const estimated = speed(theirs, 'Sneasler');
+  assert.equal(speed(theirs, 'Aerodactyl'), 200);
+  assert.deepEqual(first(theirs, 'Sneasler'), [1]);
+  applyLine(theirs.view, '|-enditem|p1a: Sneasler|Psychic Seed');
+  assert.equal(speed(theirs, 'Sneasler'), 2 * estimated);
+  assert.deepEqual(first(theirs, 'Sneasler'), [0]);
 });
 
 test('team preview picks four distinct members with two leads', () => {
