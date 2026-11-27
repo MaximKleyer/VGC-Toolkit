@@ -140,8 +140,8 @@ refuses to write a file with zero Pokemon, so a mistyped tag can't wipe the
 data. The UI shows the snapshot's regulation beside its label and flags it
 (⚠) only when it is two or more regulations behind the selected one; one
 behind, e.g. M-B data while M-C's ladder has not run yet, is simply labelled.
-Current snapshot: 2026-08 M-B (regmb + regmbbo3, 1760 cutoff, 1.45M battles),
-66 Pokemon / 198 sets. Powers the Threat Scan "Meta sets"
+Current snapshot: 2026-10 M-C (regmc + regmcbo3, 1760 cutoff, 1.91M battles),
+59 Pokemon / 177 sets. Powers the Threat Scan "Meta sets"
 mode, the Damage Calc meta-set dropdown, and Team Preview set resolution.
 
 ## Wolfe's playbook in the toolkit

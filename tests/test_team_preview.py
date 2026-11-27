@@ -72,7 +72,8 @@ class TestTeamPreview:
         cha = next(m for m in out["opponent"]["mons"]
                    if m["id"] == "sinistcha")
         assert cha["meta"] is True
-        assert cha["usage"] and cha["usage"] > 20
+        # Usage moves every month; only check it came from the ladder snapshot.
+        assert cha["usage"] and cha["usage"] > 0
         assert cha["set"]["moves"]
 
     def test_unknown_opponent_falls_back(self):

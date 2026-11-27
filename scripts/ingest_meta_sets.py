@@ -40,6 +40,7 @@ NAME_FIXES = {
     "meowstic": ["meowstic-m"],
     "lycanroc": ["lycanroc-day"],
     "lycanroc-midnight": ["lycanroc-night"],
+    "indeedee": ["indeedee-m", "indeedee"],
 }
 
 
