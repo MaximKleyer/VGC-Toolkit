@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useState } from 'react';
 import { DataCtx } from '../App.jsx';
 import { post, emptySlot, emptyTeam, padTeam, slotsFromImport, teamMembers } from '../api.js';
 import {
-  MoveSelect, PokemonPicker, Sprite, StatPointsEditor, TypeChip,
+  MoveSelect, PokemonPicker, Sprite, StatPointsEditor, TypeChip, TYPE_HEX,
   useFullMon, useLearnset, itemLabel, stonesFor, megaSwitchTarget, switchForm, CategoryIcon, accuracyLabel,
 } from './shared.jsx';
 import LiveAnalysis from './LiveAnalysis.jsx';
@@ -21,7 +21,11 @@ function SlotCard({ index, slot, selected, onSelect, onClear }) {
       </button>
     );
   return (
-    <div className={`slot-tile ${selected ? 'selected' : ''}`} onClick={onSelect}>
+    <div
+      className={`slot-tile filled ${selected ? 'selected' : ''}`}
+      onClick={onSelect}
+      style={{ '--t1': TYPE_HEX[slot.types?.[0]], '--t2': TYPE_HEX[slot.types?.[1]] || TYPE_HEX[slot.types?.[0]] }}
+    >
       <button className="slot-x" onClick={(e) => { e.stopPropagation(); onClear(); }}>×</button>
       <span className="slot-num mono dim">{index + 1}</span>
       <Sprite id={slot.pokemonId} size={72} />

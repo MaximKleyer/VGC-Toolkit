@@ -43,7 +43,17 @@ const TABS = [
 
 const REGULATION_KEY = 'vgc-toolkit-regulation-v1';
 const THEME_KEY = 'vgc-toolkit-theme-v1';
-const THEMES = [['navy', 'Navy'], ['ember', 'Ember'], ['arena', 'Arena'], ['volt', 'Volt'], ['crimson', 'Crimson'], ['daylight', 'Daylight']];
+// Dark (default) or light. Older saved choices map onto the nearest mode.
+const MODES = [['dark', '☾', 'Dark mode'], ['light', '☀', 'Light mode']];
+const savedMode = (v) => (v === 'light' || v === 'daylight' ? 'light' : 'dark');
+// The band at the top of every tab.
+const HEROES = {
+  builder: ['Build', 'Team Builder', 'Assemble your six, check legality, and get Wolfe’s playbook check and weakness review as you go.'],
+  damage: ['Calculate', 'Damage Calc', 'Exact Champions damage rolls with SP spreads, abilities, items, weather and terrain.'],
+  threats: ['Scout', 'Threat Scan', 'Every popular ladder set against your team: who threatens whom, and how hard.'],
+  preview: ['Plan', 'Team Preview', 'See their six, choose your four and your lead, with the reasons behind each choice.'],
+  battle: ['Practice', 'Battle', 'Play your team against the bot on the real Showdown engine, with a turn read every turn.'],
+};
 const TAB_KEY = 'vgc-toolkit-tab-v1';
 
 export default function App() {
@@ -53,9 +63,9 @@ export default function App() {
   // The item pool follows the regulation: experimental items exist only in theirs.
   const [items, setItems] = useState([]);
   const [regs, setRegs] = useState([]);
-  // Colour theme: stamps data-theme on <html>; styles.css maps each name to a token set.
+  // Dark / light: stamps data-theme on <html>; styles.css maps each to a token set.
   const [theme, setTheme] = useState(() => {
-    try { return localStorage.getItem(THEME_KEY) || 'navy'; } catch { return 'navy'; }
+    try { return savedMode(localStorage.getItem(THEME_KEY)); } catch { return 'dark'; }
   });
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -72,7 +82,11 @@ export default function App() {
   const [tab, setTab] = useState(() => {
     try { return localStorage.getItem(TAB_KEY) || 'builder'; } catch { return 'builder'; }
   });
-  useEffect(() => { try { localStorage.setItem(TAB_KEY, tab); } catch { /* ignore */ } }, [tab]);
+  useEffect(() => {
+    // Each tab has its own accent colour (styles.css, data-page).
+    document.documentElement.dataset.page = tab;
+    try { localStorage.setItem(TAB_KEY, tab); } catch { /* ignore */ }
+  }, [tab]);
   const [team, setTeam] = useState(restoreTeam);
   const [calcPreset, setCalcPreset] = useState(null);
   // The opponent team (Team Builder -> Opponent team) and the shared team library.
@@ -172,6 +186,7 @@ export default function App() {
     <DataCtx.Provider value={data}>
       <header className="topbar">
         <h1 className="brand">
+          <span className="logo" aria-hidden="true" />
           Champions <span>VGC Toolkit</span>
         </h1>
         <nav className="tabs">
@@ -195,14 +210,15 @@ export default function App() {
             ))}
           </select>
         </label>
-        <label className="reg-badge" title="Colour theme (saved in this browser)">
-          Theme
-          <select value={theme} onChange={(e) => setTheme(e.target.value)}>
-            {THEMES.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
-          </select>
-        </label>
+        <div className="mode-toggle" role="group" aria-label="Colour mode">
+          {MODES.map(([id, icon, label]) => (
+            <button key={id} className={theme === id ? 'on' : ''} title={label} aria-label={label}
+              aria-pressed={theme === id} onClick={() => setTheme(id)}>{icon}</button>
+          ))}
+        </div>
       </header>
       <main>
+        <PageHero tab={tab} regulation={regs.find((r) => r.regulation === regulation)} team={team} />
         <ErrorBoundary key={tab}>
         {tab === 'builder' && <TeamBuilder team={team} setTeam={setTeam} />}
         {tab === 'damage' && (
@@ -221,5 +237,21 @@ export default function App() {
         </ErrorBoundary>
       </main>
     </DataCtx.Provider>
+  );
+}
+
+function PageHero({ tab, regulation, team }) {
+  const [eyebrow, title, blurb] = HEROES[tab] || HEROES.builder;
+  const filled = team.filter((s) => s.pokemonId).length;
+  return (
+    <section className="page-hero">
+      <div className="eyebrow">{eyebrow}</div>
+      <h2>{title}</h2>
+      <p>{blurb}</p>
+      <div className="hero-chips">
+        {regulation && <span>{regulation.label || regulation.regulation}{regulation.experimental ? ' · predictions' : ''}</span>}
+        {tab === 'builder' && <span>{filled} of 6 slots filled</span>}
+      </div>
+    </section>
   );
 }

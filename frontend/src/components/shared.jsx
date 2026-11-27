@@ -6,6 +6,13 @@ const STAT_LABELS = { hp: 'HP', atk: 'Atk', def: 'Def', spa: 'SpA', spd: 'SpD', 
 export const MAX_SP_TOTAL = 66;
 export const MAX_SP_STAT = 32;
 
+// Bright type colours for accents (card stripes); the chips keep their own darker fills.
+export const TYPE_HEX = {
+  Normal: '#a8a77a', Fire: '#f08030', Water: '#5b8def', Electric: '#f2c531', Grass: '#5fbd58', Ice: '#74cec0',
+  Fighting: '#c03028', Poison: '#a040a0', Ground: '#d8b85a', Flying: '#8f9be8', Psychic: '#f85888', Bug: '#a8b820',
+  Rock: '#b8a038', Ghost: '#705898', Dragon: '#6f38f8', Dark: '#6b5a50', Steel: '#8e97b5', Fairy: '#ee99ac',
+};
+
 export function TypeChip({ t }) {
   return <span className={`type-chip type-${t.toLowerCase()}`}>{t}</span>;
 }

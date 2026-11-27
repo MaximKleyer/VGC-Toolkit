@@ -237,14 +237,16 @@ Salt and Liquid Voice along the way.
 
 ## Themes
 
-The header's **Theme** selector switches the whole UI between six palettes:
-Navy (the original), Ember, Arena, Volt, Crimson and Daylight (light). The
-choice is saved in the browser. Every surface colour in `frontend/src/styles.css`
-is a token on `:root`, and each theme is a `:root[data-theme="name"]` block that
-redefines them; type colours, the physical / special icons, weather and terrain
-tints and the p1 / p2 side colours stay fixed because they carry meaning. To add
-a theme, copy a block, change the values, and add the name to `THEMES` in
-`App.jsx`.
+The header has a dark / light switch (saved in the browser); dark is the
+default. Every tab opens with a coloured page header and has its own accent:
+coral for the Team Builder and Battle, violet for the Damage Calc, amber for
+the Threat Scan, teal for Team Preview. The active tab, page header, panel
+titles and primary buttons follow it. Every surface colour is a token on
+`:root` in `frontend/src/styles.css`; `:root[data-theme="light"]` redefines
+them and `:root[data-page="..."]` sets each tab's accent. Type colours, the
+physical / special icons, weather and terrain tints and the p1 / p2 side
+colours stay fixed because they carry meaning. Team Builder cards carry a
+stripe in their Pokemon's type colours (`TYPE_HEX` in `shared.jsx`).
 
 ## Battle tab (Showdown simulator + practice bot)
 
