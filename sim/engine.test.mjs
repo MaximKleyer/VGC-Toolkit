@@ -413,3 +413,36 @@ test('forced replacements with one Pokémon left are "switch N, pass"', async ()
   assert.equal(battle.state.sides.p1.active[0]?.species, 'Kingambit');
   assert.equal(battle.state.sides.p1.active[1]?.fainted, true, 'the passed slot stays empty (its fainted occupant is shown greyed out)');
 });
+
+// Regulation M-D prediction (M-D-EXP): the leaked abilities change real battles.
+// Mega Tatsugiri gets Sp. Atk +1 as it Mega Evolves (Premium Grade), and Mega
+// Heatran gets Defense +2 from a Water hit (Water Compaction).
+test('predicted M-D Megas: Premium Grade and Water Compaction trigger in battle', async () => {
+  patchChampionsData();
+  const dex = Dex.forFormat(resolveFormat('gen9championsvgc2026regmdexp'));
+  assert.equal(SYNTHETIC_FORMATS.gen9championsvgc2026regmdexp.experimental, true);
+  assert.equal(dex.species.get('Tatsugiri-Mega').abilities[0], 'Premium Grade');
+  assert.equal(dex.species.get('Heatran-Mega').abilities[0], 'Water Compaction');
+  const p1 = Teams.import(`Tatsugiri @ Tatsugirinite\nAbility: Commander\nLevel: 50\n- Surf\n\nIndeedee-F @ Focus Sash\nAbility: Psychic Surge\nLevel: 50\n- Protect\n`);
+  const p2 = Teams.import(`Heatran @ Heatranite\nAbility: Flash Fire\nLevel: 50\n- Protect\n- Flash Cannon\n\nKingambit @ Black Glasses\nAbility: Defiant\nLevel: 50\n- Protect\n`);
+  const stream = new BattleStream();
+  const streams = getPlayerStreams(stream);
+  const spec = { formatid: 'gen9championsdoublescustomgame', seed: [5, 6, 7, 8] };
+  streams.omniscient.write(`>start ${JSON.stringify(spec)}\n>player p1 ${JSON.stringify({ name: 'A', team: Teams.pack(p1) })}\n>player p2 ${JSON.stringify({ name: 'B', team: Teams.pack(p2) })}`);
+  const seen = [];
+  let done = false;
+  const timer = setTimeout(() => { done = true; stream.destroy(); }, 15000);
+  for await (const chunk of streams.omniscient) {
+    for (const line of chunk.split('\n')) {
+      seen.push(line);
+      if (line.startsWith('|teampreview')) streams.omniscient.write('>p1 team 12\n>p2 team 12');
+      if (line === '|turn|1') streams.omniscient.write('>p1 move 1 mega, move 1\n>p2 move 2 1 mega, move 1');
+      if (line === '|turn|2' || line.startsWith('|win|') || line.startsWith('|error|')) done = true;
+    }
+    if (done) { stream.destroy(); break; }
+  }
+  clearTimeout(timer);
+  assert.ok(!seen.some((l) => l.startsWith('|error|')), seen.filter((l) => l.startsWith('|error|')).join(' ; '));
+  assert.ok(seen.some((l) => /^\|-boost\|p1a: Tatsugiri\|spa\|1/.test(l)), `Premium Grade: ${seen.filter((l) => /Tatsugiri/.test(l)).join(' ; ')}`);
+  assert.ok(seen.some((l) => /^\|-boost\|p2a: Heatran\|def\|2/.test(l)), `Water Compaction: ${seen.filter((l) => /Heatran/.test(l)).join(' ; ')}`);
+});

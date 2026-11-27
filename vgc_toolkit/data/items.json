@@ -1203,5 +1203,27 @@
   "regulations": [
    "M-C"
   ]
+ },
+ "tatsugirinite": {
+  "id": "tatsugirinite",
+  "name": "Tatsugirinite",
+  "effect": "A Mega Stone. The matching Pokemon can Mega Evolve while holding it.",
+  "category": "mega_stone",
+  "mega_form": "tatsugiri-mega",
+  "regulations": [
+   "M-D-EXP"
+  ],
+  "experimental": true
+ },
+ "heatranite": {
+  "id": "heatranite",
+  "name": "Heatranite",
+  "effect": "A Mega Stone. The matching Pokemon can Mega Evolve while holding it.",
+  "category": "mega_stone",
+  "mega_form": "heatran-mega",
+  "regulations": [
+   "M-D-EXP"
+  ],
+  "experimental": true
  }
 }

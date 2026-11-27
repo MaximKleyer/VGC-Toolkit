@@ -20,7 +20,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 18.6
  },
@@ -46,7 +47,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 3.9
  },
@@ -70,7 +72,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "sceptile-mega"
@@ -98,7 +101,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "blaziken-mega"
@@ -126,7 +130,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "swampert-mega"
@@ -155,7 +160,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "mawile-mega"
@@ -183,7 +189,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "metagross-mega"
@@ -211,7 +218,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "staraptor-mega"
@@ -239,7 +247,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 60.5
  },
@@ -265,7 +274,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "scolipede-mega"
@@ -294,7 +304,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "scrafty-mega"
@@ -320,7 +331,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "eelektross-mega"
@@ -349,7 +361,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "pyroar-mega"
@@ -378,7 +391,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "malamar-mega"
@@ -407,7 +421,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "barbaracle-mega"
@@ -436,7 +451,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "dragalge-mega"
@@ -465,7 +481,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 61
  },
@@ -489,7 +506,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "falinks-mega"
@@ -518,7 +536,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 60.5
  },
@@ -542,7 +561,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 15
  },
@@ -568,7 +588,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 56
  },
@@ -592,7 +613,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 30
  },
@@ -617,7 +639,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "venusaur-mega"
@@ -645,7 +668,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "charizard-mega-x",
@@ -673,7 +697,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "blastoise-mega"
@@ -701,7 +726,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "beedrill-mega"
@@ -730,7 +756,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "pidgeot-mega"
@@ -758,7 +785,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 65
  },
@@ -782,7 +810,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 6
  },
@@ -806,7 +835,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "raichu-mega-x",
@@ -834,7 +864,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 21
  },
@@ -859,7 +890,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "clefable-mega"
@@ -886,7 +918,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 19.9
  },
@@ -911,7 +944,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 19.9
  },
@@ -935,7 +969,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 155
  },
@@ -961,7 +996,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 168
  },
@@ -986,7 +1022,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "alakazam-mega"
@@ -1014,7 +1051,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 130
  },
@@ -1039,7 +1077,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "victreebel-mega"
@@ -1068,7 +1107,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "slowbro-mega"
@@ -1097,7 +1137,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 70.5
  },
@@ -1121,7 +1162,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "gengar-mega"
@@ -1149,7 +1191,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "kangaskhan-mega"
@@ -1178,7 +1221,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "starmie-mega"
@@ -1206,7 +1250,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "pinsir-mega"
@@ -1234,7 +1279,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 88.4
  },
@@ -1259,7 +1305,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 115
  },
@@ -1285,7 +1332,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 110
  },
@@ -1311,7 +1359,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 85
  },
@@ -1336,7 +1385,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "gyarados-mega"
@@ -1363,7 +1413,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 4
  },
@@ -1387,7 +1438,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 29
  },
@@ -1411,7 +1463,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 24.5
  },
@@ -1435,7 +1488,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 25
  },
@@ -1461,7 +1515,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "aerodactyl-mega"
@@ -1489,7 +1544,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 460
  },
@@ -1514,7 +1570,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "dragonite-mega"
@@ -1541,7 +1598,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "meganium-mega"
@@ -1568,7 +1626,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 79.5
  },
@@ -1593,7 +1652,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 69.8
  },
@@ -1617,7 +1677,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "feraligatr-mega"
@@ -1646,7 +1707,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 33.5
  },
@@ -1670,7 +1732,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "ampharos-mega"
@@ -1699,7 +1762,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 28.5
  },
@@ -1724,7 +1788,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 33.9
  },
@@ -1748,7 +1813,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 26.5
  },
@@ -1772,7 +1838,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 27
  },
@@ -1798,7 +1865,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 79.5
  },
@@ -1824,7 +1892,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 79.5
  },
@@ -1849,7 +1918,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 125.8
  },
@@ -1875,7 +1945,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "steelix-mega"
@@ -1904,7 +1975,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "scizor-mega"
@@ -1933,7 +2005,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "heracross-mega"
@@ -1962,7 +2035,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "skarmory-mega"
@@ -1991,7 +2065,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "houndoom-mega"
@@ -2019,7 +2094,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "tyranitar-mega"
@@ -2048,7 +2124,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 28
  },
@@ -2074,7 +2151,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "gardevoir-mega"
@@ -2103,7 +2181,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "sableye-mega"
@@ -2132,7 +2211,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "aggron-mega"
@@ -2160,7 +2240,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "medicham-mega"
@@ -2188,7 +2269,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "manectric-mega"
@@ -2216,7 +2298,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "sharpedo-mega"
@@ -2245,7 +2328,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "camerupt-mega"
@@ -2273,7 +2357,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 80.4
  },
@@ -2298,7 +2383,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "altaria-mega"
@@ -2326,7 +2412,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 162
  },
@@ -2349,7 +2436,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 0.8
  },
@@ -2374,7 +2462,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "banette-mega"
@@ -2400,7 +2489,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "chimecho-mega"
@@ -2428,7 +2518,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "absol-mega",
@@ -2457,7 +2548,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "glalie-mega"
@@ -2485,7 +2577,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 310
  },
@@ -2510,7 +2603,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 55
  },
@@ -2535,7 +2629,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 84.5
  },
@@ -2560,7 +2655,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 42
  },
@@ -2586,7 +2682,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 14.5
  },
@@ -2610,7 +2707,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 102.5
  },
@@ -2635,7 +2733,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 149.5
  },
@@ -2660,7 +2759,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "lopunny-mega"
@@ -2688,7 +2788,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 108
  },
@@ -2713,7 +2814,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "garchomp-mega",
@@ -2743,7 +2845,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "lucario-mega",
@@ -2771,7 +2874,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 300
  },
@@ -2797,7 +2901,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 44.4
  },
@@ -2822,7 +2927,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "abomasnow-mega"
@@ -2850,7 +2956,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 34
  },
@@ -2876,7 +2983,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 282.8
  },
@@ -2900,7 +3008,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 25.5
  },
@@ -2924,7 +3033,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 25.9
  },
@@ -2950,7 +3060,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 42.5
  },
@@ -2976,7 +3087,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 291
  },
@@ -3001,7 +3113,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "gallade-mega"
@@ -3029,7 +3142,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "froslass-mega"
@@ -3056,7 +3170,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 0.3
  },
@@ -3080,7 +3195,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 63
  },
@@ -3105,7 +3221,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "emboar-mega"
@@ -3132,7 +3249,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 94.6
  },
@@ -3157,7 +3275,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 58.2
  },
@@ -3182,7 +3301,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 27
  },
@@ -3207,7 +3327,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 37.5
  },
@@ -3231,7 +3352,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 30.5
  },
@@ -3255,7 +3377,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 28
  },
@@ -3279,7 +3402,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 29
  },
@@ -3305,7 +3429,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "excadrill-mega"
@@ -3333,7 +3458,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "audino-mega"
@@ -3361,7 +3487,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 87
  },
@@ -3387,7 +3514,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 6.6
  },
@@ -3413,7 +3541,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 96.3
  },
@@ -3436,7 +3565,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 76.5
  },
@@ -3461,7 +3591,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 107.3
  },
@@ -3484,7 +3615,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 81.1
  },
@@ -3508,7 +3640,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 73
  },
@@ -3533,7 +3666,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 20.1
  },
@@ -3558,7 +3692,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 57.5
  },
@@ -3583,7 +3718,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 5
  },
@@ -3609,7 +3745,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "chandelure-mega"
@@ -3637,7 +3774,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 260
  },
@@ -3663,7 +3801,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 11
  },
@@ -3687,7 +3826,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 20.5
  },
@@ -3713,7 +3853,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "golurk-mega"
@@ -3740,7 +3881,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 160
  },
@@ -3765,7 +3907,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 46
  },
@@ -3790,7 +3933,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "chesnaught-mega"
@@ -3818,7 +3962,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "delphox-mega"
@@ -3847,7 +3992,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "greninja-mega"
@@ -3876,7 +4022,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 42.4
  },
@@ -3901,7 +4048,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 24.5
  },
@@ -3927,7 +4075,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 17
  },
@@ -3951,7 +4100,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "floette-eternal-mega"
@@ -3978,7 +4128,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 10
  },
@@ -4004,7 +4155,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 136
  },
@@ -4027,7 +4179,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 28
  },
@@ -4052,7 +4205,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "meowstic-m-mega"
@@ -4080,7 +4234,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "meowstic-f-mega"
@@ -4107,7 +4262,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 53
  },
@@ -4131,7 +4287,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 15.5
  },
@@ -4155,7 +4312,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 5
  },
@@ -4178,7 +4336,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 35.3
  },
@@ -4204,7 +4363,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 21
  },
@@ -4229,7 +4389,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 270
  },
@@ -4254,7 +4415,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 225
  },
@@ -4278,7 +4440,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 23.5
  },
@@ -4304,7 +4467,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "hawlucha-mega"
@@ -4333,7 +4497,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 2.2
  },
@@ -4358,7 +4523,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 150.5
  },
@@ -4384,7 +4550,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 334.1
  },
@@ -4409,7 +4576,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 3
  },
@@ -4435,7 +4603,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 71
  },
@@ -4461,7 +4630,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 12.5
  },
@@ -4486,7 +4656,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 505
  },
@@ -4512,7 +4683,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 262.4
  },
@@ -4538,7 +4710,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 85
  },
@@ -4563,7 +4736,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 36.6
  },
@@ -4588,7 +4762,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 37
  },
@@ -4613,7 +4788,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 83
  },
@@ -4638,7 +4814,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 44
  },
@@ -4664,7 +4841,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 26
  },
@@ -4690,7 +4868,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "crabominable-mega"
@@ -4718,7 +4897,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 25
  },
@@ -4741,7 +4921,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 25
  },
@@ -4767,7 +4948,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 14.5
  },
@@ -4792,7 +4974,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 920
  },
@@ -4817,7 +5000,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 82
  },
@@ -4842,7 +5026,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 22.2
  },
@@ -4867,7 +5052,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 21.4
  },
@@ -4893,7 +5079,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 76
  },
@@ -4917,7 +5104,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 82.8
  },
@@ -4941,7 +5129,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 0.7
  },
@@ -4967,7 +5156,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "drampa-mega"
@@ -4996,7 +5186,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 78.2
  },
@@ -5022,7 +5213,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 75
  },
@@ -5048,7 +5240,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 1
  },
@@ -5074,7 +5267,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 13
  },
@@ -5099,7 +5293,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 65.5
  },
@@ -5123,7 +5318,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 0.4
  },
@@ -5149,7 +5345,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 5.1
  },
@@ -5175,7 +5372,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 58.2
  },
@@ -5199,7 +5397,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 66.6
  },
@@ -5223,7 +5422,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 0.5
  },
@@ -5247,7 +5447,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 3
  },
@@ -5273,7 +5474,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 50
  },
@@ -5299,7 +5501,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 95.1
  },
@@ -5325,7 +5528,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 89
  },
@@ -5350,7 +5554,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 110
  },
@@ -5375,7 +5580,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 110
  },
@@ -5401,7 +5607,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 43
  },
@@ -5426,7 +5633,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 31.2
  },
@@ -5451,7 +5659,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 326.5
  },
@@ -5476,7 +5685,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 61.9
  },
@@ -5501,7 +5711,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 2.3
  },
@@ -5526,7 +5737,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 240
  },
@@ -5551,7 +5763,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 85
  },
@@ -5576,7 +5789,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 62
  },
@@ -5601,7 +5815,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 113
  },
@@ -5627,7 +5842,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "scovillain-mega"
@@ -5655,7 +5871,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 90
  },
@@ -5681,7 +5898,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 112.8
  },
@@ -5704,7 +5922,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 60.2
  },
@@ -5728,7 +5947,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 310
  },
@@ -5753,7 +5973,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "glimmora-mega"
@@ -5782,7 +6003,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 160
  },
@@ -5808,7 +6030,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 120
  },
@@ -5833,7 +6056,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 2.2
  },
@@ -5858,7 +6082,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 60
  },
@@ -5884,7 +6109,8 @@
   ],
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 93
  },
@@ -5910,7 +6136,8 @@
   "mega_stone": "Clefablite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 42.3
  },
@@ -5936,7 +6163,8 @@
   "mega_stone": "Victreebelite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 125.5
  },
@@ -5962,7 +6190,8 @@
   "mega_stone": "Starminite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 80
  },
@@ -5988,7 +6217,8 @@
   "mega_stone": "Dragoninite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 290
  },
@@ -6014,7 +6244,8 @@
   "mega_stone": "Meganiumite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 201
  },
@@ -6040,7 +6271,8 @@
   "mega_stone": "Feraligite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 108.8
  },
@@ -6066,7 +6298,8 @@
   "mega_stone": "Skarmorite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 40.4
  },
@@ -6092,7 +6325,8 @@
   "mega_stone": "Froslassite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 29.6
  },
@@ -6118,7 +6352,8 @@
   "mega_stone": "Emboarite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 180.3
  },
@@ -6144,7 +6379,8 @@
   "mega_stone": "Excadrite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 60
  },
@@ -6170,7 +6406,8 @@
   "mega_stone": "Scolipite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 230.5
  },
@@ -6196,7 +6433,8 @@
   "mega_stone": "Scraftinite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 31
  },
@@ -6221,7 +6459,8 @@
   "mega_stone": "Eelektrossite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 180
  },
@@ -6247,7 +6486,8 @@
   "mega_stone": "Chandelurite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 69.6
  },
@@ -6273,7 +6513,8 @@
   "mega_stone": "Chesnaughtite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 90
  },
@@ -6299,7 +6540,8 @@
   "mega_stone": "Delphoxite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 39
  },
@@ -6325,7 +6567,8 @@
   "mega_stone": "Greninjite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 40
  },
@@ -6351,7 +6594,8 @@
   "mega_stone": "Pyroarite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 93.3
  },
@@ -6376,7 +6620,8 @@
   "mega_stone": "Floettite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 100.8
  },
@@ -6402,7 +6647,8 @@
   "mega_stone": "Malamarite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 69.8
  },
@@ -6428,7 +6674,8 @@
   "mega_stone": "Barbaracite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 100
  },
@@ -6454,7 +6701,8 @@
   "mega_stone": "Dragalgite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 100.3
  },
@@ -6480,7 +6728,8 @@
   "mega_stone": "Hawluchanite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 25
  },
@@ -6506,7 +6755,8 @@
   "mega_stone": "Drampanite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 240.5
  },
@@ -6531,7 +6781,8 @@
   "mega_stone": "Falinksite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 99
  },
@@ -6556,7 +6807,8 @@
   "mega_stone": "Raichunite X",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 38
  },
@@ -6581,7 +6833,8 @@
   "mega_stone": "Raichunite Y",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 26
  },
@@ -6607,7 +6860,8 @@
   "mega_stone": "Chimechite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 8
  },
@@ -6632,7 +6886,8 @@
   "mega_stone": "Absolite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 49
  },
@@ -6658,7 +6913,8 @@
   "mega_stone": "Staraptite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 50
  },
@@ -6684,7 +6940,8 @@
   "mega_stone": "Garchompite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 95
  },
@@ -6710,7 +6967,8 @@
   "mega_stone": "Lucarionite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 57.5
  },
@@ -6736,7 +6994,8 @@
   "mega_stone": "Golurkite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 330
  },
@@ -6762,7 +7021,8 @@
   "mega_stone": "Crabominite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 252.8
  },
@@ -6788,7 +7048,8 @@
   "mega_stone": "Scovillainite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 22
  },
@@ -6814,7 +7075,8 @@
   "mega_stone": "Glimmoranite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 77
  },
@@ -6840,7 +7102,8 @@
   "mega_stone": "Abomasite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 185
  },
@@ -6865,7 +7128,8 @@
   "forme_of": "aegislash",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 53
  },
@@ -6891,7 +7155,8 @@
   "mega_stone": "Aerodactylite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 79
  },
@@ -6916,7 +7181,8 @@
   "mega_stone": "Aggronite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 395
  },
@@ -6941,7 +7207,8 @@
   "mega_stone": "Alakazite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 48
  },
@@ -6967,7 +7234,8 @@
   "mega_stone": "Altarianite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 20.6
  },
@@ -6993,7 +7261,8 @@
   "mega_stone": "Ampharosite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 61.5
  },
@@ -7019,7 +7288,8 @@
   "mega_stone": "Audinite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 32
  },
@@ -7044,7 +7314,8 @@
   "mega_stone": "Banettite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 13
  },
@@ -7070,7 +7341,8 @@
   "mega_stone": "Beedrillite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 40.5
  },
@@ -7095,7 +7367,8 @@
   "mega_stone": "Blastoisinite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 101.1
  },
@@ -7121,7 +7394,8 @@
   "mega_stone": "Cameruptite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 320.5
  },
@@ -7147,7 +7421,8 @@
   "mega_stone": "Charizardite X",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 110.5
  },
@@ -7173,7 +7448,8 @@
   "mega_stone": "Charizardite Y",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 100.5
  },
@@ -7199,7 +7475,8 @@
   "mega_stone": "Galladite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 56.4
  },
@@ -7225,7 +7502,8 @@
   "mega_stone": "Gardevoirite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 48.4
  },
@@ -7251,7 +7529,8 @@
   "mega_stone": "Gengarite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 40.5
  },
@@ -7276,7 +7555,8 @@
   "mega_stone": "Glalitite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 350.2
  },
@@ -7302,7 +7582,8 @@
   "mega_stone": "Gyaradosite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 305
  },
@@ -7328,7 +7609,8 @@
   "mega_stone": "Heracronite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 62.5
  },
@@ -7354,7 +7636,8 @@
   "mega_stone": "Houndoominite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 49.5
  },
@@ -7379,7 +7662,8 @@
   "mega_stone": "Kangaskhanite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 100
  },
@@ -7405,7 +7689,8 @@
   "mega_stone": "Lopunnite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 28.3
  },
@@ -7431,7 +7716,8 @@
   "ability_source": "champions_curated",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 25
  },
@@ -7456,7 +7742,8 @@
   "mega_stone": "Manectite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 44
  },
@@ -7482,7 +7769,8 @@
   "mega_stone": "Medichamite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 31.5
  },
@@ -7507,7 +7795,8 @@
   "mega_stone": "Meowsticite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 10.1
  },
@@ -7532,7 +7821,8 @@
   "mega_stone": "Meowsticite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 10.1
  },
@@ -7556,7 +7846,8 @@
   "ability_source": "champions_curated",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 97.4
  },
@@ -7582,7 +7873,8 @@
   "mega_stone": "Pidgeotite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 50.5
  },
@@ -7608,7 +7900,8 @@
   "mega_stone": "Pinsirite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 59
  },
@@ -7633,7 +7926,8 @@
   "ability_source": "champions_curated",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 0.3
  },
@@ -7658,7 +7952,8 @@
   "ability_source": "champions_curated",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 0.3
  },
@@ -7683,7 +7978,8 @@
   "ability_source": "champions_curated",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 0.3
  },
@@ -7708,7 +8004,8 @@
   "ability_source": "champions_curated",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 0.3
  },
@@ -7733,7 +8030,8 @@
   "ability_source": "champions_curated",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 0.3
  },
@@ -7759,7 +8057,8 @@
   "mega_stone": "Sablenite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 161
  },
@@ -7785,7 +8084,8 @@
   "mega_stone": "Scizorite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 125
  },
@@ -7811,7 +8111,8 @@
   "mega_stone": "Sharpedonite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 130.3
  },
@@ -7837,7 +8138,8 @@
   "mega_stone": "Slowbronite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 120
  },
@@ -7863,7 +8165,8 @@
   "mega_stone": "Steelixite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 740
  },
@@ -7889,7 +8192,8 @@
   "mega_stone": "Tyranitarite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 255
  },
@@ -7915,7 +8219,8 @@
   "mega_stone": "Venusaurite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 155.5
  },
@@ -7941,7 +8246,8 @@
   "mega_stone": "Swampertite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 102
  },
@@ -7967,7 +8273,8 @@
   "mega_stone": "Sceptilite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 55.2
  },
@@ -7993,7 +8300,8 @@
   "mega_stone": "Blazikenite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 52
  },
@@ -8019,7 +8327,8 @@
   "mega_stone": "Metagrossite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 942.9
  },
@@ -8045,7 +8354,8 @@
   "mega_stone": "Mawilite",
   "regulations": [
    "M-B",
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 23.5
  },
@@ -8068,7 +8378,8 @@
    "Grassy Surge"
   ],
   "regulations": [
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 90
  },
@@ -8092,7 +8403,8 @@
    "Moxie"
   ],
   "regulations": [
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "salamence-mega"
@@ -8118,7 +8430,8 @@
    "Emergency Exit"
   ],
   "regulations": [
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "golisopod-mega"
@@ -8145,7 +8458,8 @@
    "Ice Body"
   ],
   "regulations": [
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "mega_forms": [
    "baxcalibur-mega"
@@ -8173,7 +8487,8 @@
   "mega_of": "salamence",
   "mega_stone": "Salamencite",
   "regulations": [
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 112.6
  },
@@ -8198,7 +8513,8 @@
   "mega_of": "golisopod",
   "mega_stone": "Golisopodite",
   "regulations": [
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 148
  },
@@ -8223,7 +8539,8 @@
   "mega_of": "baxcalibur",
   "mega_stone": "Baxcaliburite",
   "regulations": [
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 315
  },
@@ -8248,7 +8565,8 @@
   "mega_of": "absol",
   "mega_stone": "Absolite Z",
   "regulations": [
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 49
  },
@@ -8272,7 +8590,8 @@
   "mega_of": "garchomp",
   "mega_stone": "Garchompite Z",
   "regulations": [
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 99
  },
@@ -8297,7 +8616,8 @@
   "mega_of": "lucario",
   "mega_stone": "Lucarionite Z",
   "regulations": [
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 49.4
  },
@@ -8322,7 +8642,8 @@
    "Psychic Surge"
   ],
   "regulations": [
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 28
  },
@@ -8347,7 +8668,8 @@
    "Psychic Surge"
   ],
   "regulations": [
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 28
  },
@@ -8370,7 +8692,8 @@
    "Electric Surge"
   ],
   "regulations": [
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 1
  },
@@ -8393,7 +8716,8 @@
    "Libero"
   ],
   "regulations": [
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 33
  },
@@ -8416,7 +8740,8 @@
    "Sniper"
   ],
   "regulations": [
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 45.2
  },
@@ -8441,7 +8766,8 @@
    "Frisk"
   ],
   "regulations": [
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 12
  },
@@ -8465,7 +8791,8 @@
    "Unnerve"
   ],
   "regulations": [
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 32
  },
@@ -8489,7 +8816,8 @@
    "Rattled"
   ],
   "regulations": [
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 33
  },
@@ -8514,7 +8842,8 @@
    "Defiant"
   ],
   "regulations": [
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 15
  },
@@ -8539,7 +8868,8 @@
    "Technician"
   ],
   "regulations": [
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 54.5
  },
@@ -8563,7 +8893,8 @@
    "Gluttony"
   ],
   "regulations": [
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 80
  },
@@ -8586,7 +8917,8 @@
    "Grass Pelt"
   ],
   "regulations": [
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 91
  },
@@ -8610,7 +8942,8 @@
    "Stakeout"
   ],
   "regulations": [
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 19.9
  },
@@ -8635,7 +8968,8 @@
    "Technician"
   ],
   "regulations": [
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 40
  },
@@ -8660,7 +8994,8 @@
    "Technician"
   ],
   "regulations": [
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 40
  },
@@ -8683,7 +9018,8 @@
    "Technician"
   ],
   "regulations": [
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 39
  },
@@ -8707,7 +9043,8 @@
    "Steely Spirit"
   ],
   "regulations": [
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 28
  },
@@ -8730,7 +9067,8 @@
    "Scrappy"
   ],
   "regulations": [
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 117
  },
@@ -8754,7 +9092,8 @@
    "Harvest"
   ],
   "regulations": [
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 48.2
  },
@@ -8779,7 +9118,8 @@
    "Iron Fist"
   ],
   "regulations": [
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 41
  },
@@ -8804,7 +9144,8 @@
    "Guts"
   ],
   "regulations": [
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 2.4
  },
@@ -8829,7 +9170,8 @@
    "Sheer Force"
   ],
   "regulations": [
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 2.4
  },
@@ -8853,8 +9195,117 @@
    "Stakeout"
   ],
   "regulations": [
-   "M-C"
+   "M-C",
+   "M-D-EXP"
   ],
   "weight_kg": 61
+ },
+ "tatsugiri": {
+  "id": "tatsugiri",
+  "name": "Tatsugiri",
+  "types": [
+   "Dragon",
+   "Water"
+  ],
+  "base": {
+   "hp": 68,
+   "atk": 50,
+   "def": 60,
+   "spa": 120,
+   "spd": 95,
+   "spe": 82
+  },
+  "abilities": [
+   "Commander",
+   "Storm Drain"
+  ],
+  "regulations": [
+   "M-D-EXP"
+  ],
+  "weight_kg": 8,
+  "experimental": true,
+  "mega_forms": [
+   "tatsugiri-mega"
+  ]
+ },
+ "tatsugiri-mega": {
+  "id": "tatsugiri-mega",
+  "name": "Mega Tatsugiri",
+  "types": [
+   "Dragon",
+   "Water"
+  ],
+  "base": {
+   "hp": 68,
+   "atk": 65,
+   "def": 90,
+   "spa": 135,
+   "spd": 125,
+   "spe": 92
+  },
+  "abilities": [
+   "Premium Grade"
+  ],
+  "regulations": [
+   "M-D-EXP"
+  ],
+  "weight_kg": 24,
+  "experimental": true,
+  "mega_of": "tatsugiri",
+  "mega_stone": "Tatsugirinite"
+ },
+ "heatran": {
+  "id": "heatran",
+  "name": "Heatran",
+  "types": [
+   "Fire",
+   "Steel"
+  ],
+  "base": {
+   "hp": 91,
+   "atk": 90,
+   "def": 106,
+   "spa": 130,
+   "spd": 106,
+   "spe": 77
+  },
+  "abilities": [
+   "Flash Fire",
+   "Flame Body"
+  ],
+  "regulations": [
+   "M-D-EXP"
+  ],
+  "weight_kg": 430,
+  "experimental": true,
+  "mega_forms": [
+   "heatran-mega"
+  ]
+ },
+ "heatran-mega": {
+  "id": "heatran-mega",
+  "name": "Mega Heatran",
+  "types": [
+   "Fire",
+   "Steel"
+  ],
+  "base": {
+   "hp": 91,
+   "atk": 120,
+   "def": 106,
+   "spa": 175,
+   "spd": 141,
+   "spe": 67
+  },
+  "abilities": [
+   "Water Compaction"
+  ],
+  "regulations": [
+   "M-D-EXP"
+  ],
+  "weight_kg": 570,
+  "experimental": true,
+  "mega_of": "heatran",
+  "mega_stone": "Heatranite"
  }
 }

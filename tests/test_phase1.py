@@ -94,9 +94,10 @@ class TestData:
     def test_roster_size_and_megas(self):
         dex = dataio.pokedex()
         # 310 M-B forms + the 33 Regulation M-C additions (2026-09-08)
-        assert len(dex) == 343
+        # + 4 predicted M-D forms (Tatsugiri, Heatran and their Megas; M-D-EXP)
+        assert len(dex) == 347
         megas = [m for m in dex.values() if "mega_of" in m]
-        assert len(megas) == 82
+        assert len(megas) == 84
         # Every mega's base form exists and back-links
         for mega in megas:
             base = dataio.get_pokemon(mega["mega_of"])
@@ -152,8 +153,8 @@ class TestData:
         stones = [i for i in items.values() if i["category"] == "mega_stone"]
         linked = [s for s in stones if s.get("mega_form")]
         # Mega stones link to a mega form (meowstic m/f share Meowsticite);
-        # 75 M-B stones + 6 for the M-C megas.
-        assert len(linked) == 81
+        # 75 M-B stones + 6 for the M-C megas + 2 predicted for M-D (M-D-EXP).
+        assert len(linked) == 83
         for stone in linked:
             assert stone["mega_form"] in dataio.pokedex()
 

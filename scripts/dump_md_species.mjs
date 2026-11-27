@@ -1,0 +1,53 @@
+// Dump mainline data for the predicted Regulation M-D additions (Tatsugiri,
+// Heatran and their Megas) from the pokemon-showdown engine in sim/.
+//
+//   node scripts/dump_md_species.mjs > scripts/md_species.json
+//
+// Same schema as dump_mc_species.mjs: name, types, base stats, abilities,
+// weight and the Gen 8 + Gen 9 learnset per species, the moves those learnsets
+// use (moves.json schema), and the engine's Mega Stones.
+import { createRequire } from 'node:module';
+
+const require = createRequire(new URL('../sim/package.json', import.meta.url));
+const { Dex } = require('pokemon-showdown');
+const dex = Dex.mod('gen9');
+
+const SPECIES = { tatsugiri: 'Tatsugiri', 'tatsugiri-mega': 'Tatsugiri-Curly-Mega', heatran: 'Heatran', 'heatran-mega': 'Heatran-Mega' };
+
+function mainlineLearnset(name) {
+  const moves = new Set();
+  let sp = dex.species.get(name);
+  while (sp && sp.exists) {
+    const data = dex.species.getLearnsetData(sp.id);
+    for (const [move, sources] of Object.entries((data && data.learnset) || {})) {
+      if (sources.some((s) => s.startsWith('9') || s.startsWith('8'))) moves.add(dex.moves.get(move).name);
+    }
+    if (!data?.learnset && sp.baseSpecies !== sp.name) { sp = dex.species.get(sp.baseSpecies); continue; }
+    sp = sp.prevo ? dex.species.get(sp.prevo) : null;
+  }
+  return [...moves].sort();
+}
+
+const species = {}, moves = {}, stones = {};
+for (const [id, name] of Object.entries(SPECIES)) {
+  const sp = dex.species.get(name);
+  if (!sp.exists) throw new Error(`unknown species ${name}`);
+  const learnset = sp.isMega ? [] : mainlineLearnset(name);
+  species[id] = {
+    engine_id: sp.id, name: sp.name, types: sp.types, base: { ...sp.baseStats },
+    abilities: Object.values(sp.abilities), weight_kg: sp.weightkg, learnset,
+  };
+  if (sp.isMega) stones[id] = sp.requiredItem;
+  for (const mv of learnset) {
+    if (moves[mv]) continue;
+    const m = dex.moves.get(mv);
+    moves[mv] = { name: m.name, type: m.type, category: m.category, base_power: m.basePower,
+      accuracy: m.accuracy === true ? null : m.accuracy, pp: m.pp, priority: m.priority,
+      target: m.target, flags: m.flags, short_desc: m.shortDesc || m.desc || '' };
+  }
+}
+console.log(JSON.stringify({
+  _note: 'Gen 8 + Gen 9 mainline data from the pokemon-showdown engine in sim/ (scripts/dump_md_species.mjs) for the '
+       + 'predicted Regulation M-D additions. Consumed by scripts/add_md_exp.py.',
+  species, moves, stones,
+}, null, 1));

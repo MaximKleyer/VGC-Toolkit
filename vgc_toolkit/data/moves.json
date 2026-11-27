@@ -9113,5 +9113,22 @@
   },
   "short_desc": "Prevents both user and target from switching out.",
   "source": "mc_2026-09: gen9 mainline definition (move added to the pool with Regulation M-C)"
+ },
+ "Magma Storm": {
+  "name": "Magma Storm",
+  "type": "Fire",
+  "category": "Special",
+  "base_power": 100,
+  "accuracy": 75,
+  "pp": 5,
+  "priority": 0,
+  "target": "normal",
+  "flags": {
+   "protect": 1,
+   "mirror": 1,
+   "metronome": 1
+  },
+  "short_desc": "Traps and damages the target for 4-5 turns.",
+  "source": "engine dump for the M-D prediction (scripts/dump_md_species.mjs)"
  }
 }

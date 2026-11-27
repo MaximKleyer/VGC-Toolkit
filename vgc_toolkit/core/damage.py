@@ -124,6 +124,10 @@ class Field:
 #   Piercing Drill - user's contact moves hit through protection at 1/4 damage
 #   Spicy Spray    - burns any attacker that damages this Pokemon (no calc mod)
 #   Aura Guard     - halves damage taken from contact moves (Mega Lucario Z; 2026-09-03)
+#   Premium Grade  - Sp. Atk +1 every time it enters battle (leaked Mega Tatsugiri;
+#                    Regulation M-D prediction, unconfirmed)
+#   Water Compaction - Defense +2 after a Water-type hit (leaked Mega Heatran; the
+#                    mainline ability, unconfirmed for Champions)
 UNKNOWN_ABILITIES: set[str] = set()
 
 # "-ate" abilities: the user's Normal-type moves become this type (x1.2 power,
@@ -281,6 +285,8 @@ def calculate(attacker: Combatant, defender: Combatant, move_name: str,
             return _result(move, [0] * 16, def_stats, defender, hits,
                            notes + ["target is protected"], max_ko_hits=max_ko_hits)
 
+    if def_ability == "Water Compaction" and move_type == "Water":
+        notes.append("Water Compaction: Defense +2 after this hit, so later hits do less")
     if def_ability == "Spicy Spray":
         notes.append("Spicy Spray: the attacker will be burned by this hit")
 
@@ -439,6 +445,13 @@ def calculate(attacker: Combatant, defender: Combatant, move_name: str,
         atk_source = atk_stats
     atk_stage = (defender.stages if move_name in USES_DEFENDER_ATK
                  else attacker.stages).get(atk_key, 0)
+    # Premium Grade (leaked Mega Tatsugiri, Regulation M-D prediction): Sp. Atk +1
+    # each time it enters battle, so a fresh one attacks from +1. An explicit
+    # Sp. Atk stage overrides the assumption.
+    if (atk_ability == "Premium Grade" and atk_key == "spa" and "spa" not in attacker.stages
+            and attacker.ability_active and move_name not in USES_DEFENDER_ATK):
+        atk_stage = 1
+        notes.append("Premium Grade: Sp. Atk +1 from entering battle (set a Sp. Atk stage to override)")
     if field.is_crit and atk_stage < 0:
         atk_stage = 0
     if def_ability == "Unaware":

@@ -30,9 +30,10 @@ def client():
 class TestRegulations:
     def test_only_published_regulations_remain(self, client):
         r = client.get("/api/regulations").json()
-        tags = [x["regulation"] for x in r["regulations"]]
-        assert tags == ["M-B", "M-C"]
-        assert all(x["experimental"] is False for x in r["regulations"])
+        published = [x["regulation"] for x in r["regulations"] if not x["experimental"]]
+        assert published == ["M-B", "M-C"]
+        # The only experimental tag is the toolkit's own M-D prediction.
+        assert [x["regulation"] for x in r["regulations"] if x["experimental"]] == ["M-D-EXP"]
         assert r["default"] == dataio.DEFAULT_REGULATION == "M-C"
         assert dataio.base_regulation("M-C") == "M-C"
 
@@ -42,12 +43,13 @@ class TestRegulations:
         assert mb < mc
         assert set(NEW_SPECIES) <= mc - mb
         assert not (set(RETIRED) & mc)
-        for pid in RETIRED:
+        # Tatsugiri came back as an M-D prediction; the rest are gone entirely.
+        for pid in set(RETIRED) - {"tatsugiri", "tatsugiri-mega"}:
             with pytest.raises(KeyError):
                 dataio.get_pokemon(pid)
         for pid in NEW_SPECIES:
             mon = dataio.get_pokemon(pid)
-            assert mon["regulations"] == ["M-C"], pid
+            assert "M-C" in mon["regulations"] and "M-B" not in mon["regulations"], pid
             assert "experimental" not in mon, pid
             assert set(mon["base"]) == set(stats.STAT_KEYS) and mon["weight_kg"] > 0, pid
             assert dataio.get_learnset(pid)["moves"], pid

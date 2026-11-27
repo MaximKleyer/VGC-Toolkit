@@ -1,0 +1,1661 @@
+{
+ "_note": "Gen 8 + Gen 9 mainline data from the pokemon-showdown engine in sim/ (scripts/dump_md_species.mjs) for the predicted Regulation M-D additions. Consumed by scripts/add_md_exp.py.",
+ "species": {
+  "tatsugiri": {
+   "engine_id": "tatsugiri",
+   "name": "Tatsugiri",
+   "types": [
+    "Dragon",
+    "Water"
+   ],
+   "base": {
+    "hp": 68,
+    "atk": 50,
+    "def": 60,
+    "spa": 120,
+    "spd": 95,
+    "spe": 82
+   },
+   "abilities": [
+    "Commander",
+    "Storm Drain"
+   ],
+   "weight_kg": 8,
+   "learnset": [
+    "Baton Pass",
+    "Chilling Water",
+    "Counter",
+    "Draco Meteor",
+    "Dragon Cheer",
+    "Dragon Dance",
+    "Dragon Pulse",
+    "Endure",
+    "Facade",
+    "Giga Impact",
+    "Harden",
+    "Helping Hand",
+    "Hydro Pump",
+    "Hyper Beam",
+    "Icy Wind",
+    "Lunge",
+    "Memento",
+    "Mirror Coat",
+    "Muddy Water",
+    "Nasty Plot",
+    "Outrage",
+    "Protect",
+    "Rain Dance",
+    "Rapid Spin",
+    "Rest",
+    "Sleep Talk",
+    "Soak",
+    "Splash",
+    "Substitute",
+    "Surf",
+    "Take Down",
+    "Taunt",
+    "Tera Blast",
+    "Water Gun",
+    "Water Pulse",
+    "Whirlpool"
+   ]
+  },
+  "tatsugiri-mega": {
+   "engine_id": "tatsugiricurlymega",
+   "name": "Tatsugiri-Curly-Mega",
+   "types": [
+    "Dragon",
+    "Water"
+   ],
+   "base": {
+    "hp": 68,
+    "atk": 65,
+    "def": 90,
+    "spa": 135,
+    "spd": 125,
+    "spe": 92
+   },
+   "abilities": [
+    "Commander",
+    "Storm Drain"
+   ],
+   "weight_kg": 24,
+   "learnset": []
+  },
+  "heatran": {
+   "engine_id": "heatran",
+   "name": "Heatran",
+   "types": [
+    "Fire",
+    "Steel"
+   ],
+   "base": {
+    "hp": 91,
+    "atk": 90,
+    "def": 106,
+    "spa": 130,
+    "spd": 106,
+    "spe": 77
+   },
+   "abilities": [
+    "Flash Fire",
+    "Flame Body"
+   ],
+   "weight_kg": 430,
+   "learnset": [
+    "Ancient Power",
+    "Attract",
+    "Body Press",
+    "Body Slam",
+    "Bulldoze",
+    "Burning Jealousy",
+    "Crunch",
+    "Dark Pulse",
+    "Dig",
+    "Dragon Pulse",
+    "Earth Power",
+    "Earthquake",
+    "Endure",
+    "Facade",
+    "Fire Blast",
+    "Fire Fang",
+    "Fire Spin",
+    "Flame Charge",
+    "Flamethrower",
+    "Flare Blitz",
+    "Flash Cannon",
+    "Giga Impact",
+    "Hard Press",
+    "Heat Crash",
+    "Heat Wave",
+    "Heavy Slam",
+    "Hyper Beam",
+    "Iron Defense",
+    "Iron Head",
+    "Lava Plume",
+    "Leer",
+    "Lunge",
+    "Magma Storm",
+    "Metal Claw",
+    "Metal Sound",
+    "Overheat",
+    "Payback",
+    "Pounce",
+    "Power Gem",
+    "Protect",
+    "Rest",
+    "Rock Blast",
+    "Rock Slide",
+    "Rock Tomb",
+    "Round",
+    "Sandstorm",
+    "Scary Face",
+    "Scorching Sands",
+    "Self-Destruct",
+    "Sleep Talk",
+    "Snore",
+    "Solar Beam",
+    "Stealth Rock",
+    "Steel Beam",
+    "Steel Roller",
+    "Stomping Tantrum",
+    "Stone Edge",
+    "Substitute",
+    "Sunny Day",
+    "Take Down",
+    "Taunt",
+    "Tera Blast",
+    "Uproar",
+    "Will-O-Wisp"
+   ]
+  },
+  "heatran-mega": {
+   "engine_id": "heatranmega",
+   "name": "Heatran-Mega",
+   "types": [
+    "Fire",
+    "Steel"
+   ],
+   "base": {
+    "hp": 91,
+    "atk": 120,
+    "def": 106,
+    "spa": 175,
+    "spd": 141,
+    "spe": 67
+   },
+   "abilities": [
+    "Flash Fire",
+    "Flame Body"
+   ],
+   "weight_kg": 570,
+   "learnset": []
+  }
+ },
+ "moves": {
+  "Baton Pass": {
+   "name": "Baton Pass",
+   "type": "Normal",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": null,
+   "pp": 40,
+   "priority": 0,
+   "target": "self",
+   "flags": {
+    "metronome": 1
+   },
+   "short_desc": "User switches, passing stat changes and more."
+  },
+  "Chilling Water": {
+   "name": "Chilling Water",
+   "type": "Water",
+   "category": "Special",
+   "base_power": 50,
+   "accuracy": 100,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1
+   },
+   "short_desc": "100% chance to lower the target's Attack by 1."
+  },
+  "Counter": {
+   "name": "Counter",
+   "type": "Fighting",
+   "category": "Physical",
+   "base_power": 0,
+   "accuracy": 100,
+   "pp": 20,
+   "priority": -5,
+   "target": "scripted",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "failmefirst": 1,
+    "noassist": 1,
+    "failcopycat": 1
+   },
+   "short_desc": "If hit by physical attack, returns double damage."
+  },
+  "Draco Meteor": {
+   "name": "Draco Meteor",
+   "type": "Dragon",
+   "category": "Special",
+   "base_power": 130,
+   "accuracy": 90,
+   "pp": 5,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "Lowers the user's Sp. Atk by 2."
+  },
+  "Dragon Cheer": {
+   "name": "Dragon Cheer",
+   "type": "Dragon",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": null,
+   "pp": 15,
+   "priority": 0,
+   "target": "adjacentAlly",
+   "flags": {
+    "bypasssub": 1,
+    "allyanim": 1,
+    "metronome": 1
+   },
+   "short_desc": "Ally: Crit ratio +1, or +2 if ally is Dragon type."
+  },
+  "Dragon Dance": {
+   "name": "Dragon Dance",
+   "type": "Dragon",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": null,
+   "pp": 20,
+   "priority": 0,
+   "target": "self",
+   "flags": {
+    "snatch": 1,
+    "dance": 1,
+    "metronome": 1
+   },
+   "short_desc": "Raises the user's Attack and Speed by 1."
+  },
+  "Dragon Pulse": {
+   "name": "Dragon Pulse",
+   "type": "Dragon",
+   "category": "Special",
+   "base_power": 85,
+   "accuracy": 100,
+   "pp": 10,
+   "priority": 0,
+   "target": "any",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "distance": 1,
+    "metronome": 1,
+    "pulse": 1
+   },
+   "short_desc": "No additional effect."
+  },
+  "Endure": {
+   "name": "Endure",
+   "type": "Normal",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": null,
+   "pp": 10,
+   "priority": 4,
+   "target": "self",
+   "flags": {
+    "noassist": 1,
+    "failcopycat": 1
+   },
+   "short_desc": "User survives attacks this turn with at least 1 HP."
+  },
+  "Facade": {
+   "name": "Facade",
+   "type": "Normal",
+   "category": "Physical",
+   "base_power": 70,
+   "accuracy": 100,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "Power doubles if user is burn/poison/paralyzed."
+  },
+  "Giga Impact": {
+   "name": "Giga Impact",
+   "type": "Normal",
+   "category": "Physical",
+   "base_power": 150,
+   "accuracy": 90,
+   "pp": 5,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "recharge": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "User cannot move next turn."
+  },
+  "Harden": {
+   "name": "Harden",
+   "type": "Normal",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": null,
+   "pp": 30,
+   "priority": 0,
+   "target": "self",
+   "flags": {
+    "snatch": 1,
+    "metronome": 1
+   },
+   "short_desc": "Raises the user's Defense by 1."
+  },
+  "Helping Hand": {
+   "name": "Helping Hand",
+   "type": "Normal",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": null,
+   "pp": 20,
+   "priority": 5,
+   "target": "adjacentAlly",
+   "flags": {
+    "bypasssub": 1,
+    "noassist": 1,
+    "failcopycat": 1
+   },
+   "short_desc": "One adjacent ally's move power is 1.5x this turn."
+  },
+  "Hydro Pump": {
+   "name": "Hydro Pump",
+   "type": "Water",
+   "category": "Special",
+   "base_power": 110,
+   "accuracy": 80,
+   "pp": 5,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "No additional effect."
+  },
+  "Hyper Beam": {
+   "name": "Hyper Beam",
+   "type": "Normal",
+   "category": "Special",
+   "base_power": 150,
+   "accuracy": 90,
+   "pp": 5,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "recharge": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "User cannot move next turn."
+  },
+  "Icy Wind": {
+   "name": "Icy Wind",
+   "type": "Ice",
+   "category": "Special",
+   "base_power": 55,
+   "accuracy": 95,
+   "pp": 15,
+   "priority": 0,
+   "target": "allAdjacentFoes",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1,
+    "wind": 1
+   },
+   "short_desc": "100% chance to lower the foe(s) Speed by 1."
+  },
+  "Lunge": {
+   "name": "Lunge",
+   "type": "Bug",
+   "category": "Physical",
+   "base_power": 80,
+   "accuracy": 100,
+   "pp": 15,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "100% chance to lower the target's Attack by 1."
+  },
+  "Memento": {
+   "name": "Memento",
+   "type": "Dark",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": 100,
+   "pp": 10,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "Lowers target's Attack, Sp. Atk by 2. User faints."
+  },
+  "Mirror Coat": {
+   "name": "Mirror Coat",
+   "type": "Psychic",
+   "category": "Special",
+   "base_power": 0,
+   "accuracy": 100,
+   "pp": 20,
+   "priority": -5,
+   "target": "scripted",
+   "flags": {
+    "protect": 1,
+    "failmefirst": 1,
+    "noassist": 1
+   },
+   "short_desc": "If hit by special attack, returns double damage."
+  },
+  "Muddy Water": {
+   "name": "Muddy Water",
+   "type": "Water",
+   "category": "Special",
+   "base_power": 90,
+   "accuracy": 85,
+   "pp": 10,
+   "priority": 0,
+   "target": "allAdjacentFoes",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "nonsky": 1,
+    "metronome": 1
+   },
+   "short_desc": "30% chance to lower the foe(s) accuracy by 1."
+  },
+  "Nasty Plot": {
+   "name": "Nasty Plot",
+   "type": "Dark",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": null,
+   "pp": 20,
+   "priority": 0,
+   "target": "self",
+   "flags": {
+    "snatch": 1,
+    "metronome": 1
+   },
+   "short_desc": "Raises the user's Sp. Atk by 2."
+  },
+  "Outrage": {
+   "name": "Outrage",
+   "type": "Dragon",
+   "category": "Physical",
+   "base_power": 120,
+   "accuracy": 100,
+   "pp": 10,
+   "priority": 0,
+   "target": "randomNormal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1,
+    "failinstruct": 1
+   },
+   "short_desc": "Lasts 2-3 turns. Confuses the user afterwards."
+  },
+  "Protect": {
+   "name": "Protect",
+   "type": "Normal",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": null,
+   "pp": 10,
+   "priority": 4,
+   "target": "self",
+   "flags": {
+    "noassist": 1,
+    "failcopycat": 1
+   },
+   "short_desc": "Prevents moves from affecting the user this turn."
+  },
+  "Rain Dance": {
+   "name": "Rain Dance",
+   "type": "Water",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": null,
+   "pp": 5,
+   "priority": 0,
+   "target": "all",
+   "flags": {
+    "metronome": 1
+   },
+   "short_desc": "For 5 turns, heavy rain powers Water moves."
+  },
+  "Rapid Spin": {
+   "name": "Rapid Spin",
+   "type": "Normal",
+   "category": "Physical",
+   "base_power": 50,
+   "accuracy": 100,
+   "pp": 40,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "Free user from hazards/bind/Leech Seed; +1 Spe."
+  },
+  "Rest": {
+   "name": "Rest",
+   "type": "Psychic",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": null,
+   "pp": 5,
+   "priority": 0,
+   "target": "self",
+   "flags": {
+    "snatch": 1,
+    "heal": 1,
+    "metronome": 1
+   },
+   "short_desc": "User sleeps 2 turns and restores HP and status."
+  },
+  "Sleep Talk": {
+   "name": "Sleep Talk",
+   "type": "Normal",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": null,
+   "pp": 10,
+   "priority": 0,
+   "target": "self",
+   "flags": {
+    "failencore": 1,
+    "nosleeptalk": 1,
+    "noassist": 1,
+    "failcopycat": 1,
+    "failmimic": 1,
+    "failinstruct": 1
+   },
+   "short_desc": "User must be asleep. Uses another known move."
+  },
+  "Soak": {
+   "name": "Soak",
+   "type": "Water",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": 100,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "reflectable": 1,
+    "mirror": 1,
+    "allyanim": 1,
+    "metronome": 1
+   },
+   "short_desc": "Changes the target's type to Water."
+  },
+  "Splash": {
+   "name": "Splash",
+   "type": "Normal",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": null,
+   "pp": 40,
+   "priority": 0,
+   "target": "self",
+   "flags": {
+    "gravity": 1,
+    "metronome": 1
+   },
+   "short_desc": "No competitive use."
+  },
+  "Substitute": {
+   "name": "Substitute",
+   "type": "Normal",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": null,
+   "pp": 10,
+   "priority": 0,
+   "target": "self",
+   "flags": {
+    "snatch": 1,
+    "nonsky": 1,
+    "metronome": 1
+   },
+   "short_desc": "User takes 1/4 its max HP to put in a substitute."
+  },
+  "Surf": {
+   "name": "Surf",
+   "type": "Water",
+   "category": "Special",
+   "base_power": 90,
+   "accuracy": 100,
+   "pp": 15,
+   "priority": 0,
+   "target": "allAdjacent",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "nonsky": 1,
+    "metronome": 1
+   },
+   "short_desc": "Hits adjacent Pokemon. Double damage on Dive."
+  },
+  "Take Down": {
+   "name": "Take Down",
+   "type": "Normal",
+   "category": "Physical",
+   "base_power": 90,
+   "accuracy": 85,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "Has 1/4 recoil."
+  },
+  "Taunt": {
+   "name": "Taunt",
+   "type": "Dark",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": 100,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "reflectable": 1,
+    "mirror": 1,
+    "bypasssub": 1,
+    "metronome": 1
+   },
+   "short_desc": "Target can't use status moves its next 3 turns."
+  },
+  "Tera Blast": {
+   "name": "Tera Blast",
+   "type": "Normal",
+   "category": "Special",
+   "base_power": 80,
+   "accuracy": 100,
+   "pp": 10,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1,
+    "mustpressure": 1
+   },
+   "short_desc": "If Terastallized: Phys. if Atk > SpA, type = Tera."
+  },
+  "Water Gun": {
+   "name": "Water Gun",
+   "type": "Water",
+   "category": "Special",
+   "base_power": 40,
+   "accuracy": 100,
+   "pp": 25,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "No additional effect."
+  },
+  "Water Pulse": {
+   "name": "Water Pulse",
+   "type": "Water",
+   "category": "Special",
+   "base_power": 60,
+   "accuracy": 100,
+   "pp": 20,
+   "priority": 0,
+   "target": "any",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "distance": 1,
+    "metronome": 1,
+    "pulse": 1
+   },
+   "short_desc": "20% chance to confuse the target."
+  },
+  "Whirlpool": {
+   "name": "Whirlpool",
+   "type": "Water",
+   "category": "Special",
+   "base_power": 35,
+   "accuracy": 85,
+   "pp": 15,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "Traps and damages the target for 4-5 turns."
+  },
+  "Ancient Power": {
+   "name": "Ancient Power",
+   "type": "Rock",
+   "category": "Special",
+   "base_power": 60,
+   "accuracy": 100,
+   "pp": 5,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "10% chance to raise all stats by 1 (not acc/eva)."
+  },
+  "Attract": {
+   "name": "Attract",
+   "type": "Normal",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": 100,
+   "pp": 15,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "reflectable": 1,
+    "mirror": 1,
+    "bypasssub": 1,
+    "metronome": 1
+   },
+   "short_desc": "A target of the opposite gender gets infatuated."
+  },
+  "Body Press": {
+   "name": "Body Press",
+   "type": "Fighting",
+   "category": "Physical",
+   "base_power": 80,
+   "accuracy": 100,
+   "pp": 10,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1
+   },
+   "short_desc": "Uses user's Def stat as Atk in damage calculation."
+  },
+  "Body Slam": {
+   "name": "Body Slam",
+   "type": "Normal",
+   "category": "Physical",
+   "base_power": 85,
+   "accuracy": 100,
+   "pp": 15,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "nonsky": 1,
+    "metronome": 1,
+    "minimize": 1
+   },
+   "short_desc": "30% chance to paralyze the target."
+  },
+  "Bulldoze": {
+   "name": "Bulldoze",
+   "type": "Ground",
+   "category": "Physical",
+   "base_power": 60,
+   "accuracy": 100,
+   "pp": 20,
+   "priority": 0,
+   "target": "allAdjacent",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "nonsky": 1,
+    "metronome": 1
+   },
+   "short_desc": "100% chance lower adjacent Pkmn Speed by 1."
+  },
+  "Burning Jealousy": {
+   "name": "Burning Jealousy",
+   "type": "Fire",
+   "category": "Special",
+   "base_power": 70,
+   "accuracy": 100,
+   "pp": 5,
+   "priority": 0,
+   "target": "allAdjacentFoes",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "100% burns a target that had a stat rise this turn."
+  },
+  "Crunch": {
+   "name": "Crunch",
+   "type": "Dark",
+   "category": "Physical",
+   "base_power": 80,
+   "accuracy": 100,
+   "pp": 15,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1,
+    "bite": 1
+   },
+   "short_desc": "20% chance to lower the target's Defense by 1."
+  },
+  "Dark Pulse": {
+   "name": "Dark Pulse",
+   "type": "Dark",
+   "category": "Special",
+   "base_power": 80,
+   "accuracy": 100,
+   "pp": 15,
+   "priority": 0,
+   "target": "any",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "distance": 1,
+    "metronome": 1,
+    "pulse": 1
+   },
+   "short_desc": "20% chance to make the target flinch."
+  },
+  "Dig": {
+   "name": "Dig",
+   "type": "Ground",
+   "category": "Physical",
+   "base_power": 80,
+   "accuracy": 100,
+   "pp": 10,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "charge": 1,
+    "protect": 1,
+    "mirror": 1,
+    "nonsky": 1,
+    "metronome": 1,
+    "nosleeptalk": 1,
+    "noassist": 1,
+    "failinstruct": 1
+   },
+   "short_desc": "Digs underground turn 1, strikes turn 2."
+  },
+  "Earth Power": {
+   "name": "Earth Power",
+   "type": "Ground",
+   "category": "Special",
+   "base_power": 90,
+   "accuracy": 100,
+   "pp": 10,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "nonsky": 1,
+    "metronome": 1
+   },
+   "short_desc": "10% chance to lower the target's Sp. Def by 1."
+  },
+  "Earthquake": {
+   "name": "Earthquake",
+   "type": "Ground",
+   "category": "Physical",
+   "base_power": 100,
+   "accuracy": 100,
+   "pp": 10,
+   "priority": 0,
+   "target": "allAdjacent",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "nonsky": 1,
+    "metronome": 1
+   },
+   "short_desc": "Hits adjacent Pokemon. Double damage on Dig."
+  },
+  "Fire Blast": {
+   "name": "Fire Blast",
+   "type": "Fire",
+   "category": "Special",
+   "base_power": 110,
+   "accuracy": 85,
+   "pp": 5,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "10% chance to burn the target."
+  },
+  "Fire Fang": {
+   "name": "Fire Fang",
+   "type": "Fire",
+   "category": "Physical",
+   "base_power": 65,
+   "accuracy": 95,
+   "pp": 15,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1,
+    "bite": 1
+   },
+   "short_desc": "10% chance to burn. 10% chance to flinch."
+  },
+  "Fire Spin": {
+   "name": "Fire Spin",
+   "type": "Fire",
+   "category": "Special",
+   "base_power": 35,
+   "accuracy": 85,
+   "pp": 15,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "Traps and damages the target for 4-5 turns."
+  },
+  "Flame Charge": {
+   "name": "Flame Charge",
+   "type": "Fire",
+   "category": "Physical",
+   "base_power": 50,
+   "accuracy": 100,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "100% chance to raise the user's Speed by 1."
+  },
+  "Flamethrower": {
+   "name": "Flamethrower",
+   "type": "Fire",
+   "category": "Special",
+   "base_power": 90,
+   "accuracy": 100,
+   "pp": 15,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "10% chance to burn the target."
+  },
+  "Flare Blitz": {
+   "name": "Flare Blitz",
+   "type": "Fire",
+   "category": "Physical",
+   "base_power": 120,
+   "accuracy": 100,
+   "pp": 15,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "defrost": 1,
+    "metronome": 1
+   },
+   "short_desc": "Has 33% recoil. 10% chance to burn. Thaws user."
+  },
+  "Flash Cannon": {
+   "name": "Flash Cannon",
+   "type": "Steel",
+   "category": "Special",
+   "base_power": 80,
+   "accuracy": 100,
+   "pp": 10,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "10% chance to lower the target's Sp. Def by 1."
+  },
+  "Hard Press": {
+   "name": "Hard Press",
+   "type": "Steel",
+   "category": "Physical",
+   "base_power": 0,
+   "accuracy": 100,
+   "pp": 10,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "More power the more HP the target has left."
+  },
+  "Heat Crash": {
+   "name": "Heat Crash",
+   "type": "Fire",
+   "category": "Physical",
+   "base_power": 0,
+   "accuracy": 100,
+   "pp": 10,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "nonsky": 1,
+    "metronome": 1,
+    "minimize": 1
+   },
+   "short_desc": "More power the heavier the user than the target."
+  },
+  "Heat Wave": {
+   "name": "Heat Wave",
+   "type": "Fire",
+   "category": "Special",
+   "base_power": 95,
+   "accuracy": 90,
+   "pp": 10,
+   "priority": 0,
+   "target": "allAdjacentFoes",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1,
+    "wind": 1
+   },
+   "short_desc": "10% chance to burn the foe(s)."
+  },
+  "Heavy Slam": {
+   "name": "Heavy Slam",
+   "type": "Steel",
+   "category": "Physical",
+   "base_power": 0,
+   "accuracy": 100,
+   "pp": 10,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "nonsky": 1,
+    "metronome": 1,
+    "minimize": 1
+   },
+   "short_desc": "More power the heavier the user than the target."
+  },
+  "Iron Defense": {
+   "name": "Iron Defense",
+   "type": "Steel",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": null,
+   "pp": 15,
+   "priority": 0,
+   "target": "self",
+   "flags": {
+    "snatch": 1,
+    "metronome": 1
+   },
+   "short_desc": "Raises the user's Defense by 2."
+  },
+  "Iron Head": {
+   "name": "Iron Head",
+   "type": "Steel",
+   "category": "Physical",
+   "base_power": 80,
+   "accuracy": 100,
+   "pp": 15,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "30% chance to make the target flinch."
+  },
+  "Lava Plume": {
+   "name": "Lava Plume",
+   "type": "Fire",
+   "category": "Special",
+   "base_power": 80,
+   "accuracy": 100,
+   "pp": 15,
+   "priority": 0,
+   "target": "allAdjacent",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "30% chance to burn adjacent Pokemon."
+  },
+  "Leer": {
+   "name": "Leer",
+   "type": "Normal",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": 100,
+   "pp": 30,
+   "priority": 0,
+   "target": "allAdjacentFoes",
+   "flags": {
+    "protect": 1,
+    "reflectable": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "Lowers the foe(s) Defense by 1."
+  },
+  "Magma Storm": {
+   "name": "Magma Storm",
+   "type": "Fire",
+   "category": "Special",
+   "base_power": 100,
+   "accuracy": 75,
+   "pp": 5,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "Traps and damages the target for 4-5 turns."
+  },
+  "Metal Claw": {
+   "name": "Metal Claw",
+   "type": "Steel",
+   "category": "Physical",
+   "base_power": 50,
+   "accuracy": 95,
+   "pp": 35,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "10% chance to raise the user's Attack by 1."
+  },
+  "Metal Sound": {
+   "name": "Metal Sound",
+   "type": "Steel",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": 85,
+   "pp": 40,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "reflectable": 1,
+    "mirror": 1,
+    "sound": 1,
+    "bypasssub": 1,
+    "allyanim": 1,
+    "metronome": 1
+   },
+   "short_desc": "Lowers the target's Sp. Def by 2."
+  },
+  "Overheat": {
+   "name": "Overheat",
+   "type": "Fire",
+   "category": "Special",
+   "base_power": 130,
+   "accuracy": 90,
+   "pp": 5,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "Lowers the user's Sp. Atk by 2."
+  },
+  "Payback": {
+   "name": "Payback",
+   "type": "Dark",
+   "category": "Physical",
+   "base_power": 50,
+   "accuracy": 100,
+   "pp": 10,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "Power doubles if the user moves after the target."
+  },
+  "Pounce": {
+   "name": "Pounce",
+   "type": "Bug",
+   "category": "Physical",
+   "base_power": 50,
+   "accuracy": 100,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1
+   },
+   "short_desc": "100% chance to lower the target's Speed by 1."
+  },
+  "Power Gem": {
+   "name": "Power Gem",
+   "type": "Rock",
+   "category": "Special",
+   "base_power": 80,
+   "accuracy": 100,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "No additional effect."
+  },
+  "Rock Blast": {
+   "name": "Rock Blast",
+   "type": "Rock",
+   "category": "Physical",
+   "base_power": 25,
+   "accuracy": 90,
+   "pp": 10,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1,
+    "bullet": 1
+   },
+   "short_desc": "Hits 2-5 times in one turn."
+  },
+  "Rock Slide": {
+   "name": "Rock Slide",
+   "type": "Rock",
+   "category": "Physical",
+   "base_power": 75,
+   "accuracy": 90,
+   "pp": 10,
+   "priority": 0,
+   "target": "allAdjacentFoes",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "30% chance to make the foe(s) flinch."
+  },
+  "Rock Tomb": {
+   "name": "Rock Tomb",
+   "type": "Rock",
+   "category": "Physical",
+   "base_power": 60,
+   "accuracy": 95,
+   "pp": 15,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "100% chance to lower the target's Speed by 1."
+  },
+  "Round": {
+   "name": "Round",
+   "type": "Normal",
+   "category": "Special",
+   "base_power": 60,
+   "accuracy": 100,
+   "pp": 15,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "sound": 1,
+    "bypasssub": 1,
+    "metronome": 1
+   },
+   "short_desc": "Power doubles if others used Round this turn."
+  },
+  "Sandstorm": {
+   "name": "Sandstorm",
+   "type": "Rock",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": null,
+   "pp": 10,
+   "priority": 0,
+   "target": "all",
+   "flags": {
+    "metronome": 1,
+    "wind": 1
+   },
+   "short_desc": "For 5 turns, a sandstorm rages. Rock: 1.5x SpD."
+  },
+  "Scary Face": {
+   "name": "Scary Face",
+   "type": "Normal",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": 100,
+   "pp": 10,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "reflectable": 1,
+    "mirror": 1,
+    "allyanim": 1,
+    "metronome": 1
+   },
+   "short_desc": "Lowers the target's Speed by 2."
+  },
+  "Scorching Sands": {
+   "name": "Scorching Sands",
+   "type": "Ground",
+   "category": "Special",
+   "base_power": 70,
+   "accuracy": 100,
+   "pp": 10,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "defrost": 1,
+    "metronome": 1
+   },
+   "short_desc": "30% chance to burn the target. Thaws target."
+  },
+  "Self-Destruct": {
+   "name": "Self-Destruct",
+   "type": "Normal",
+   "category": "Physical",
+   "base_power": 200,
+   "accuracy": 100,
+   "pp": 5,
+   "priority": 0,
+   "target": "allAdjacent",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1,
+    "noparentalbond": 1
+   },
+   "short_desc": "Hits adjacent Pokemon. The user faints."
+  },
+  "Snore": {
+   "name": "Snore",
+   "type": "Normal",
+   "category": "Special",
+   "base_power": 50,
+   "accuracy": 100,
+   "pp": 15,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "sound": 1,
+    "bypasssub": 1
+   },
+   "short_desc": "User must be asleep. 30% chance to flinch target."
+  },
+  "Solar Beam": {
+   "name": "Solar Beam",
+   "type": "Grass",
+   "category": "Special",
+   "base_power": 120,
+   "accuracy": 100,
+   "pp": 10,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "charge": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1,
+    "nosleeptalk": 1,
+    "failinstruct": 1
+   },
+   "short_desc": "Charges turn 1. Hits turn 2. No charge in sunlight."
+  },
+  "Stealth Rock": {
+   "name": "Stealth Rock",
+   "type": "Rock",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": null,
+   "pp": 20,
+   "priority": 0,
+   "target": "foeSide",
+   "flags": {
+    "reflectable": 1,
+    "metronome": 1,
+    "mustpressure": 1
+   },
+   "short_desc": "Hurts foes on switch-in. Factors Rock weakness."
+  },
+  "Steel Beam": {
+   "name": "Steel Beam",
+   "type": "Steel",
+   "category": "Special",
+   "base_power": 140,
+   "accuracy": 95,
+   "pp": 5,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1
+   },
+   "short_desc": "User loses 50% max HP."
+  },
+  "Steel Roller": {
+   "name": "Steel Roller",
+   "type": "Steel",
+   "category": "Physical",
+   "base_power": 130,
+   "accuracy": 100,
+   "pp": 5,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "Fails if there is no terrain active. Ends the terrain."
+  },
+  "Stomping Tantrum": {
+   "name": "Stomping Tantrum",
+   "type": "Ground",
+   "category": "Physical",
+   "base_power": 75,
+   "accuracy": 100,
+   "pp": 10,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "Power doubles if the user's last move failed."
+  },
+  "Stone Edge": {
+   "name": "Stone Edge",
+   "type": "Rock",
+   "category": "Physical",
+   "base_power": 100,
+   "accuracy": 80,
+   "pp": 5,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "High critical hit ratio."
+  },
+  "Sunny Day": {
+   "name": "Sunny Day",
+   "type": "Fire",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": null,
+   "pp": 5,
+   "priority": 0,
+   "target": "all",
+   "flags": {
+    "metronome": 1
+   },
+   "short_desc": "For 5 turns, intense sunlight powers Fire moves."
+  },
+  "Uproar": {
+   "name": "Uproar",
+   "type": "Normal",
+   "category": "Special",
+   "base_power": 90,
+   "accuracy": 100,
+   "pp": 10,
+   "priority": 0,
+   "target": "randomNormal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "sound": 1,
+    "bypasssub": 1,
+    "metronome": 1,
+    "nosleeptalk": 1,
+    "failinstruct": 1
+   },
+   "short_desc": "Lasts 3 turns. Active Pokemon cannot fall asleep."
+  },
+  "Will-O-Wisp": {
+   "name": "Will-O-Wisp",
+   "type": "Fire",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": 85,
+   "pp": 15,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "reflectable": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "Burns the target."
+  }
+ },
+ "stones": {
+  "tatsugiri-mega": "Tatsugirinite",
+  "heatran-mega": "Heatranite"
+ }
+}

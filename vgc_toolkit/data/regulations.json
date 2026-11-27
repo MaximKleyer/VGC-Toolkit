@@ -1,3 +1,9 @@
 {
- "_comment": "Metadata for regulation tags that need more than a name (label, experimental, based_on). Tags absent here are ordinary published regulations. Empty since Regulation M-C shipped on 2026-09-08 and replaced the toolkit's M-C-EXP predictions."
+ "_comment": "Metadata for regulation tags that need more than a name (label, experimental, based_on). Tags absent here are ordinary published regulations. M-D-EXP holds the toolkit's own Regulation M-D predictions (scripts/add_md_exp.py).",
+ "M-D-EXP": {
+  "label": "Reg M-D (predicted)",
+  "experimental": true,
+  "based_on": "M-C",
+  "note": "Leaked Mega Tatsugiri (Premium Grade) and Mega Heatran (Water Compaction), unconfirmed as of 2026-11-27."
+ }
 }
