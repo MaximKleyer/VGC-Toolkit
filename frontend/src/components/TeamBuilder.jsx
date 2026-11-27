@@ -7,6 +7,7 @@ import {
 } from './shared.jsx';
 import LiveAnalysis from './LiveAnalysis.jsx';
 import PlaybookCheck from './PlaybookCheck.jsx';
+import WeaknessReview from './WeaknessReview.jsx';
 import SpeedTiers from './SpeedTiers.jsx';
 import AbilityOverride from './AbilityOverride.jsx';
 
@@ -472,6 +473,7 @@ export default function TeamBuilder({ team, setTeam }) {
         )}
       </div>
       <PlaybookCheck slots={team} />
+      <WeaknessReview slots={team} />
       <LiveAnalysis slots={team} />
     </div>
   );

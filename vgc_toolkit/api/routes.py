@@ -12,7 +12,7 @@ from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel, Field, model_validator
 
 from vgc_toolkit.core import (team_preview, damage, dataio,
-                               matchup, practice, speed, stats, teams, playbook)
+                               matchup, practice, speed, stats, teams, playbook, weakness)
 
 router = APIRouter(prefix="/api")
 
@@ -596,6 +596,26 @@ def team_playbook(req: PlaybookRequest):
         return playbook.analyze([m.to_member() for m in req.team], req.regulation, top_n=req.top_n)
     except KeyError as e:
         raise HTTPException(status_code=404, detail=str(e))
+
+
+class WeaknessRequest(TeamValidateRequest):
+    top_n: int = Field(20, ge=4, le=40)
+
+
+@router.post("/team/weakness")
+def team_weakness(req: WeaknessRequest):
+    """Structural, luck and metagame weaknesses, fundamental vs matchup strength,
+    and a worksheet for logging real games."""
+    try:
+        return weakness.analyze([m.to_member() for m in req.team], req.regulation, top_n=req.top_n)
+    except KeyError as e:
+        raise HTTPException(status_code=404, detail=str(e))
+
+
+@router.get("/notes/weaknesses")
+def notes_weaknesses():
+    """The local, git-ignored notes and transcript behind the weakness review."""
+    return weakness.load_notes()
 
 
 # ---------- speed tiers ----------

@@ -1186,3 +1186,11 @@ input.hp-bar::-moz-range-thumb {
 .hit-ko { margin-left: 5px; font-family: var(--mono); font-size: 10.5px; padding: 0 5px; border-radius: 999px; background: var(--overlay-2); }
 .hit-ko.hi { color: var(--danger); }
 @media (max-width: 720px) { .pressure-grid { grid-template-columns: 1fr; } }
+
+/* Weakness review */
+.playbook .wk-grade { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; padding: 4px 0; border-top: 1px solid var(--overlay); }
+.playbook .wk-notes { max-height: 420px; overflow-y: auto; margin: 8px 0; padding: 8px 10px; border: 1px solid var(--overlay); border-radius: 6px; line-height: 1.45; }
+.playbook .wk-h2 { font-weight: 700; margin-top: 10px; }
+.playbook .wk-h3 { font-weight: 600; margin-top: 8px; color: var(--accent); }
+.playbook .wk-li { padding: 1px 0; }
+.playbook .wk-p { margin: 4px 0; }

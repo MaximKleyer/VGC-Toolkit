@@ -29,7 +29,7 @@ HP          = floor( (2·Base + 31 + 2·SP) · 50/100 ) + 60
 python -m venv .venv
 .venv\Scripts\activate            # Windows; macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
-python -m pytest tests/           # 178 tests, all should pass
+python -m pytest tests/           # all tests should pass
 python -m uvicorn vgc_toolkit.main:app --reload
 ```
 
@@ -169,6 +169,17 @@ compiled for Champions) is wired into three places:
   `meta_sets.json` (two answers to every popular set, instant-loss detection,
   Trick Room / Fake Out / Prankster / weather awareness). "Copy worksheet"
   puts the filled-in Appendix C worksheet on the clipboard as Markdown.
+- **Team Builder → "Weakness review"** (`POST /api/team/weakness`,
+  `vgc_toolkit/core/weakness.py`): the framework from Wolfe's "Identifying
+  Weaknesses in a Team" video. It checks structural weaknesses (coverage, breaking
+  defensive Pokemon, damage types, speed control, offense balance, defensive tools)
+  and exposure to luck (speed, status, crits, pressure). It grades the top ladder
+  sets comfortable / playable / difficult / scary on one-on-one exchanges, flags
+  threats resting on one answer and two Megas pulled in opposite directions, and
+  estimates fundamental against matchup strength. "Copy worksheet" exports the
+  results with questions for logging real games. Personal notes and the transcript
+  go in the git-ignored `notes/wolfe/` folder (`identifying-weaknesses.md` and
+  `identifying-weaknesses-transcript.md`) and appear in the panel when present.
 - **Battle tab → turn read** (`GET /sim/battle/:id/pressure`): Wolfe's three
   questions for the turn from your point of view only — speed order (Trick
   Room, Tailwind, paralysis, Scarf aware), what each of yours threatens on each

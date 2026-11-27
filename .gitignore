@@ -25,3 +25,6 @@ Thumbs.db
 # --- Scratch
 *.tmp
 *.log
+
+# --- Personal course notes (paid Patreon material): stay on this machine, never pushed
+notes/

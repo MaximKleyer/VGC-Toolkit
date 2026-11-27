@@ -730,7 +730,7 @@ def _best_move(attacker: Combatant, moves: list[str], defender: Combatant, field
         except KeyError:
             continue
         if best is None or r["pct_range"][1] > best["pct_range"][1]:
-            best = {"move": name, "pct_range": r["pct_range"], "ohko_chance": r.get("ohko_chance", 0.0)}
+            best = {"move": name, "pct_range": r["pct_range"], "ohko_chance": r["ko_chances"].get("1hko", 0.0)}
     return best
 
 
