@@ -12,7 +12,7 @@ const require = createRequire(new URL('../sim/package.json', import.meta.url));
 const { Dex } = require('pokemon-showdown');
 const dex = Dex.mod('gen9');
 
-const SPECIES = { tatsugiri: 'Tatsugiri', 'tatsugiri-mega': 'Tatsugiri-Curly-Mega', heatran: 'Heatran', 'heatran-mega': 'Heatran-Mega' };
+const SPECIES = { tatsugiri: 'Tatsugiri', 'tatsugiri-mega': 'Tatsugiri-Curly-Mega', heatran: 'Heatran', 'heatran-mega': 'Heatran-Mega', dondozo: 'Dondozo' };
 
 function mainlineLearnset(name) {
   const moves = new Set();

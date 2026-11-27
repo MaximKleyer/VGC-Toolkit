@@ -43,8 +43,8 @@ class TestRegulations:
         assert mb < mc
         assert set(NEW_SPECIES) <= mc - mb
         assert not (set(RETIRED) & mc)
-        # Tatsugiri came back as an M-D prediction; the rest are gone entirely.
-        for pid in set(RETIRED) - {"tatsugiri", "tatsugiri-mega"}:
+        # Tatsugiri and Dondozo came back for M-D; the Weezings are gone entirely.
+        for pid in set(RETIRED) - {"tatsugiri", "tatsugiri-mega", "dondozo"}:
             with pytest.raises(KeyError):
                 dataio.get_pokemon(pid)
         for pid in NEW_SPECIES:
@@ -94,7 +94,7 @@ class TestMoves:
         assert dataio.get_move("Milk Drink")["target"] == "adjacentAllyOrSelf"
         for name in ("Overdrive", "Octolock", "Revival Blessing", "Jaw Lock", "Shift Gear"):
             assert dataio.get_move(name)["name"] == name
-        for gone in ("Order Up", "Strange Steam"):
+        for gone in ("Strange Steam",):  # Order Up is back with Dondozo (M-D-EXP)
             with pytest.raises(KeyError):
                 dataio.get_move(gone)
 

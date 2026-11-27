@@ -190,6 +190,75 @@
    ],
    "weight_kg": 570,
    "learnset": []
+  },
+  "dondozo": {
+   "engine_id": "dondozo",
+   "name": "Dondozo",
+   "types": [
+    "Water"
+   ],
+   "base": {
+    "hp": 150,
+    "atk": 100,
+    "def": 115,
+    "spa": 65,
+    "spd": 65,
+    "spe": 35
+   },
+   "abilities": [
+    "Unaware",
+    "Oblivious",
+    "Water Veil"
+   ],
+   "weight_kg": 220,
+   "learnset": [
+    "Aqua Tail",
+    "Avalanche",
+    "Body Press",
+    "Body Slam",
+    "Bulldoze",
+    "Chilling Water",
+    "Crunch",
+    "Curse",
+    "Dive",
+    "Double-Edge",
+    "Earthquake",
+    "Endure",
+    "Facade",
+    "Fissure",
+    "Flail",
+    "Giga Impact",
+    "Heavy Slam",
+    "Hydro Pump",
+    "Hyper Beam",
+    "Ice Fang",
+    "Liquidation",
+    "Noble Roar",
+    "Order Up",
+    "Outrage",
+    "Protect",
+    "Rain Dance",
+    "Rest",
+    "Rock Slide",
+    "Scary Face",
+    "Sleep Talk",
+    "Soak",
+    "Stomping Tantrum",
+    "Substitute",
+    "Supersonic",
+    "Surf",
+    "Tackle",
+    "Take Down",
+    "Tera Blast",
+    "Thrash",
+    "Tickle",
+    "Water Gun",
+    "Water Pulse",
+    "Waterfall",
+    "Wave Crash",
+    "Yawn",
+    "Zen Headbutt"
+   ]
   }
  },
  "moves": {
@@ -1652,6 +1721,337 @@
     "metronome": 1
    },
    "short_desc": "Burns the target."
+  },
+  "Aqua Tail": {
+   "name": "Aqua Tail",
+   "type": "Water",
+   "category": "Physical",
+   "base_power": 90,
+   "accuracy": 90,
+   "pp": 10,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "No additional effect."
+  },
+  "Avalanche": {
+   "name": "Avalanche",
+   "type": "Ice",
+   "category": "Physical",
+   "base_power": 60,
+   "accuracy": 100,
+   "pp": 10,
+   "priority": -4,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "Power doubles if user is damaged by the target."
+  },
+  "Curse": {
+   "name": "Curse",
+   "type": "Ghost",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": null,
+   "pp": 10,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "bypasssub": 1,
+    "metronome": 1
+   },
+   "short_desc": "Curses if Ghost, else -1 Spe, +1 Atk, +1 Def."
+  },
+  "Dive": {
+   "name": "Dive",
+   "type": "Water",
+   "category": "Physical",
+   "base_power": 80,
+   "accuracy": 100,
+   "pp": 10,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "charge": 1,
+    "protect": 1,
+    "mirror": 1,
+    "nonsky": 1,
+    "allyanim": 1,
+    "metronome": 1,
+    "nosleeptalk": 1,
+    "noassist": 1,
+    "failinstruct": 1
+   },
+   "short_desc": "Dives underwater turn 1, strikes turn 2."
+  },
+  "Double-Edge": {
+   "name": "Double-Edge",
+   "type": "Normal",
+   "category": "Physical",
+   "base_power": 120,
+   "accuracy": 100,
+   "pp": 15,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "Has 33% recoil."
+  },
+  "Fissure": {
+   "name": "Fissure",
+   "type": "Ground",
+   "category": "Physical",
+   "base_power": 0,
+   "accuracy": 30,
+   "pp": 5,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "nonsky": 1,
+    "metronome": 1
+   },
+   "short_desc": "OHKOs the target. Fails if user is a lower level."
+  },
+  "Flail": {
+   "name": "Flail",
+   "type": "Normal",
+   "category": "Physical",
+   "base_power": 0,
+   "accuracy": 100,
+   "pp": 15,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "More power the less HP the user has left."
+  },
+  "Ice Fang": {
+   "name": "Ice Fang",
+   "type": "Ice",
+   "category": "Physical",
+   "base_power": 65,
+   "accuracy": 95,
+   "pp": 15,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1,
+    "bite": 1
+   },
+   "short_desc": "10% chance to freeze. 10% chance to flinch."
+  },
+  "Liquidation": {
+   "name": "Liquidation",
+   "type": "Water",
+   "category": "Physical",
+   "base_power": 85,
+   "accuracy": 100,
+   "pp": 10,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "20% chance to lower the target's Defense by 1."
+  },
+  "Noble Roar": {
+   "name": "Noble Roar",
+   "type": "Normal",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": 100,
+   "pp": 30,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "reflectable": 1,
+    "mirror": 1,
+    "sound": 1,
+    "bypasssub": 1,
+    "metronome": 1
+   },
+   "short_desc": "Lowers the target's Attack and Sp. Atk by 1."
+  },
+  "Order Up": {
+   "name": "Order Up",
+   "type": "Dragon",
+   "category": "Physical",
+   "base_power": 80,
+   "accuracy": 100,
+   "pp": 10,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1
+   },
+   "short_desc": "Curly|Droopy|Stretchy eaten: +1 Atk|Def|Spe."
+  },
+  "Supersonic": {
+   "name": "Supersonic",
+   "type": "Normal",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": 55,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "reflectable": 1,
+    "mirror": 1,
+    "sound": 1,
+    "bypasssub": 1,
+    "metronome": 1
+   },
+   "short_desc": "Causes the target to become confused."
+  },
+  "Tackle": {
+   "name": "Tackle",
+   "type": "Normal",
+   "category": "Physical",
+   "base_power": 40,
+   "accuracy": 100,
+   "pp": 35,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "No additional effect."
+  },
+  "Thrash": {
+   "name": "Thrash",
+   "type": "Normal",
+   "category": "Physical",
+   "base_power": 120,
+   "accuracy": 100,
+   "pp": 10,
+   "priority": 0,
+   "target": "randomNormal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1,
+    "failinstruct": 1
+   },
+   "short_desc": "Lasts 2-3 turns. Confuses the user afterwards."
+  },
+  "Tickle": {
+   "name": "Tickle",
+   "type": "Normal",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": 100,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "reflectable": 1,
+    "mirror": 1,
+    "allyanim": 1,
+    "metronome": 1
+   },
+   "short_desc": "Lowers the target's Attack and Defense by 1."
+  },
+  "Waterfall": {
+   "name": "Waterfall",
+   "type": "Water",
+   "category": "Physical",
+   "base_power": 80,
+   "accuracy": 100,
+   "pp": 15,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "20% chance to make the target flinch."
+  },
+  "Wave Crash": {
+   "name": "Wave Crash",
+   "type": "Water",
+   "category": "Physical",
+   "base_power": 120,
+   "accuracy": 100,
+   "pp": 10,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "Has 33% recoil."
+  },
+  "Yawn": {
+   "name": "Yawn",
+   "type": "Normal",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": null,
+   "pp": 10,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "reflectable": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "Puts the target to sleep after 1 turn."
+  },
+  "Zen Headbutt": {
+   "name": "Zen Headbutt",
+   "type": "Psychic",
+   "category": "Physical",
+   "base_power": 80,
+   "accuracy": 90,
+   "pp": 15,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "20% chance to make the target flinch."
   }
  },
  "stones": {

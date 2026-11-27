@@ -13,6 +13,8 @@ retired M-C-EXP):
 * Types, base stats and weights come from the pokemon-showdown engine in sim/
   (scripts/md_species.json, made by scripts/dump_md_species.mjs); the base forms
   keep their mainline abilities.
+* Dondozo (Maxim, 2026-12: confirmed for the game; which regulation is not
+  announced, so it sits here), with its mainline abilities and Order Up.
 * Their Mega Stones, Tatsugirinite and Heatranite, scoped to M-D-EXP.
 * Provisional learnsets: the Gen 8 + 9 mainline learnset intersected with the
   Champions move pool, plus Heatran's signature Magma Storm added to the pool.
@@ -34,9 +36,10 @@ DUMP = ROOT / "scripts" / "md_species.json"
 
 TAG, BASE = "M-D-EXP", "M-C"
 LEAKED = {"tatsugiri-mega": "Premium Grade", "heatran-mega": "Water Compaction"}
-NAMES = {"tatsugiri": "Tatsugiri", "tatsugiri-mega": "Mega Tatsugiri", "heatran": "Heatran", "heatran-mega": "Mega Heatran"}
+NAMES = {"tatsugiri": "Tatsugiri", "tatsugiri-mega": "Mega Tatsugiri", "heatran": "Heatran", "heatran-mega": "Mega Heatran",
+         "dondozo": "Dondozo"}
 MEGA_OF = {"tatsugiri-mega": "tatsugiri", "heatran-mega": "heatran"}
-ADD_MOVES = ["Magma Storm"]
+ADD_MOVES = ["Magma Storm", "Order Up"]
 STONE_EFFECT = "A Mega Stone. The matching Pokemon can Mega Evolve while holding it."
 LEARNSET_SOURCE = ("provisional (Regulation M-D prediction): Gen 8 + 9 mainline learnset intersected with the "
                    "Champions move pool; replace when Champions publishes it")
@@ -44,7 +47,7 @@ REGULATION_META = {
     "label": "Reg M-D (predicted)",
     "experimental": True,
     "based_on": BASE,
-    "note": "Leaked Mega Tatsugiri (Premium Grade) and Mega Heatran (Water Compaction), unconfirmed as of 2026-11-27.",
+    "note": "Leaked Mega Tatsugiri (Premium Grade) and Mega Heatran (Water Compaction), unconfirmed as of 2026-11-27; Dondozo confirmed for the game.",
 }
 
 

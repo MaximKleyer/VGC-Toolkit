@@ -9130,5 +9130,20 @@
   },
   "short_desc": "Traps and damages the target for 4-5 turns.",
   "source": "engine dump for the M-D prediction (scripts/dump_md_species.mjs)"
+ },
+ "Order Up": {
+  "name": "Order Up",
+  "type": "Dragon",
+  "category": "Physical",
+  "base_power": 80,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "target": "normal",
+  "flags": {
+   "protect": 1
+  },
+  "short_desc": "Curly|Droopy|Stretchy eaten: +1 Atk|Def|Spe.",
+  "source": "engine dump for the M-D prediction (scripts/dump_md_species.mjs)"
  }
 }

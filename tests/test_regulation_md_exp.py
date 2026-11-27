@@ -10,7 +10,7 @@ from vgc_toolkit.core.damage import Combatant, calculate
 from vgc_toolkit.core.stats import SPSpread
 from vgc_toolkit.main import app
 
-ADDED = ["tatsugiri", "tatsugiri-mega", "heatran", "heatran-mega"]
+ADDED = ["tatsugiri", "tatsugiri-mega", "heatran", "heatran-mega", "dondozo"]
 PASTE = """\
 Tatsugiri-Mega @ Tatsugirinite
 Ability: Premium Grade
@@ -65,6 +65,13 @@ def test_megas_use_engine_stats_and_leaked_abilities():
     assert hea["base"] == {"hp": 91, "atk": 120, "def": 106, "spa": 175, "spd": 141, "spe": 67}
     assert tat["mega_stone"] == "Tatsugirinite" and hea["mega_stone"] == "Heatranite"
     assert "tatsugiri-mega" in dataio.get_pokemon("tatsugiri")["mega_forms"]
+
+
+def test_dondozo_and_order_up():
+    don = dataio.get_pokemon("dondozo")
+    assert don["types"] == ["Water"] and don["base"]["hp"] == 150
+    assert don["abilities"] == ["Unaware", "Oblivious", "Water Veil"]
+    assert "Order Up" in dataio.get_learnset("dondozo")["moves"]
 
 
 def test_stones_are_scoped_to_the_prediction():

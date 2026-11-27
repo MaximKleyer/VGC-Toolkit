@@ -94,8 +94,8 @@ class TestData:
     def test_roster_size_and_megas(self):
         dex = dataio.pokedex()
         # 310 M-B forms + the 33 Regulation M-C additions (2026-09-08)
-        # + 4 predicted M-D forms (Tatsugiri, Heatran and their Megas; M-D-EXP)
-        assert len(dex) == 347
+        # + 5 predicted M-D forms (Tatsugiri, Heatran and their Megas, Dondozo; M-D-EXP)
+        assert len(dex) == 348
         megas = [m for m in dex.values() if "mega_of" in m]
         assert len(megas) == 84
         # Every mega's base form exists and back-links

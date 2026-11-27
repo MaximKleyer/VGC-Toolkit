@@ -417,11 +417,13 @@ change.
 `scripts/add_md_exp.py` keeps the toolkit's guesses under an experimental tag, the way
 M-C-EXP worked before M-C shipped: it never becomes the default, the header labels it
 "Reg M-D (predicted)", and its items are marked predicted. `M-D-EXP` is every M-C form
-plus Tatsugiri and Heatran and their Megas, with the leaked abilities **Premium Grade**
+plus Dondozo (confirmed for the game, regulation not yet announced), and Tatsugiri
+and Heatran and their Megas, with the leaked abilities **Premium Grade**
 (Mega Tatsugiri: Sp. Atk +1 every time it enters battle) and **Water Compaction** (Mega
 Heatran: Defense +2 when hit by a Water move). Types, stats and weights come from the
 engine (`node scripts/dump_md_species.mjs > scripts/md_species.json`); learnsets are the
-Gen 8 + 9 mainline ones intersected with the Champions move pool, plus Magma Storm. Their
+Gen 8 + 9 mainline ones intersected with the Champions move pool, plus Magma Storm
+and Order Up. Their
 stones are Tatsugirinite and Heatranite. The calc gives a fresh Premium Grade user +1 Sp.
 Atk (an explicit Sp. Atk stage overrides it) and notes Water Compaction's boost; the
 sidecar adds Premium Grade to the engine, patches both Megas and exposes a
@@ -470,7 +472,7 @@ an ability for. (`ingest_items.py` regenerates items.json from the doc and
 would drop the hand-added stones and M-C items; re-run both scripts
 afterwards to restore them.)
 
-Current data: **347 forms (263 base + 84 megas, including the four M-D-EXP predictions)** — 310 legal in M-B, all
+Current data: **348 forms (264 base + 84 megas, including the five M-D-EXP predictions)** — 310 legal in M-B, all
 343 in M-C (the 33 additions carry only the M-C tag) — 21 alignments, 166
 items (57 held, 81 mega stones — all linked, 28 berries; the 12 M-C items are
 scoped to M-C), full 18×18 type chart, a weight for every form (Low Kick,
