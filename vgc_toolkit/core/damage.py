@@ -468,6 +468,10 @@ def calculate(attacker: Combatant, defender: Combatant, move_name: str,
         atk_mods.append(6144)
     if atk_ability == "Solar Power" and effective_weather == "sun" and not physical:
         atk_mods.append(6144)
+    if atk_ability == "Transistor" and move_type == "Electric":      # Gen 9: x1.3
+        atk_mods.append(5325)
+    if atk_ability == "Dragon's Maw" and move_type == "Dragon":
+        atk_mods.append(6144)
     if atk_ability == "Fire Mane" and move_type == "Fire":
         atk_mods.append(6144)
     if def_ability == "Thick Fat" and move_type in ("Fire", "Ice"):

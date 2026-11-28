@@ -1225,5 +1225,27 @@
    "M-D-EXP"
   ],
   "experimental": true
+ },
+ "latiasite": {
+  "id": "latiasite",
+  "name": "Latiasite",
+  "effect": "A Mega Stone. The matching Pokemon can Mega Evolve while holding it.",
+  "category": "mega_stone",
+  "mega_form": "latias-mega",
+  "regulations": [
+   "M-D-EXP"
+  ],
+  "experimental": true
+ },
+ "latiosite": {
+  "id": "latiosite",
+  "name": "Latiosite",
+  "effect": "A Mega Stone. The matching Pokemon can Mega Evolve while holding it.",
+  "category": "mega_stone",
+  "mega_form": "latios-mega",
+  "regulations": [
+   "M-D-EXP"
+  ],
+  "experimental": true
  }
 }

@@ -1,5 +1,6 @@
 // Dump mainline data for the predicted Regulation M-D additions (Tatsugiri,
-// Heatran and their Megas) from the pokemon-showdown engine in sim/.
+// Heatran, Dondozo, the Lati twins and their Megas, the Swords of Justice,
+// Regieleki and Regidrago) from the pokemon-showdown engine in sim/.
 //
 //   node scripts/dump_md_species.mjs > scripts/md_species.json
 //
@@ -12,7 +13,9 @@ const require = createRequire(new URL('../sim/package.json', import.meta.url));
 const { Dex } = require('pokemon-showdown');
 const dex = Dex.mod('gen9');
 
-const SPECIES = { tatsugiri: 'Tatsugiri', 'tatsugiri-mega': 'Tatsugiri-Curly-Mega', heatran: 'Heatran', 'heatran-mega': 'Heatran-Mega', dondozo: 'Dondozo' };
+const SPECIES = { tatsugiri: 'Tatsugiri', 'tatsugiri-mega': 'Tatsugiri-Curly-Mega', heatran: 'Heatran', 'heatran-mega': 'Heatran-Mega', dondozo: 'Dondozo',
+  latias: 'Latias', 'latias-mega': 'Latias-Mega', latios: 'Latios', 'latios-mega': 'Latios-Mega',
+  cobalion: 'Cobalion', terrakion: 'Terrakion', virizion: 'Virizion', regieleki: 'Regieleki', regidrago: 'Regidrago' };
 
 function mainlineLearnset(name) {
   const moves = new Set();

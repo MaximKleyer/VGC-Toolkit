@@ -10,7 +10,8 @@ from vgc_toolkit.core.damage import Combatant, calculate
 from vgc_toolkit.core.stats import SPSpread
 from vgc_toolkit.main import app
 
-ADDED = ["tatsugiri", "tatsugiri-mega", "heatran", "heatran-mega", "dondozo"]
+GO_EVENT = ["latias", "latias-mega", "latios", "latios-mega", "cobalion", "terrakion", "virizion", "regieleki", "regidrago"]
+ADDED = ["tatsugiri", "tatsugiri-mega", "heatran", "heatran-mega", "dondozo", *GO_EVENT]
 PASTE = """\
 Tatsugiri-Mega @ Tatsugirinite
 Ability: Premium Grade
@@ -98,3 +99,27 @@ def test_calc_models_premium_grade_and_water_compaction():
     assert any("Premium Grade" in n for n in boosted["notes"])
     water = calculate(Combatant("rotom-wash", spread=SPSpread(spa=32)), hea, "Hydro Pump")
     assert any("Water Compaction" in n for n in water["notes"])
+
+
+def test_go_event_legendaries():
+    """Pokemon GO event legendaries that may join M-D: mainline abilities, engine stats, signature moves."""
+    lat, los = dataio.get_pokemon("latias-mega"), dataio.get_pokemon("latios-mega")
+    assert lat["types"] == ["Dragon", "Psychic"] and lat["abilities"] == ["Levitate"] and lat["mega_stone"] == "Latiasite"
+    assert los["mega_of"] == "latios" and los["base"]["spa"] == 160 and los["mega_stone"] == "Latiosite"
+    assert dataio.get_pokemon("regieleki")["abilities"] == ["Transistor"]
+    assert dataio.get_pokemon("regidrago")["abilities"] == ["Dragon's Maw"]
+    assert dataio.get_pokemon("terrakion")["types"] == ["Rock", "Fighting"]
+    for pid, move in [("latias", "Mist Ball"), ("latios", "Luster Purge"), ("regieleki", "Thunder Cage"),
+                      ("regidrago", "Dragon Energy"), ("cobalion", "Sacred Sword")]:
+        assert move in dataio.get_learnset(pid)["moves"], (pid, move)
+    items = dataio.items()
+    for sid in ("latiasite", "latiosite"):
+        assert items[sid]["regulations"] == ["M-D-EXP"]
+
+
+def test_transistor_and_dragons_maw_boost_their_type():
+    def hit(pid, ability, move):
+        atk = Combatant(pid, spread=SPSpread(spa=32), ability=ability)
+        return calculate(atk, Combatant("incineroar"), move)["damage_range"][1]
+    assert hit("regieleki", "Transistor", "Thunderbolt") > hit("regieleki", "Levitate", "Thunderbolt") * 1.25
+    assert hit("regidrago", "Dragon's Maw", "Dragon Pulse") > hit("regidrago", "Levitate", "Dragon Pulse") * 1.45

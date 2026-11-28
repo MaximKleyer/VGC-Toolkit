@@ -259,6 +259,662 @@
     "Yawn",
     "Zen Headbutt"
    ]
+  },
+  "latias": {
+   "engine_id": "latias",
+   "name": "Latias",
+   "types": [
+    "Dragon",
+    "Psychic"
+   ],
+   "base": {
+    "hp": 80,
+    "atk": 80,
+    "def": 90,
+    "spa": 110,
+    "spd": 130,
+    "spe": 110
+   },
+   "abilities": [
+    "Levitate"
+   ],
+   "weight_kg": 40,
+   "learnset": [
+    "Aerial Ace",
+    "Agility",
+    "Air Cutter",
+    "Air Slash",
+    "Alluring Voice",
+    "Ally Switch",
+    "Attract",
+    "Aura Sphere",
+    "Baton Pass",
+    "Body Slam",
+    "Breaking Swipe",
+    "Bulldoze",
+    "Calm Mind",
+    "Charge Beam",
+    "Charm",
+    "Chilling Water",
+    "Confusion",
+    "Disarming Voice",
+    "Dive",
+    "Double-Edge",
+    "Draco Meteor",
+    "Dragon Breath",
+    "Dragon Cheer",
+    "Dragon Claw",
+    "Dragon Dance",
+    "Dragon Pulse",
+    "Draining Kiss",
+    "Dual Wingbeat",
+    "Earthquake",
+    "Endure",
+    "Energy Ball",
+    "Facade",
+    "Fly",
+    "Future Sight",
+    "Giga Impact",
+    "Grass Knot",
+    "Guard Split",
+    "Heal Pulse",
+    "Healing Wish",
+    "Helping Hand",
+    "Hyper Beam",
+    "Ice Beam",
+    "Icy Wind",
+    "Light Screen",
+    "Liquidation",
+    "Magic Room",
+    "Mist Ball",
+    "Mystical Fire",
+    "Outrage",
+    "Protect",
+    "Psych Up",
+    "Psychic",
+    "Psycho Cut",
+    "Psycho Shift",
+    "Psyshock",
+    "Rain Dance",
+    "Recover",
+    "Reflect",
+    "Reflect Type",
+    "Rest",
+    "Retaliate",
+    "Roar",
+    "Round",
+    "Safeguard",
+    "Sandstorm",
+    "Scale Shot",
+    "Shadow Ball",
+    "Shadow Claw",
+    "Sleep Talk",
+    "Snore",
+    "Solar Beam",
+    "Steel Wing",
+    "Stored Power",
+    "Substitute",
+    "Sunny Day",
+    "Surf",
+    "Sweet Kiss",
+    "Swift",
+    "Tailwind",
+    "Take Down",
+    "Tera Blast",
+    "Thunder",
+    "Thunder Wave",
+    "Thunderbolt",
+    "Tri Attack",
+    "Trick",
+    "Water Pulse",
+    "Waterfall",
+    "Weather Ball",
+    "Whirlpool",
+    "Wish",
+    "Zen Headbutt"
+   ]
+  },
+  "latias-mega": {
+   "engine_id": "latiasmega",
+   "name": "Latias-Mega",
+   "types": [
+    "Dragon",
+    "Psychic"
+   ],
+   "base": {
+    "hp": 80,
+    "atk": 100,
+    "def": 120,
+    "spa": 140,
+    "spd": 150,
+    "spe": 110
+   },
+   "abilities": [
+    "Levitate"
+   ],
+   "weight_kg": 52,
+   "learnset": []
+  },
+  "latios": {
+   "engine_id": "latios",
+   "name": "Latios",
+   "types": [
+    "Dragon",
+    "Psychic"
+   ],
+   "base": {
+    "hp": 80,
+    "atk": 90,
+    "def": 80,
+    "spa": 130,
+    "spd": 110,
+    "spe": 110
+   },
+   "abilities": [
+    "Levitate"
+   ],
+   "weight_kg": 60,
+   "learnset": [
+    "Aerial Ace",
+    "Agility",
+    "Air Cutter",
+    "Air Slash",
+    "Ally Switch",
+    "Attract",
+    "Aura Sphere",
+    "Baton Pass",
+    "Body Slam",
+    "Breaking Swipe",
+    "Bulldoze",
+    "Calm Mind",
+    "Charge Beam",
+    "Chilling Water",
+    "Confusion",
+    "Dive",
+    "Double-Edge",
+    "Draco Meteor",
+    "Dragon Breath",
+    "Dragon Cheer",
+    "Dragon Claw",
+    "Dragon Dance",
+    "Dragon Pulse",
+    "Dual Wingbeat",
+    "Earthquake",
+    "Endure",
+    "Energy Ball",
+    "Facade",
+    "Flip Turn",
+    "Fly",
+    "Future Sight",
+    "Giga Impact",
+    "Grass Knot",
+    "Heal Pulse",
+    "Helping Hand",
+    "Hyper Beam",
+    "Ice Beam",
+    "Icy Wind",
+    "Light Screen",
+    "Liquidation",
+    "Luster Purge",
+    "Memento",
+    "Mystical Fire",
+    "Outrage",
+    "Power Split",
+    "Protect",
+    "Psych Up",
+    "Psychic",
+    "Psychic Noise",
+    "Psycho Cut",
+    "Psycho Shift",
+    "Psyshock",
+    "Rain Dance",
+    "Recover",
+    "Reflect",
+    "Rest",
+    "Retaliate",
+    "Roar",
+    "Round",
+    "Safeguard",
+    "Sandstorm",
+    "Scale Shot",
+    "Shadow Ball",
+    "Shadow Claw",
+    "Simple Beam",
+    "Sleep Talk",
+    "Snore",
+    "Solar Beam",
+    "Steel Wing",
+    "Stored Power",
+    "Substitute",
+    "Sunny Day",
+    "Surf",
+    "Swift",
+    "Tailwind",
+    "Take Down",
+    "Tera Blast",
+    "Thunder",
+    "Thunder Wave",
+    "Thunderbolt",
+    "Tri Attack",
+    "Trick",
+    "Water Pulse",
+    "Waterfall",
+    "Weather Ball",
+    "Whirlpool",
+    "Wonder Room",
+    "Zen Headbutt"
+   ]
+  },
+  "latios-mega": {
+   "engine_id": "latiosmega",
+   "name": "Latios-Mega",
+   "types": [
+    "Dragon",
+    "Psychic"
+   ],
+   "base": {
+    "hp": 80,
+    "atk": 130,
+    "def": 100,
+    "spa": 160,
+    "spd": 120,
+    "spe": 110
+   },
+   "abilities": [
+    "Levitate"
+   ],
+   "weight_kg": 70,
+   "learnset": []
+  },
+  "cobalion": {
+   "engine_id": "cobalion",
+   "name": "Cobalion",
+   "types": [
+    "Steel",
+    "Fighting"
+   ],
+   "base": {
+    "hp": 91,
+    "atk": 90,
+    "def": 129,
+    "spa": 90,
+    "spd": 72,
+    "spe": 108
+   },
+   "abilities": [
+    "Justified"
+   ],
+   "weight_kg": 250,
+   "learnset": [
+    "Aerial Ace",
+    "Air Slash",
+    "Aura Sphere",
+    "Body Press",
+    "Body Slam",
+    "Bounce",
+    "Brick Break",
+    "Calm Mind",
+    "Close Combat",
+    "Coaching",
+    "Double Kick",
+    "Double-Edge",
+    "Endure",
+    "Facade",
+    "False Swipe",
+    "Flash Cannon",
+    "Focus Blast",
+    "Giga Impact",
+    "Heavy Slam",
+    "Helping Hand",
+    "Hyper Beam",
+    "Iron Defense",
+    "Iron Head",
+    "Leer",
+    "Megahorn",
+    "Metal Burst",
+    "Metal Claw",
+    "Metal Sound",
+    "Poison Jab",
+    "Protect",
+    "Psych Up",
+    "Quick Attack",
+    "Quick Guard",
+    "Rain Dance",
+    "Reflect",
+    "Rest",
+    "Retaliate",
+    "Revenge",
+    "Reversal",
+    "Roar",
+    "Round",
+    "Sacred Sword",
+    "Safeguard",
+    "Sandstorm",
+    "Scary Face",
+    "Sleep Talk",
+    "Smart Strike",
+    "Snore",
+    "Stealth Rock",
+    "Steel Beam",
+    "Stone Edge",
+    "Substitute",
+    "Sunny Day",
+    "Superpower",
+    "Swift",
+    "Swords Dance",
+    "Take Down",
+    "Taunt",
+    "Tera Blast",
+    "Thunder Wave",
+    "Upper Hand",
+    "Vacuum Wave",
+    "Volt Switch",
+    "Work Up",
+    "X-Scissor",
+    "Zen Headbutt"
+   ]
+  },
+  "terrakion": {
+   "engine_id": "terrakion",
+   "name": "Terrakion",
+   "types": [
+    "Rock",
+    "Fighting"
+   ],
+   "base": {
+    "hp": 91,
+    "atk": 129,
+    "def": 90,
+    "spa": 72,
+    "spd": 90,
+    "spe": 108
+   },
+   "abilities": [
+    "Justified"
+   ],
+   "weight_kg": 260,
+   "learnset": [
+    "Aerial Ace",
+    "Air Slash",
+    "Aura Sphere",
+    "Body Slam",
+    "Brick Break",
+    "Bulldoze",
+    "Calm Mind",
+    "Close Combat",
+    "Coaching",
+    "Double Kick",
+    "Double-Edge",
+    "Earth Power",
+    "Earthquake",
+    "Endure",
+    "Facade",
+    "False Swipe",
+    "Focus Blast",
+    "Giga Impact",
+    "Helping Hand",
+    "High Horsepower",
+    "Hyper Beam",
+    "Iron Head",
+    "Leer",
+    "Megahorn",
+    "Poison Jab",
+    "Protect",
+    "Psych Up",
+    "Quick Attack",
+    "Quick Guard",
+    "Reflect",
+    "Rest",
+    "Retaliate",
+    "Revenge",
+    "Reversal",
+    "Roar",
+    "Rock Blast",
+    "Rock Slide",
+    "Rock Tomb",
+    "Round",
+    "Sacred Sword",
+    "Safeguard",
+    "Sandstorm",
+    "Scary Face",
+    "Sleep Talk",
+    "Smack Down",
+    "Smart Strike",
+    "Snore",
+    "Stealth Rock",
+    "Stomping Tantrum",
+    "Stone Edge",
+    "Substitute",
+    "Superpower",
+    "Swift",
+    "Swords Dance",
+    "Take Down",
+    "Taunt",
+    "Tera Blast",
+    "Upper Hand",
+    "Work Up",
+    "X-Scissor",
+    "Zen Headbutt"
+   ]
+  },
+  "virizion": {
+   "engine_id": "virizion",
+   "name": "Virizion",
+   "types": [
+    "Grass",
+    "Fighting"
+   ],
+   "base": {
+    "hp": 91,
+    "atk": 90,
+    "def": 72,
+    "spa": 90,
+    "spd": 129,
+    "spe": 108
+   },
+   "abilities": [
+    "Justified"
+   ],
+   "weight_kg": 200,
+   "learnset": [
+    "Aerial Ace",
+    "Air Slash",
+    "Aura Sphere",
+    "Body Slam",
+    "Bounce",
+    "Brick Break",
+    "Bullet Seed",
+    "Calm Mind",
+    "Close Combat",
+    "Coaching",
+    "Double Kick",
+    "Double-Edge",
+    "Endure",
+    "Energy Ball",
+    "Facade",
+    "False Swipe",
+    "Focus Blast",
+    "Giga Drain",
+    "Giga Impact",
+    "Grass Knot",
+    "Grassy Glide",
+    "Helping Hand",
+    "Hyper Beam",
+    "Leaf Blade",
+    "Leaf Storm",
+    "Leer",
+    "Light Screen",
+    "Magical Leaf",
+    "Megahorn",
+    "Protect",
+    "Psych Up",
+    "Quick Attack",
+    "Quick Guard",
+    "Reflect",
+    "Rest",
+    "Retaliate",
+    "Revenge",
+    "Reversal",
+    "Roar",
+    "Round",
+    "Sacred Sword",
+    "Safeguard",
+    "Scary Face",
+    "Seed Bomb",
+    "Sleep Talk",
+    "Smart Strike",
+    "Snore",
+    "Solar Beam",
+    "Solar Blade",
+    "Stone Edge",
+    "Substitute",
+    "Sunny Day",
+    "Superpower",
+    "Swift",
+    "Swords Dance",
+    "Synthesis",
+    "Take Down",
+    "Taunt",
+    "Tera Blast",
+    "Trailblaze",
+    "Upper Hand",
+    "Vacuum Wave",
+    "Work Up",
+    "X-Scissor",
+    "Zen Headbutt"
+   ]
+  },
+  "regieleki": {
+   "engine_id": "regieleki",
+   "name": "Regieleki",
+   "types": [
+    "Electric"
+   ],
+   "base": {
+    "hp": 80,
+    "atk": 100,
+    "def": 50,
+    "spa": 100,
+    "spd": 50,
+    "spe": 200
+   },
+   "abilities": [
+    "Transistor"
+   ],
+   "weight_kg": 145,
+   "learnset": [
+    "Acrobatics",
+    "Agility",
+    "Ancient Power",
+    "Assurance",
+    "Body Slam",
+    "Bounce",
+    "Charge",
+    "Charge Beam",
+    "Eerie Impulse",
+    "Electric Terrain",
+    "Electro Ball",
+    "Electroweb",
+    "Endure",
+    "Explosion",
+    "Extreme Speed",
+    "Facade",
+    "Giga Impact",
+    "Hyper Beam",
+    "Light Screen",
+    "Lock-On",
+    "Magnet Rise",
+    "Protect",
+    "Rain Dance",
+    "Rapid Spin",
+    "Reflect",
+    "Rest",
+    "Rising Voltage",
+    "Round",
+    "Screech",
+    "Self-Destruct",
+    "Shock Wave",
+    "Sleep Talk",
+    "Snore",
+    "Substitute",
+    "Supercell Slam",
+    "Swift",
+    "Take Down",
+    "Tera Blast",
+    "Thrash",
+    "Thunder",
+    "Thunder Cage",
+    "Thunder Shock",
+    "Thunder Wave",
+    "Thunderbolt",
+    "Volt Switch",
+    "Wild Charge",
+    "Zap Cannon"
+   ]
+  },
+  "regidrago": {
+   "engine_id": "regidrago",
+   "name": "Regidrago",
+   "types": [
+    "Dragon"
+   ],
+   "base": {
+    "hp": 200,
+    "atk": 100,
+    "def": 50,
+    "spa": 100,
+    "spd": 50,
+    "spe": 80
+   },
+   "abilities": [
+    "Dragon's Maw"
+   ],
+   "weight_kg": 200,
+   "learnset": [
+    "Ancient Power",
+    "Bite",
+    "Body Slam",
+    "Breaking Swipe",
+    "Crunch",
+    "Draco Meteor",
+    "Dragon Breath",
+    "Dragon Cheer",
+    "Dragon Claw",
+    "Dragon Dance",
+    "Dragon Energy",
+    "Dragon Pulse",
+    "Earth Power",
+    "Earthquake",
+    "Endure",
+    "Explosion",
+    "Facade",
+    "Fire Fang",
+    "Focus Energy",
+    "Giga Impact",
+    "Hammer Arm",
+    "Hyper Beam",
+    "Ice Fang",
+    "Laser Focus",
+    "Light Screen",
+    "Outrage",
+    "Protect",
+    "Reflect",
+    "Rest",
+    "Reversal",
+    "Round",
+    "Scale Shot",
+    "Self-Destruct",
+    "Sleep Talk",
+    "Snore",
+    "Substitute",
+    "Swift",
+    "Take Down",
+    "Tera Blast",
+    "Thrash",
+    "Thunder Fang",
+    "Twister",
+    "Vise Grip"
+   ]
   }
  },
  "moves": {
@@ -2052,10 +2708,2079 @@
     "metronome": 1
    },
    "short_desc": "20% chance to make the target flinch."
+  },
+  "Aerial Ace": {
+   "name": "Aerial Ace",
+   "type": "Flying",
+   "category": "Physical",
+   "base_power": 60,
+   "accuracy": null,
+   "pp": 20,
+   "priority": 0,
+   "target": "any",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "distance": 1,
+    "metronome": 1,
+    "slicing": 1
+   },
+   "short_desc": "This move does not check accuracy."
+  },
+  "Agility": {
+   "name": "Agility",
+   "type": "Psychic",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": null,
+   "pp": 30,
+   "priority": 0,
+   "target": "self",
+   "flags": {
+    "snatch": 1,
+    "metronome": 1
+   },
+   "short_desc": "Raises the user's Speed by 2."
+  },
+  "Air Cutter": {
+   "name": "Air Cutter",
+   "type": "Flying",
+   "category": "Special",
+   "base_power": 60,
+   "accuracy": 95,
+   "pp": 25,
+   "priority": 0,
+   "target": "allAdjacentFoes",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1,
+    "slicing": 1,
+    "wind": 1
+   },
+   "short_desc": "High critical hit ratio. Hits adjacent foes."
+  },
+  "Air Slash": {
+   "name": "Air Slash",
+   "type": "Flying",
+   "category": "Special",
+   "base_power": 75,
+   "accuracy": 95,
+   "pp": 15,
+   "priority": 0,
+   "target": "any",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "distance": 1,
+    "metronome": 1,
+    "slicing": 1
+   },
+   "short_desc": "30% chance to make the target flinch."
+  },
+  "Alluring Voice": {
+   "name": "Alluring Voice",
+   "type": "Fairy",
+   "category": "Special",
+   "base_power": 80,
+   "accuracy": 100,
+   "pp": 10,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "sound": 1,
+    "bypasssub": 1,
+    "metronome": 1
+   },
+   "short_desc": "100% confuse target that had a stat rise this turn."
+  },
+  "Ally Switch": {
+   "name": "Ally Switch",
+   "type": "Psychic",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": null,
+   "pp": 15,
+   "priority": 2,
+   "target": "self",
+   "flags": {
+    "metronome": 1
+   },
+   "short_desc": "User and ally swap positions; using again can fail."
+  },
+  "Aura Sphere": {
+   "name": "Aura Sphere",
+   "type": "Fighting",
+   "category": "Special",
+   "base_power": 80,
+   "accuracy": null,
+   "pp": 20,
+   "priority": 0,
+   "target": "any",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "distance": 1,
+    "metronome": 1,
+    "bullet": 1,
+    "pulse": 1
+   },
+   "short_desc": "This move does not check accuracy."
+  },
+  "Breaking Swipe": {
+   "name": "Breaking Swipe",
+   "type": "Dragon",
+   "category": "Physical",
+   "base_power": 60,
+   "accuracy": 100,
+   "pp": 15,
+   "priority": 0,
+   "target": "allAdjacentFoes",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1
+   },
+   "short_desc": "100% chance to lower the foe(s) Attack by 1."
+  },
+  "Calm Mind": {
+   "name": "Calm Mind",
+   "type": "Psychic",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": null,
+   "pp": 20,
+   "priority": 0,
+   "target": "self",
+   "flags": {
+    "snatch": 1,
+    "metronome": 1
+   },
+   "short_desc": "Raises the user's Sp. Atk and Sp. Def by 1."
+  },
+  "Charge Beam": {
+   "name": "Charge Beam",
+   "type": "Electric",
+   "category": "Special",
+   "base_power": 50,
+   "accuracy": 90,
+   "pp": 10,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "70% chance to raise the user's Sp. Atk by 1."
+  },
+  "Charm": {
+   "name": "Charm",
+   "type": "Fairy",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": 100,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "reflectable": 1,
+    "mirror": 1,
+    "allyanim": 1,
+    "metronome": 1
+   },
+   "short_desc": "Lowers the target's Attack by 2."
+  },
+  "Confusion": {
+   "name": "Confusion",
+   "type": "Psychic",
+   "category": "Special",
+   "base_power": 50,
+   "accuracy": 100,
+   "pp": 25,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "10% chance to confuse the target."
+  },
+  "Disarming Voice": {
+   "name": "Disarming Voice",
+   "type": "Fairy",
+   "category": "Special",
+   "base_power": 40,
+   "accuracy": null,
+   "pp": 15,
+   "priority": 0,
+   "target": "allAdjacentFoes",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "sound": 1,
+    "bypasssub": 1,
+    "metronome": 1
+   },
+   "short_desc": "This move does not check accuracy. Hits foes."
+  },
+  "Dragon Breath": {
+   "name": "Dragon Breath",
+   "type": "Dragon",
+   "category": "Special",
+   "base_power": 60,
+   "accuracy": 100,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "30% chance to paralyze the target."
+  },
+  "Dragon Claw": {
+   "name": "Dragon Claw",
+   "type": "Dragon",
+   "category": "Physical",
+   "base_power": 80,
+   "accuracy": 100,
+   "pp": 15,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "No additional effect."
+  },
+  "Draining Kiss": {
+   "name": "Draining Kiss",
+   "type": "Fairy",
+   "category": "Special",
+   "base_power": 50,
+   "accuracy": 100,
+   "pp": 10,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "heal": 1,
+    "metronome": 1
+   },
+   "short_desc": "User recovers 75% of the damage dealt."
+  },
+  "Dual Wingbeat": {
+   "name": "Dual Wingbeat",
+   "type": "Flying",
+   "category": "Physical",
+   "base_power": 40,
+   "accuracy": 90,
+   "pp": 10,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "Hits 2 times in one turn."
+  },
+  "Energy Ball": {
+   "name": "Energy Ball",
+   "type": "Grass",
+   "category": "Special",
+   "base_power": 90,
+   "accuracy": 100,
+   "pp": 10,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1,
+    "bullet": 1
+   },
+   "short_desc": "10% chance to lower the target's Sp. Def by 1."
+  },
+  "Fly": {
+   "name": "Fly",
+   "type": "Flying",
+   "category": "Physical",
+   "base_power": 90,
+   "accuracy": 95,
+   "pp": 15,
+   "priority": 0,
+   "target": "any",
+   "flags": {
+    "contact": 1,
+    "charge": 1,
+    "protect": 1,
+    "mirror": 1,
+    "gravity": 1,
+    "distance": 1,
+    "metronome": 1,
+    "nosleeptalk": 1,
+    "noassist": 1,
+    "failinstruct": 1
+   },
+   "short_desc": "Flies up on first turn, then strikes the next turn."
+  },
+  "Future Sight": {
+   "name": "Future Sight",
+   "type": "Psychic",
+   "category": "Special",
+   "base_power": 120,
+   "accuracy": 100,
+   "pp": 10,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "allyanim": 1,
+    "metronome": 1,
+    "futuremove": 1
+   },
+   "short_desc": "Hits two turns after being used."
+  },
+  "Grass Knot": {
+   "name": "Grass Knot",
+   "type": "Grass",
+   "category": "Special",
+   "base_power": 0,
+   "accuracy": 100,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "nonsky": 1,
+    "metronome": 1
+   },
+   "short_desc": "More power the heavier the target."
+  },
+  "Guard Split": {
+   "name": "Guard Split",
+   "type": "Psychic",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": null,
+   "pp": 10,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "allyanim": 1,
+    "metronome": 1
+   },
+   "short_desc": "Averages Defense and Sp. Def stats with target."
+  },
+  "Heal Pulse": {
+   "name": "Heal Pulse",
+   "type": "Psychic",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": null,
+   "pp": 10,
+   "priority": 0,
+   "target": "any",
+   "flags": {
+    "protect": 1,
+    "reflectable": 1,
+    "distance": 1,
+    "heal": 1,
+    "allyanim": 1,
+    "metronome": 1,
+    "pulse": 1
+   },
+   "short_desc": "Heals the target by 50% of its max HP."
+  },
+  "Healing Wish": {
+   "name": "Healing Wish",
+   "type": "Psychic",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": null,
+   "pp": 10,
+   "priority": 0,
+   "target": "self",
+   "flags": {
+    "snatch": 1,
+    "heal": 1,
+    "metronome": 1
+   },
+   "short_desc": "User faints. Next hurt Pokemon is fully healed."
+  },
+  "Ice Beam": {
+   "name": "Ice Beam",
+   "type": "Ice",
+   "category": "Special",
+   "base_power": 90,
+   "accuracy": 100,
+   "pp": 10,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "10% chance to freeze the target."
+  },
+  "Light Screen": {
+   "name": "Light Screen",
+   "type": "Psychic",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": null,
+   "pp": 30,
+   "priority": 0,
+   "target": "allySide",
+   "flags": {
+    "snatch": 1,
+    "metronome": 1
+   },
+   "short_desc": "For 5 turns, special damage to allies is halved."
+  },
+  "Magic Room": {
+   "name": "Magic Room",
+   "type": "Psychic",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": null,
+   "pp": 10,
+   "priority": 0,
+   "target": "all",
+   "flags": {
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "For 5 turns, all held items have no effect."
+  },
+  "Mist Ball": {
+   "name": "Mist Ball",
+   "type": "Psychic",
+   "category": "Special",
+   "base_power": 95,
+   "accuracy": 100,
+   "pp": 5,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1,
+    "bullet": 1
+   },
+   "short_desc": "50% chance to lower the target's Sp. Atk by 1."
+  },
+  "Mystical Fire": {
+   "name": "Mystical Fire",
+   "type": "Fire",
+   "category": "Special",
+   "base_power": 75,
+   "accuracy": 100,
+   "pp": 10,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "100% chance to lower the target's Sp. Atk by 1."
+  },
+  "Psych Up": {
+   "name": "Psych Up",
+   "type": "Normal",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": null,
+   "pp": 10,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "bypasssub": 1,
+    "allyanim": 1,
+    "metronome": 1
+   },
+   "short_desc": "Copies the target's current stat stages."
+  },
+  "Psychic": {
+   "name": "Psychic",
+   "type": "Psychic",
+   "category": "Special",
+   "base_power": 90,
+   "accuracy": 100,
+   "pp": 10,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "10% chance to lower the target's Sp. Def by 1."
+  },
+  "Psycho Cut": {
+   "name": "Psycho Cut",
+   "type": "Psychic",
+   "category": "Physical",
+   "base_power": 70,
+   "accuracy": 100,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1,
+    "slicing": 1
+   },
+   "short_desc": "High critical hit ratio."
+  },
+  "Psycho Shift": {
+   "name": "Psycho Shift",
+   "type": "Psychic",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": 100,
+   "pp": 10,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "Transfers the user's status ailment to the target."
+  },
+  "Psyshock": {
+   "name": "Psyshock",
+   "type": "Psychic",
+   "category": "Special",
+   "base_power": 80,
+   "accuracy": 100,
+   "pp": 10,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "Damages target based on Defense, not Sp. Def."
+  },
+  "Recover": {
+   "name": "Recover",
+   "type": "Normal",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": null,
+   "pp": 5,
+   "priority": 0,
+   "target": "self",
+   "flags": {
+    "snatch": 1,
+    "heal": 1,
+    "metronome": 1
+   },
+   "short_desc": "Heals the user by 50% of its max HP."
+  },
+  "Reflect": {
+   "name": "Reflect",
+   "type": "Psychic",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": null,
+   "pp": 20,
+   "priority": 0,
+   "target": "allySide",
+   "flags": {
+    "snatch": 1,
+    "metronome": 1
+   },
+   "short_desc": "For 5 turns, physical damage to allies is halved."
+  },
+  "Reflect Type": {
+   "name": "Reflect Type",
+   "type": "Normal",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": null,
+   "pp": 15,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "bypasssub": 1,
+    "allyanim": 1,
+    "metronome": 1
+   },
+   "short_desc": "User becomes the same type as the target."
+  },
+  "Retaliate": {
+   "name": "Retaliate",
+   "type": "Normal",
+   "category": "Physical",
+   "base_power": 70,
+   "accuracy": 100,
+   "pp": 5,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "Power doubles if an ally fainted last turn."
+  },
+  "Roar": {
+   "name": "Roar",
+   "type": "Normal",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": null,
+   "pp": 20,
+   "priority": -6,
+   "target": "normal",
+   "flags": {
+    "reflectable": 1,
+    "mirror": 1,
+    "sound": 1,
+    "bypasssub": 1,
+    "allyanim": 1,
+    "metronome": 1,
+    "noassist": 1,
+    "failcopycat": 1
+   },
+   "short_desc": "Forces the target to switch to a random ally."
+  },
+  "Safeguard": {
+   "name": "Safeguard",
+   "type": "Normal",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": null,
+   "pp": 25,
+   "priority": 0,
+   "target": "allySide",
+   "flags": {
+    "snatch": 1,
+    "metronome": 1
+   },
+   "short_desc": "For 5 turns, protects user's party from status."
+  },
+  "Scale Shot": {
+   "name": "Scale Shot",
+   "type": "Dragon",
+   "category": "Physical",
+   "base_power": 25,
+   "accuracy": 90,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "Hits 2-5 times. User: -1 Def, +1 Spe after last hit."
+  },
+  "Shadow Ball": {
+   "name": "Shadow Ball",
+   "type": "Ghost",
+   "category": "Special",
+   "base_power": 80,
+   "accuracy": 100,
+   "pp": 15,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1,
+    "bullet": 1
+   },
+   "short_desc": "20% chance to lower the target's Sp. Def by 1."
+  },
+  "Shadow Claw": {
+   "name": "Shadow Claw",
+   "type": "Ghost",
+   "category": "Physical",
+   "base_power": 70,
+   "accuracy": 100,
+   "pp": 15,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "High critical hit ratio."
+  },
+  "Steel Wing": {
+   "name": "Steel Wing",
+   "type": "Steel",
+   "category": "Physical",
+   "base_power": 70,
+   "accuracy": 90,
+   "pp": 25,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "10% chance to raise the user's Defense by 1."
+  },
+  "Stored Power": {
+   "name": "Stored Power",
+   "type": "Psychic",
+   "category": "Special",
+   "base_power": 20,
+   "accuracy": 100,
+   "pp": 10,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": " + 20 power for each of the user's stat boosts."
+  },
+  "Sweet Kiss": {
+   "name": "Sweet Kiss",
+   "type": "Fairy",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": 75,
+   "pp": 10,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "reflectable": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "Causes the target to become confused."
+  },
+  "Swift": {
+   "name": "Swift",
+   "type": "Normal",
+   "category": "Special",
+   "base_power": 60,
+   "accuracy": null,
+   "pp": 20,
+   "priority": 0,
+   "target": "allAdjacentFoes",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "This move does not check accuracy. Hits foes."
+  },
+  "Tailwind": {
+   "name": "Tailwind",
+   "type": "Flying",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": null,
+   "pp": 15,
+   "priority": 0,
+   "target": "allySide",
+   "flags": {
+    "snatch": 1,
+    "metronome": 1,
+    "wind": 1
+   },
+   "short_desc": "For 4 turns, allies' Speed is doubled."
+  },
+  "Thunder": {
+   "name": "Thunder",
+   "type": "Electric",
+   "category": "Special",
+   "base_power": 110,
+   "accuracy": 70,
+   "pp": 10,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "30% chance to paralyze. Can't miss in rain."
+  },
+  "Thunder Wave": {
+   "name": "Thunder Wave",
+   "type": "Electric",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": 90,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "reflectable": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "Paralyzes the target."
+  },
+  "Thunderbolt": {
+   "name": "Thunderbolt",
+   "type": "Electric",
+   "category": "Special",
+   "base_power": 90,
+   "accuracy": 100,
+   "pp": 15,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "10% chance to paralyze the target."
+  },
+  "Tri Attack": {
+   "name": "Tri Attack",
+   "type": "Normal",
+   "category": "Special",
+   "base_power": 80,
+   "accuracy": 100,
+   "pp": 10,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "20% chance to paralyze or burn or freeze target."
+  },
+  "Trick": {
+   "name": "Trick",
+   "type": "Psychic",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": 100,
+   "pp": 10,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "allyanim": 1,
+    "noassist": 1,
+    "failcopycat": 1
+   },
+   "short_desc": "User switches its held item with the target's."
+  },
+  "Weather Ball": {
+   "name": "Weather Ball",
+   "type": "Normal",
+   "category": "Special",
+   "base_power": 50,
+   "accuracy": 100,
+   "pp": 10,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1,
+    "bullet": 1
+   },
+   "short_desc": "Power doubles and type varies in each weather."
+  },
+  "Wish": {
+   "name": "Wish",
+   "type": "Normal",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": null,
+   "pp": 10,
+   "priority": 0,
+   "target": "self",
+   "flags": {
+    "snatch": 1,
+    "heal": 1,
+    "metronome": 1
+   },
+   "short_desc": "Next turn, 50% of the user's max HP is restored."
+  },
+  "Flip Turn": {
+   "name": "Flip Turn",
+   "type": "Water",
+   "category": "Physical",
+   "base_power": 60,
+   "accuracy": 100,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "User switches out after damaging the target."
+  },
+  "Luster Purge": {
+   "name": "Luster Purge",
+   "type": "Psychic",
+   "category": "Special",
+   "base_power": 95,
+   "accuracy": 100,
+   "pp": 5,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "50% chance to lower the target's Sp. Def by 1."
+  },
+  "Power Split": {
+   "name": "Power Split",
+   "type": "Psychic",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": null,
+   "pp": 10,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "allyanim": 1,
+    "metronome": 1
+   },
+   "short_desc": "Averages Attack and Sp. Atk stats with target."
+  },
+  "Psychic Noise": {
+   "name": "Psychic Noise",
+   "type": "Psychic",
+   "category": "Special",
+   "base_power": 75,
+   "accuracy": 100,
+   "pp": 10,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "sound": 1,
+    "bypasssub": 1,
+    "metronome": 1
+   },
+   "short_desc": "For 2 turns, the target is prevented from healing."
+  },
+  "Simple Beam": {
+   "name": "Simple Beam",
+   "type": "Normal",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": 100,
+   "pp": 15,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "reflectable": 1,
+    "mirror": 1,
+    "allyanim": 1,
+    "metronome": 1
+   },
+   "short_desc": "The target's Ability becomes Simple."
+  },
+  "Wonder Room": {
+   "name": "Wonder Room",
+   "type": "Psychic",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": null,
+   "pp": 10,
+   "priority": 0,
+   "target": "all",
+   "flags": {
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "For 5 turns, all Defense and Sp. Def stats switch."
+  },
+  "Bounce": {
+   "name": "Bounce",
+   "type": "Flying",
+   "category": "Physical",
+   "base_power": 85,
+   "accuracy": 85,
+   "pp": 5,
+   "priority": 0,
+   "target": "any",
+   "flags": {
+    "contact": 1,
+    "charge": 1,
+    "protect": 1,
+    "mirror": 1,
+    "gravity": 1,
+    "distance": 1,
+    "metronome": 1,
+    "nosleeptalk": 1,
+    "noassist": 1,
+    "failinstruct": 1
+   },
+   "short_desc": "Bounces turn 1. Hits turn 2. 30% paralyze."
+  },
+  "Brick Break": {
+   "name": "Brick Break",
+   "type": "Fighting",
+   "category": "Physical",
+   "base_power": 75,
+   "accuracy": 100,
+   "pp": 15,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "Destroys screens, unless the target is immune."
+  },
+  "Close Combat": {
+   "name": "Close Combat",
+   "type": "Fighting",
+   "category": "Physical",
+   "base_power": 120,
+   "accuracy": 100,
+   "pp": 5,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "Lowers the user's Defense and Sp. Def by 1."
+  },
+  "Coaching": {
+   "name": "Coaching",
+   "type": "Fighting",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": null,
+   "pp": 10,
+   "priority": 0,
+   "target": "adjacentAlly",
+   "flags": {
+    "bypasssub": 1,
+    "allyanim": 1,
+    "metronome": 1
+   },
+   "short_desc": "Raises an ally's Attack and Defense by 1."
+  },
+  "Double Kick": {
+   "name": "Double Kick",
+   "type": "Fighting",
+   "category": "Physical",
+   "base_power": 30,
+   "accuracy": 100,
+   "pp": 30,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "Hits 2 times in one turn."
+  },
+  "False Swipe": {
+   "name": "False Swipe",
+   "type": "Normal",
+   "category": "Physical",
+   "base_power": 40,
+   "accuracy": 100,
+   "pp": 40,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "Always leaves the target with at least 1 HP."
+  },
+  "Focus Blast": {
+   "name": "Focus Blast",
+   "type": "Fighting",
+   "category": "Special",
+   "base_power": 120,
+   "accuracy": 70,
+   "pp": 5,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1,
+    "bullet": 1
+   },
+   "short_desc": "10% chance to lower the target's Sp. Def by 1."
+  },
+  "Megahorn": {
+   "name": "Megahorn",
+   "type": "Bug",
+   "category": "Physical",
+   "base_power": 120,
+   "accuracy": 85,
+   "pp": 10,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "No additional effect."
+  },
+  "Metal Burst": {
+   "name": "Metal Burst",
+   "type": "Steel",
+   "category": "Physical",
+   "base_power": 0,
+   "accuracy": 100,
+   "pp": 10,
+   "priority": 0,
+   "target": "scripted",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1,
+    "failmefirst": 1
+   },
+   "short_desc": "If hit by an attack, returns 1.5x damage."
+  },
+  "Poison Jab": {
+   "name": "Poison Jab",
+   "type": "Poison",
+   "category": "Physical",
+   "base_power": 80,
+   "accuracy": 100,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "30% chance to poison the target."
+  },
+  "Quick Attack": {
+   "name": "Quick Attack",
+   "type": "Normal",
+   "category": "Physical",
+   "base_power": 40,
+   "accuracy": 100,
+   "pp": 30,
+   "priority": 1,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "Usually goes first."
+  },
+  "Quick Guard": {
+   "name": "Quick Guard",
+   "type": "Fighting",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": null,
+   "pp": 15,
+   "priority": 3,
+   "target": "allySide",
+   "flags": {
+    "snatch": 1
+   },
+   "short_desc": "Protects allies from priority attacks this turn."
+  },
+  "Revenge": {
+   "name": "Revenge",
+   "type": "Fighting",
+   "category": "Physical",
+   "base_power": 60,
+   "accuracy": 100,
+   "pp": 10,
+   "priority": -4,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "Power doubles if user is damaged by the target."
+  },
+  "Reversal": {
+   "name": "Reversal",
+   "type": "Fighting",
+   "category": "Physical",
+   "base_power": 0,
+   "accuracy": 100,
+   "pp": 15,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "More power the less HP the user has left."
+  },
+  "Sacred Sword": {
+   "name": "Sacred Sword",
+   "type": "Fighting",
+   "category": "Physical",
+   "base_power": 90,
+   "accuracy": 100,
+   "pp": 15,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1,
+    "slicing": 1
+   },
+   "short_desc": "Ignores the target's stat stage changes."
+  },
+  "Smart Strike": {
+   "name": "Smart Strike",
+   "type": "Steel",
+   "category": "Physical",
+   "base_power": 70,
+   "accuracy": null,
+   "pp": 10,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "This move does not check accuracy."
+  },
+  "Superpower": {
+   "name": "Superpower",
+   "type": "Fighting",
+   "category": "Physical",
+   "base_power": 120,
+   "accuracy": 100,
+   "pp": 5,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "Lowers the user's Attack and Defense by 1."
+  },
+  "Swords Dance": {
+   "name": "Swords Dance",
+   "type": "Normal",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": null,
+   "pp": 20,
+   "priority": 0,
+   "target": "self",
+   "flags": {
+    "snatch": 1,
+    "dance": 1,
+    "metronome": 1
+   },
+   "short_desc": "Raises the user's Attack by 2."
+  },
+  "Upper Hand": {
+   "name": "Upper Hand",
+   "type": "Fighting",
+   "category": "Physical",
+   "base_power": 65,
+   "accuracy": 100,
+   "pp": 15,
+   "priority": 3,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "100% flinch. Fails unless target using priority attack."
+  },
+  "Vacuum Wave": {
+   "name": "Vacuum Wave",
+   "type": "Fighting",
+   "category": "Special",
+   "base_power": 40,
+   "accuracy": 100,
+   "pp": 30,
+   "priority": 1,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "Usually goes first."
+  },
+  "Volt Switch": {
+   "name": "Volt Switch",
+   "type": "Electric",
+   "category": "Special",
+   "base_power": 70,
+   "accuracy": 100,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "User switches out after damaging the target."
+  },
+  "Work Up": {
+   "name": "Work Up",
+   "type": "Normal",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": null,
+   "pp": 30,
+   "priority": 0,
+   "target": "self",
+   "flags": {
+    "snatch": 1,
+    "metronome": 1
+   },
+   "short_desc": "Raises the user's Attack and Sp. Atk by 1."
+  },
+  "X-Scissor": {
+   "name": "X-Scissor",
+   "type": "Bug",
+   "category": "Physical",
+   "base_power": 80,
+   "accuracy": 100,
+   "pp": 15,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1,
+    "slicing": 1
+   },
+   "short_desc": "No additional effect."
+  },
+  "High Horsepower": {
+   "name": "High Horsepower",
+   "type": "Ground",
+   "category": "Physical",
+   "base_power": 95,
+   "accuracy": 95,
+   "pp": 10,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "No additional effect."
+  },
+  "Smack Down": {
+   "name": "Smack Down",
+   "type": "Rock",
+   "category": "Physical",
+   "base_power": 50,
+   "accuracy": 100,
+   "pp": 15,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "nonsky": 1,
+    "metronome": 1
+   },
+   "short_desc": "Removes the target's Ground immunity."
+  },
+  "Bullet Seed": {
+   "name": "Bullet Seed",
+   "type": "Grass",
+   "category": "Physical",
+   "base_power": 25,
+   "accuracy": 100,
+   "pp": 30,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1,
+    "bullet": 1
+   },
+   "short_desc": "Hits 2-5 times in one turn."
+  },
+  "Giga Drain": {
+   "name": "Giga Drain",
+   "type": "Grass",
+   "category": "Special",
+   "base_power": 75,
+   "accuracy": 100,
+   "pp": 10,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "heal": 1,
+    "metronome": 1
+   },
+   "short_desc": "User recovers 50% of the damage dealt."
+  },
+  "Grassy Glide": {
+   "name": "Grassy Glide",
+   "type": "Grass",
+   "category": "Physical",
+   "base_power": 55,
+   "accuracy": 100,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "User on Grassy Terrain: +1 priority."
+  },
+  "Leaf Blade": {
+   "name": "Leaf Blade",
+   "type": "Grass",
+   "category": "Physical",
+   "base_power": 90,
+   "accuracy": 100,
+   "pp": 15,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1,
+    "slicing": 1
+   },
+   "short_desc": "High critical hit ratio."
+  },
+  "Leaf Storm": {
+   "name": "Leaf Storm",
+   "type": "Grass",
+   "category": "Special",
+   "base_power": 130,
+   "accuracy": 90,
+   "pp": 5,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "Lowers the user's Sp. Atk by 2."
+  },
+  "Magical Leaf": {
+   "name": "Magical Leaf",
+   "type": "Grass",
+   "category": "Special",
+   "base_power": 60,
+   "accuracy": null,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "This move does not check accuracy."
+  },
+  "Seed Bomb": {
+   "name": "Seed Bomb",
+   "type": "Grass",
+   "category": "Physical",
+   "base_power": 80,
+   "accuracy": 100,
+   "pp": 15,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1,
+    "bullet": 1
+   },
+   "short_desc": "No additional effect."
+  },
+  "Solar Blade": {
+   "name": "Solar Blade",
+   "type": "Grass",
+   "category": "Physical",
+   "base_power": 125,
+   "accuracy": 100,
+   "pp": 10,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "charge": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1,
+    "nosleeptalk": 1,
+    "failinstruct": 1,
+    "slicing": 1
+   },
+   "short_desc": "Charges turn 1. Hits turn 2. No charge in sunlight."
+  },
+  "Synthesis": {
+   "name": "Synthesis",
+   "type": "Grass",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": null,
+   "pp": 5,
+   "priority": 0,
+   "target": "self",
+   "flags": {
+    "snatch": 1,
+    "heal": 1,
+    "metronome": 1
+   },
+   "short_desc": "Heals the user by a weather-dependent amount."
+  },
+  "Trailblaze": {
+   "name": "Trailblaze",
+   "type": "Grass",
+   "category": "Physical",
+   "base_power": 50,
+   "accuracy": 100,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1
+   },
+   "short_desc": "100% chance to raise the user's Speed by 1."
+  },
+  "Acrobatics": {
+   "name": "Acrobatics",
+   "type": "Flying",
+   "category": "Physical",
+   "base_power": 55,
+   "accuracy": 100,
+   "pp": 15,
+   "priority": 0,
+   "target": "any",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "distance": 1,
+    "metronome": 1
+   },
+   "short_desc": "Power doubles if the user has no held item."
+  },
+  "Assurance": {
+   "name": "Assurance",
+   "type": "Dark",
+   "category": "Physical",
+   "base_power": 60,
+   "accuracy": 100,
+   "pp": 10,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "Power doubles if target was damaged this turn."
+  },
+  "Charge": {
+   "name": "Charge",
+   "type": "Electric",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": null,
+   "pp": 20,
+   "priority": 0,
+   "target": "self",
+   "flags": {
+    "snatch": 1,
+    "metronome": 1
+   },
+   "short_desc": "+1 SpD, user's next Electric move 2x power."
+  },
+  "Eerie Impulse": {
+   "name": "Eerie Impulse",
+   "type": "Electric",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": 100,
+   "pp": 15,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "reflectable": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "Lowers the target's Sp. Atk by 2."
+  },
+  "Electric Terrain": {
+   "name": "Electric Terrain",
+   "type": "Electric",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": null,
+   "pp": 10,
+   "priority": 0,
+   "target": "all",
+   "flags": {
+    "nonsky": 1,
+    "metronome": 1
+   },
+   "short_desc": "5 turns. Grounded: +Electric power, can't sleep."
+  },
+  "Electro Ball": {
+   "name": "Electro Ball",
+   "type": "Electric",
+   "category": "Special",
+   "base_power": 0,
+   "accuracy": 100,
+   "pp": 10,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1,
+    "bullet": 1
+   },
+   "short_desc": "More power the faster the user is than the target."
+  },
+  "Electroweb": {
+   "name": "Electroweb",
+   "type": "Electric",
+   "category": "Special",
+   "base_power": 55,
+   "accuracy": 95,
+   "pp": 15,
+   "priority": 0,
+   "target": "allAdjacentFoes",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "100% chance to lower the foe(s) Speed by 1."
+  },
+  "Explosion": {
+   "name": "Explosion",
+   "type": "Normal",
+   "category": "Physical",
+   "base_power": 250,
+   "accuracy": 100,
+   "pp": 5,
+   "priority": 0,
+   "target": "allAdjacent",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1,
+    "noparentalbond": 1
+   },
+   "short_desc": "Hits adjacent Pokemon. The user faints."
+  },
+  "Extreme Speed": {
+   "name": "Extreme Speed",
+   "type": "Normal",
+   "category": "Physical",
+   "base_power": 80,
+   "accuracy": 100,
+   "pp": 5,
+   "priority": 2,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "Nearly always goes first."
+  },
+  "Lock-On": {
+   "name": "Lock-On",
+   "type": "Normal",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": null,
+   "pp": 5,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "User's next move will not miss the target."
+  },
+  "Magnet Rise": {
+   "name": "Magnet Rise",
+   "type": "Electric",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": null,
+   "pp": 10,
+   "priority": 0,
+   "target": "self",
+   "flags": {
+    "snatch": 1,
+    "gravity": 1,
+    "metronome": 1
+   },
+   "short_desc": "For 5 turns, the user has immunity to Ground."
+  },
+  "Rising Voltage": {
+   "name": "Rising Voltage",
+   "type": "Electric",
+   "category": "Special",
+   "base_power": 70,
+   "accuracy": 100,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "2x power if target is grounded in Electric Terrain."
+  },
+  "Screech": {
+   "name": "Screech",
+   "type": "Normal",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": 85,
+   "pp": 40,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "reflectable": 1,
+    "mirror": 1,
+    "sound": 1,
+    "bypasssub": 1,
+    "allyanim": 1,
+    "metronome": 1
+   },
+   "short_desc": "Lowers the target's Defense by 2."
+  },
+  "Shock Wave": {
+   "name": "Shock Wave",
+   "type": "Electric",
+   "category": "Special",
+   "base_power": 60,
+   "accuracy": null,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "This move does not check accuracy."
+  },
+  "Supercell Slam": {
+   "name": "Supercell Slam",
+   "type": "Electric",
+   "category": "Physical",
+   "base_power": 100,
+   "accuracy": 95,
+   "pp": 15,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1,
+    "minimize": 1
+   },
+   "short_desc": "User is hurt by 50% of its max HP if it misses."
+  },
+  "Thunder Cage": {
+   "name": "Thunder Cage",
+   "type": "Electric",
+   "category": "Special",
+   "base_power": 80,
+   "accuracy": 90,
+   "pp": 15,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1
+   },
+   "short_desc": "Traps and damages the target for 4-5 turns."
+  },
+  "Thunder Shock": {
+   "name": "Thunder Shock",
+   "type": "Electric",
+   "category": "Special",
+   "base_power": 40,
+   "accuracy": 100,
+   "pp": 30,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "10% chance to paralyze the target."
+  },
+  "Wild Charge": {
+   "name": "Wild Charge",
+   "type": "Electric",
+   "category": "Physical",
+   "base_power": 90,
+   "accuracy": 100,
+   "pp": 15,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "Has 1/4 recoil."
+  },
+  "Zap Cannon": {
+   "name": "Zap Cannon",
+   "type": "Electric",
+   "category": "Special",
+   "base_power": 120,
+   "accuracy": 50,
+   "pp": 5,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1,
+    "bullet": 1
+   },
+   "short_desc": "100% chance to paralyze the target."
+  },
+  "Bite": {
+   "name": "Bite",
+   "type": "Dark",
+   "category": "Physical",
+   "base_power": 60,
+   "accuracy": 100,
+   "pp": 25,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1,
+    "bite": 1
+   },
+   "short_desc": "30% chance to make the target flinch."
+  },
+  "Dragon Energy": {
+   "name": "Dragon Energy",
+   "type": "Dragon",
+   "category": "Special",
+   "base_power": 150,
+   "accuracy": 100,
+   "pp": 5,
+   "priority": 0,
+   "target": "allAdjacentFoes",
+   "flags": {
+    "protect": 1,
+    "mirror": 1
+   },
+   "short_desc": "Less power as user's HP decreases. Hits foe(s)."
+  },
+  "Focus Energy": {
+   "name": "Focus Energy",
+   "type": "Normal",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": null,
+   "pp": 30,
+   "priority": 0,
+   "target": "self",
+   "flags": {
+    "snatch": 1,
+    "metronome": 1
+   },
+   "short_desc": "Raises the user's critical hit ratio by 2."
+  },
+  "Hammer Arm": {
+   "name": "Hammer Arm",
+   "type": "Fighting",
+   "category": "Physical",
+   "base_power": 100,
+   "accuracy": 90,
+   "pp": 10,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "punch": 1,
+    "metronome": 1
+   },
+   "short_desc": "Lowers the user's Speed by 1."
+  },
+  "Laser Focus": {
+   "name": "Laser Focus",
+   "type": "Normal",
+   "category": "Status",
+   "base_power": 0,
+   "accuracy": null,
+   "pp": 30,
+   "priority": 0,
+   "target": "self",
+   "flags": {
+    "snatch": 1,
+    "metronome": 1
+   },
+   "short_desc": "Until the end of the next turn, user's moves crit."
+  },
+  "Thunder Fang": {
+   "name": "Thunder Fang",
+   "type": "Electric",
+   "category": "Physical",
+   "base_power": 65,
+   "accuracy": 95,
+   "pp": 15,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1,
+    "bite": 1
+   },
+   "short_desc": "10% chance to paralyze. 10% chance to flinch."
+  },
+  "Twister": {
+   "name": "Twister",
+   "type": "Dragon",
+   "category": "Special",
+   "base_power": 40,
+   "accuracy": 100,
+   "pp": 20,
+   "priority": 0,
+   "target": "allAdjacentFoes",
+   "flags": {
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1,
+    "wind": 1
+   },
+   "short_desc": "20% chance to make the foe(s) flinch."
+  },
+  "Vise Grip": {
+   "name": "Vise Grip",
+   "type": "Normal",
+   "category": "Physical",
+   "base_power": 55,
+   "accuracy": 100,
+   "pp": 30,
+   "priority": 0,
+   "target": "normal",
+   "flags": {
+    "contact": 1,
+    "protect": 1,
+    "mirror": 1,
+    "metronome": 1
+   },
+   "short_desc": "No additional effect."
   }
  },
  "stones": {
   "tatsugiri-mega": "Tatsugirinite",
-  "heatran-mega": "Heatranite"
+  "heatran-mega": "Heatranite",
+  "latias-mega": "Latiasite",
+  "latios-mega": "Latiosite"
  }
 }

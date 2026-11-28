@@ -15,7 +15,10 @@ retired M-C-EXP):
   keep their mainline abilities.
 * Dondozo (Maxim, 2026-12: confirmed for the game; which regulation is not
   announced, so it sits here), with its mainline abilities and Order Up.
-* Their Mega Stones, Tatsugirinite and Heatranite, scoped to M-D-EXP.
+* Pokemon GO event legendaries that may join M-D (Maxim, 2026-11-28): Latias,
+  Latios and their Megas, Cobalion, Terrakion, Virizion, Regieleki and
+  Regidrago, all with mainline abilities, plus their signature moves.
+* The Mega Stones (Tatsugirinite, Heatranite, Latiasite, Latiosite), scoped to M-D-EXP.
 * Provisional learnsets: the Gen 8 + 9 mainline learnset intersected with the
   Champions move pool, plus Heatran's signature Magma Storm added to the pool.
 
@@ -37,9 +40,11 @@ DUMP = ROOT / "scripts" / "md_species.json"
 TAG, BASE = "M-D-EXP", "M-C"
 LEAKED = {"tatsugiri-mega": "Premium Grade", "heatran-mega": "Water Compaction"}
 NAMES = {"tatsugiri": "Tatsugiri", "tatsugiri-mega": "Mega Tatsugiri", "heatran": "Heatran", "heatran-mega": "Mega Heatran",
-         "dondozo": "Dondozo"}
-MEGA_OF = {"tatsugiri-mega": "tatsugiri", "heatran-mega": "heatran"}
-ADD_MOVES = ["Magma Storm", "Order Up"]
+         "dondozo": "Dondozo", "latias": "Latias", "latias-mega": "Mega Latias", "latios": "Latios",
+         "latios-mega": "Mega Latios", "cobalion": "Cobalion", "terrakion": "Terrakion", "virizion": "Virizion",
+         "regieleki": "Regieleki", "regidrago": "Regidrago"}
+MEGA_OF = {"tatsugiri-mega": "tatsugiri", "heatran-mega": "heatran", "latias-mega": "latias", "latios-mega": "latios"}
+ADD_MOVES = ["Magma Storm", "Order Up", "Mist Ball", "Luster Purge", "Thunder Cage", "Dragon Energy"]
 STONE_EFFECT = "A Mega Stone. The matching Pokemon can Mega Evolve while holding it."
 LEARNSET_SOURCE = ("provisional (Regulation M-D prediction): Gen 8 + 9 mainline learnset intersected with the "
                    "Champions move pool; replace when Champions publishes it")
@@ -47,7 +52,7 @@ REGULATION_META = {
     "label": "Reg M-D (predicted)",
     "experimental": True,
     "based_on": BASE,
-    "note": "Leaked Mega Tatsugiri (Premium Grade) and Mega Heatran (Water Compaction), unconfirmed as of 2026-11-27; Dondozo confirmed for the game.",
+    "note": "Leaked Mega Tatsugiri (Premium Grade) and Mega Heatran (Water Compaction), unconfirmed as of 2026-11-27; Dondozo confirmed for the game; Pokemon GO event legendaries (Lati twins and Megas, Swords of Justice, Regieleki, Regidrago) possible.",
 }
 
 
