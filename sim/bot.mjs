@@ -155,9 +155,21 @@ function ownFighter(dex, view, sideId, index) {
 }
 
 /** A foe's active Pokémon as seen from our side: percentages plus its Open Team Sheet entry. */
+/** A Tatsugiri (non-Mega, Commander) next to a live Dondozo is inside it: it can't be hit and doesn't act. */
+function isCommanding(dex, view, sideId, slot) {
+  const m = view.sides[sideId].active[slot];
+  const ally = view.sides[sideId].active[slot === 0 ? 1 : 0];
+  if (!m || !ally || m.fainted || ally.fainted) return false;
+  const sp = dex.species.get(m.species), al = dex.species.get(ally.species);
+  if (sp.baseSpecies !== 'Tatsugiri' || sp.isMega || al.baseSpecies !== 'Dondozo') return false;
+  const ability = m.ability || view.sides[sideId].known?.[m.species]?.ability || sheetFor(view, sideId, m.species, dex)?.ability || 'Commander';
+  return dex.abilities.get(ability).id === 'commander';
+}
+
 function foeFighter(dex, view, sideId, slot) {
   const m = view.sides[sideId].active[slot];
   if (!m || m.fainted) return null;
+  if (isCommanding(dex, view, sideId, slot)) return null;   // inside Dondozo: can't be targeted, doesn't act
   const sheet = sheetFor(view, sideId, m.species, dex);
   const known = view.sides[sideId].known?.[m.species] || {};
   const item = m.item !== undefined ? m.item : known.item !== undefined ? known.item : (sheet?.item || '');
@@ -1121,7 +1133,9 @@ function evaluateTurn(req, view, dex) {
   const foes = [0, 1].map((s) => foeFighter(dex, view, foeSide, s)).filter(Boolean);
   const ownAll = req.side.pokemon.map((_, i) => ownFighter(dex, view, side, i));
   const nActive = req.active.length;
-  const actives = req.active.map((a, i) => (a && ownAll[i] && !ownAll[i].fainted ? ownAll[i] : null));
+  // A commanding Tatsugiri sits inside Dondozo (the flag is on req.side.pokemon, not req.active).
+  const commanding = req.active.map((a, i) => !!(a?.commanding || req.side.pokemon[i]?.commanding));
+  const actives = req.active.map((a, i) => (a && ownAll[i] && !ownAll[i].fainted && !commanding[i] ? ownAll[i] : null));
   const alive = actives.filter(Boolean);
   const bench = ownAll.filter((f, i) => f && i >= nActive && !f.fainted);
   if (!foes.length || !alive.length) return { pairs: [], nActive };
@@ -1142,7 +1156,6 @@ function evaluateTurn(req, view, dex) {
   const candidates = req.active.map((a, i) => {
     const me = actives[i];
     if (!me || !a) return [{ kind: 'pass', text: 'pass', value: 0, fighter: null }];
-    if (a.commanding) return [{ kind: 'pass', text: 'pass', value: 0, fighter: me }];
     const partnerSlot = i === 0 ? 1 : 0;
     const partner = actives[partnerSlot] || null;
     const listFor = (fighter, mega) => {
