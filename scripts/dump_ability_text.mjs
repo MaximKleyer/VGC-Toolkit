@@ -20,7 +20,7 @@ const read = (f) => JSON.parse(fs.readFileSync(new URL(f, DATA), 'utf8'));
 
 const OVERRIDES = {
   'Aura Guard': 'Halves the damage this Pokemon takes from contact moves.',
-  'Premium Grade': "Raises this Pokemon's Sp. Atk by 1 stage every time it enters battle. (Leaked, unconfirmed.)",
+  'Special Order': "Raises this Pokemon's Sp. Atk by 1 stage every time it enters battle.",
   'Water Compaction': "Raises this Pokemon's Defense by 2 stages after it is hit by a Water-type move.",
   'Run Away': 'This Pokemon can always switch out: trapping abilities and binding moves do not hold it.',
 };
@@ -111,7 +111,7 @@ const NOTES = {
   'Spicy Spray': { counters: 'Physical attackers that hit it (they are burned).', countered_by: 'Fire types, Guts, Water Bubble, Thermal Exchange.' },
   'Mega Sol': { boosts: 'Its own moves act as if in sun: Fire x1.5, Solar Beam at once, whatever the real weather.' },
   'Commander': { boosts: 'Inside an allied Dondozo it cannot be hit and Dondozo gets +2 to every stat.', countered_by: 'Knocking out Dondozo, Haze, Unaware, Clear Smog.' },
-  'Premium Grade': { boosts: 'Sp. Atk +1 on every entry, so pivoting keeps re-arming it.', countered_by: 'Haze, Unaware, Clear Smog, Snarl.' },
+  'Special Order': { boosts: 'Sp. Atk +1 on every entry, so pivoting keeps re-arming it.', countered_by: 'Haze, Unaware, Clear Smog, Snarl.' },
   'Water Compaction': { boosts: 'Defense +2 after a Water hit.', counters: 'Repeated physical Water moves: Aqua Jet, Liquidation, Wave Crash, if it survives the first.', countered_by: 'Special Water moves, which ignore the Defense boost.' },
   'Sturdy': { counters: 'One-hit knockouts from full HP.', countered_by: 'Chip damage first, multi-hit moves, Mold Breaker.' },
   'Stamina': { boosts: 'Defense +1 every time it is hit.', countered_by: 'Special attackers.' },

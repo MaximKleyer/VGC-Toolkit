@@ -19,7 +19,7 @@ NEW_ITEMS = ["Choice Band", "Choice Specs", "Assault Vest", "Flame Orb", "Weakne
              "Adrenaline Orb", "Mirror Herb", "Latiasite", "Latiosite", "Heatranite", "Tatsugirinite"]
 PASTE = """\
 Tatsugiri-Mega @ Tatsugirinite
-Ability: Premium Grade
+Ability: Special Order
 Level: 50
 EVs: 32 SpA / 32 Spe / 2 HP
 Modest Nature
@@ -67,7 +67,7 @@ def test_roster_is_mc_plus_the_release(client):
 def test_three_tatsugiri_forms_share_species_stone_and_learnset():
     for form in ("tatsugiri", "tatsugiri-droopy", "tatsugiri-stretchy"):
         mega = dataio.get_pokemon(form)["mega_forms"][0]
-        assert dataio.get_pokemon(mega)["abilities"] == ["Premium Grade"], mega
+        assert dataio.get_pokemon(mega)["abilities"] == ["Special Order"], mega
         assert dataio.get_pokemon(mega)["mega_stone"] == "Tatsugirinite"
         assert teams.species_root(form) == teams.species_root(mega) == "tatsugiri"
         assert dataio.get_learnset(mega) == dataio.get_learnset("tatsugiri")
@@ -88,6 +88,33 @@ def test_new_species_spot_check():
     for pid, move in [("regigigas", "Crush Grip"), ("grafaiai", "Doodle"), ("porygon-z", "Tri Attack"),
                       ("zangoose", "Close Combat"), ("seviper", "Glare"), ("kecleon", "Fake Out")]:
         assert move in dataio.get_learnset(pid)["moves"], (pid, move)
+
+
+def test_learnsets_are_the_game_lists():
+    """scripts/apply_md_datamine.py: the M-D learnsets come from the game data, not mainline."""
+    sizes = {"grumpig": 83, "flygon": 78, "zangoose": 78, "seviper": 77, "kecleon": 60, "regirock": 59,
+             "regice": 52, "registeel": 59, "latias": 81, "latios": 80, "porygon-z": 55, "heatran": 58,
+             "regigigas": 55, "cryogonal": 46, "cobalion": 56, "terrakion": 54, "virizion": 56,
+             "greninja-bond": 64, "regieleki": 43, "regidrago": 37, "grafaiai": 57, "flamigo": 49,
+             "dondozo": 40, "tatsugiri": 33}
+    for pid, n in sizes.items():
+        ls = dataio.get_learnset(pid)
+        assert len(ls["moves"]) == n, (pid, len(ls["moves"]))
+        assert all(m in dataio.moves() for m in ls["moves"]), pid
+        if pid != "greninja-bond":
+            assert ls["source"].startswith("champions:"), pid
+    has = lambda pid, mv: mv in dataio.get_learnset(pid)["moves"]
+    assert has("flygon", "Dragon Dance") and has("flygon", "Tailwind") and has("flygon", "Boomburst")
+    assert has("tatsugiri", "Triple Axel") and has("tatsugiri-stretchy-mega", "Dragon Dance")
+    assert has("kecleon", "Trick Room") and not has("kecleon", "Recover")
+    assert has("heatran", "Will-O-Wisp") and not has("heatran", "Toxic")
+    assert has("dondozo", "Order Up") and not has("dondozo", "Yawn")
+    assert has("regigigas", "Wide Guard") and has("porygon-z", "Conversion 2") and has("terrakion", "Double Kick")
+    # Moves existing Pokemon gained with M-D (Megas and formes follow their species).
+    for pid, mv in [("beedrill-mega", "Roost"), ("hydreigon", "Roost"), ("emolga", "Tailwind"), ("emboar-mega", "Slack Off"),
+                    ("umbreon", "Wonder Room"), ("vaporeon", "Play Rough"), ("rotom-wash", "Psych Up"),
+                    ("absol-mega-z", "Psych Up"), ("annihilape", "Psych Up")]:
+        assert has(pid, mv), (pid, mv)
 
 
 def test_items_new_in_md_and_carried_from_mc(client):
@@ -119,7 +146,7 @@ def test_choice_items_and_assault_vest_in_the_calc():
 
 def test_megas_use_engine_stats_and_their_abilities():
     tat, hea = dataio.get_pokemon("tatsugiri-mega"), dataio.get_pokemon("heatran-mega")
-    assert tat["abilities"] == ["Premium Grade"] and tat["types"] == ["Dragon", "Water"]
+    assert tat["abilities"] == ["Special Order"] and tat["types"] == ["Dragon", "Water"]
     assert tat["base"] == {"hp": 68, "atk": 65, "def": 90, "spa": 135, "spd": 125, "spe": 92}
     assert hea["abilities"] == ["Water Compaction"] and hea["types"] == ["Fire", "Steel"]
     assert hea["base"] == {"hp": 91, "atk": 120, "def": 106, "spa": 175, "spd": 141, "spe": 67}
@@ -149,13 +176,13 @@ def test_paste_is_legal_in_md_exp_only():
 
 
 def test_calc_models_premium_grade_and_water_compaction():
-    tat = Combatant("tatsugiri-mega", spread=SPSpread(spa=32), alignment="Modest", ability="Premium Grade")
+    tat = Combatant("tatsugiri-mega", spread=SPSpread(spa=32), alignment="Modest", ability="Special Order")
     hea = Combatant("heatran-mega", spread=SPSpread(hp=32), ability="Water Compaction")
     boosted = calculate(tat, hea, "Draco Meteor")
     plain = calculate(Combatant("tatsugiri-mega", spread=SPSpread(spa=32), alignment="Modest",
-                                ability="Premium Grade", stages={"spa": 0}), hea, "Draco Meteor")
+                                ability="Special Order", stages={"spa": 0}), hea, "Draco Meteor")
     assert boosted["damage_range"][1] > plain["damage_range"][1] * 1.4
-    assert any("Premium Grade" in n for n in boosted["notes"])
+    assert any("Special Order" in n for n in boosted["notes"])
     water = calculate(Combatant("rotom-wash", spread=SPSpread(spa=32)), hea, "Hydro Pump")
     assert any("Water Compaction" in n for n in water["notes"])
 

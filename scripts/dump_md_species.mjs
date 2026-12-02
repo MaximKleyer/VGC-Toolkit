@@ -62,6 +62,16 @@ for (const [id, name] of Object.entries(SPECIES)) {
       target: m.target, flags: m.flags, short_desc: m.shortDesc || m.desc || '' };
   }
 }
+// Moves the Champions M-D learnsets use that no Gen 8 + 9 learnset above pulled in.
+for (const mv of ['Astonish', 'Camouflage', 'Conversion', 'Conversion 2', 'Double Kick', 'Metal Claw', 'Poison Tail',
+  'Splash', 'Tera Blast', 'Crush Grip', 'Doodle']) {
+  if (moves[mv]) continue;
+  const m = dex.moves.get(mv);
+  if (!m.exists) throw new Error(`unknown move ${mv}`);
+  moves[mv] = { name: m.name, type: m.type, category: m.category, base_power: m.basePower,
+    accuracy: m.accuracy === true ? null : m.accuracy, pp: m.pp, priority: m.priority,
+    target: m.target, flags: m.flags, short_desc: m.shortDesc || m.desc || '' };
+}
 console.log(JSON.stringify({
   _note: 'Gen 8 + Gen 9 mainline data from the pokemon-showdown engine in sim/ (scripts/dump_md_species.mjs) for the '
        + 'Regulation M-D additions. Consumed by scripts/add_md_release.py.',

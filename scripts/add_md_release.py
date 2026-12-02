@@ -15,12 +15,13 @@ so this script promotes the prediction and adds the rest:
    Virizion, Regieleki and Regidrago. Tatsugiri has all three forms (Curly is
    the plain id, plus Droopy and Stretchy), each with its own Mega; one
    Tatsugirinite serves all three.
-3. Abilities are the mainline ones. The Megas: Mega Tatsugiri Premium Grade
-   and Mega Heatran Water Compaction (as leaked), Mega Latias / Latios Levitate.
+3. Abilities are the mainline ones. The Megas: Mega Tatsugiri Special Order
+   and Mega Heatran Water Compaction, Mega Latias / Latios Levitate.
 4. Learnsets are provisional: each species' latest mainline learnset (Gen 8 + 9,
    or Gen 7 for the four that were in neither) intersected with the Champions
    move pool, plus the signature moves the pool lacked (Crush Grip, Doodle).
-   Re-run with --force-learnsets once Champions publishes its own.
+   scripts/apply_md_datamine.py then replaces them with the game's own lists
+   (run it after this script; do not pass --force-learnsets any more).
 5. Items: Choice Band, Choice Specs, Assault Vest, Flame Orb, Weakness Policy,
    Smoke Ball, Adrenaline Orb, Mirror Herb and the four Mega Stones, scoped to
    M-D. The items Regulation M-C introduced carry over (regulations M-C + M-D).
@@ -45,8 +46,8 @@ DATA = ROOT / "vgc_toolkit" / "data"
 DUMP = ROOT / "scripts" / "md_species.json"
 
 REG, PREV, OLD_EXP = "M-D", "M-C", "M-D-EXP"
-MEGA_ABILITY = {"tatsugiri-mega": "Premium Grade", "tatsugiri-droopy-mega": "Premium Grade",
-                "tatsugiri-stretchy-mega": "Premium Grade", "heatran-mega": "Water Compaction"}
+MEGA_ABILITY = {"tatsugiri-mega": "Special Order", "tatsugiri-droopy-mega": "Special Order",
+                "tatsugiri-stretchy-mega": "Special Order", "heatran-mega": "Water Compaction"}
 NAMES = {
     "tatsugiri": "Tatsugiri", "tatsugiri-mega": "Mega Tatsugiri",
     "tatsugiri-droopy": "Tatsugiri-Droopy", "tatsugiri-droopy-mega": "Mega Tatsugiri-Droopy",

@@ -422,20 +422,23 @@ Curly, plus `tatsugiri-droopy` and `tatsugiri-stretchy`), with Mega Latias, Mega
 Mega Heatran and a Mega for each Tatsugiri form (one Tatsugirinite serves all three;
 alternate formes share their species' learnset and Species Clause slot). It also retires
 the toolkit's old `M-D-EXP` prediction tag, every form of which shipped. Abilities are
-the mainline ones; the Megas have **Premium Grade** (Mega Tatsugiri: Sp. Atk +1 every
+the mainline ones; the Megas have **Special Order** (Mega Tatsugiri: Sp. Atk +1 every
 time it enters battle), **Water Compaction** (Mega Heatran: Defense +2 when hit by a
 Water move) and Levitate (Mega Latias / Latios). New items, scoped to M-D: Choice Band,
 Choice Specs, Assault Vest, Flame Orb, Weakness Policy, Smoke Ball, Adrenaline Orb,
 Mirror Herb, Latiasite, Latiosite, Heatranite and Tatsugirinite; the items M-C
 introduced carry over. Types, stats and weights come from the engine
-(`node scripts/dump_md_species.mjs > scripts/md_species.json`). **Learnsets are
-provisional**: each species' latest mainline learnset (Gen 8 + 9, or Gen 7 for Grumpig,
-Zangoose, Seviper and Kecleon) intersected with the Champions move pool, plus the
-signature moves Magma Storm, Order Up, Mist Ball, Luster Purge, Thunder Cage, Dragon
-Energy, Crush Grip and Doodle; re-run the script with `--force-learnsets` once the
-Champions lists are published. The calc applies Transistor (Electric x1.3) and Dragon's
-Maw (Dragon x1.5), gives a fresh Premium Grade user +1 Sp. Atk (an explicit Sp. Atk
-stage overrides it) and notes Water Compaction's boost; the sidecar adds Premium Grade
+(`node scripts/dump_md_species.mjs > scripts/md_species.json`) and match the game.
+**Learnsets are the game's own**: `scripts/apply_md_datamine.py` (run after the release
+script) reads `scripts/md_changes.txt`, the datamined M-D change list, sets every new
+species' learnset to the game's list, adds the nine moves those lists needed (Astonish,
+Camouflage, Conversion, Conversion 2, Double Kick, Metal Claw, Poison Tail, Splash, Tera
+Blast) next to the signature moves (Magma Storm, Order Up, Mist Ball, Luster Purge,
+Thunder Cage, Dragon Energy, Crush Grip, Doodle), and appends the moves 47 existing
+forms gained (Psych Up for many, Play Rough for the Eeveelutions, Roost for Beedrill and
+Hydreigon, Tailwind for Emolga, Slack Off for Emboar, Wonder Room for Umbreon). The calc applies Transistor (Electric x1.3) and Dragon's
+Maw (Dragon x1.5), gives a fresh Special Order user +1 Sp. Atk (an explicit Sp. Atk
+stage overrides it) and notes Water Compaction's boost; the sidecar adds Special Order
 to the engine, patches the Megas and exposes a provisional `gen9championsvgc2026regmd`
 format the Battle tab picks when the header says M-D.
 
@@ -486,9 +489,9 @@ all 375 in M-D (the 32 M-D additions carry only the M-D tag) — 21 alignments, 
 items (65 held, 85 mega stones — all linked, 28 berries; the 12 M-C items are
 legal in M-C and M-D, the 12 M-D items in M-D only), full 18×18 type chart, a weight for every form (Low Kick,
 Grass Knot, Heavy Slam and Heat Crash compute their power from it; Heavy
-Metal and Light Metal apply), **519 moves (all defined)**, learnsets for
+Metal and Light Metal apply), **528 moves (all defined)**, learnsets for
 every base species (megas share their base form's learnset; the species
-M-C and M-D added are provisional). The Megas tab of the comparative doc is the
+M-C added are provisional, the M-D ones are the game's lists). The Megas tab of the comparative doc is the
 authoritative layer for mega stats/types/abilities, including Champions-new
 abilities (Mega Sol, Dragonize, Piercing Drill, Spicy Spray, ...).
 

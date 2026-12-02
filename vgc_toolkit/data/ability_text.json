@@ -491,11 +491,6 @@
   "boosts": "Status moves get +1 priority: Tailwind, Taunt, Encore, screens.",
   "countered_by": "Dark types (immune to its status moves), Psychic Terrain, Armor Tail, Dazzling, Queenly Majesty."
  },
- "Premium Grade": {
-  "desc": "Raises this Pokemon's Sp. Atk by 1 stage every time it enters battle. (Leaked, unconfirmed.)",
-  "boosts": "Sp. Atk +1 on every entry, so pivoting keeps re-arming it.",
-  "countered_by": "Haze, Unaware, Clear Smog, Snarl."
- },
  "Pressure": {
   "desc": "If this Pokemon is the target of a foe's move, that move loses one additional PP."
  },
@@ -674,6 +669,11 @@
  "Soundproof": {
   "desc": "This Pokemon is immune to sound-based moves, unless it used the move.",
   "counters": "Sound moves: Hyper Voice, Boomburst, Overdrive, Perish Song."
+ },
+ "Special Order": {
+  "desc": "Raises this Pokemon's Sp. Atk by 1 stage every time it enters battle.",
+  "boosts": "Sp. Atk +1 on every entry, so pivoting keeps re-arming it.",
+  "countered_by": "Haze, Unaware, Clear Smog, Snarl."
  },
  "Speed Boost": {
   "desc": "This Pokemon's Speed is raised 1 stage at the end of each full turn on the field.",

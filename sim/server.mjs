@@ -96,11 +96,11 @@ export function patchChampionsData(overrides = loadAbilityOverrides()) {
       if (move.flags['contact']) return this.chainModify(0.5);
     },
   };
-  // Premium Grade (Mega Tatsugiri, Regulation M-D):
+  // Special Order (Mega Tatsugiri, Regulation M-D):
   // Sp. Atk +1 every time it enters battle. Mega Evolving counts, since the
   // engine starts the new ability when the forme changes.
-  dex.data.Abilities.premiumgrade = {
-    name: 'Premium Grade', num: -9002, rating: 3.5,
+  dex.data.Abilities.specialorder = {
+    name: 'Special Order', num: -9002, rating: 3.5,
     onStart(pokemon) { this.boost({ spa: 1 }, pokemon); },
   };
   // Run Away: the holder ignores trapping (Shadow Tag, Arena Trap, binding moves).
@@ -135,7 +135,7 @@ export function patchChampionsData(overrides = loadAbilityOverrides()) {
   const fixes = { absolmegaz: 'Sharpness', garchompmegaz: 'Levitate', lucariomegaz: 'Aura Guard',
     salamencemega: 'Aerilate', golisopodmega: 'Tough Claws', baxcaliburmega: 'Thermal Exchange',
     // Regulation M-D Megas (all three Tatsugiri forms share the ability).
-    tatsugiricurlymega: 'Premium Grade', tatsugiridroopymega: 'Premium Grade', tatsugiristretchymega: 'Premium Grade',
+    tatsugiricurlymega: 'Special Order', tatsugiridroopymega: 'Special Order', tatsugiristretchymega: 'Special Order',
     heatranmega: 'Water Compaction' };
   for (const [id, ability] of Object.entries(fixes)) setAbility(id, ability);
   for (const [toolkitId, choice] of Object.entries(overrides)) {

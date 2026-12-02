@@ -415,6 +415,7 @@
    "Play Rough",
    "Poison Fang",
    "Protect",
+   "Psych Up",
    "Psychic Fangs",
    "Rain Dance",
    "Rest",
@@ -595,6 +596,7 @@
    "Moonlight",
    "Power Swap",
    "Protect",
+   "Psych Up",
    "Psychic",
    "Psychic Terrain",
    "Psyshock",
@@ -1385,6 +1387,7 @@
    "Phantom Force",
    "Poison Jab",
    "Protect",
+   "Psych Up",
    "Rage Fist",
    "Rain Dance",
    "Rest",
@@ -1717,6 +1720,7 @@
    "Pounce",
    "Protect",
    "Rest",
+   "Roost",
    "Round",
    "Screech",
    "Skitter Smack",
@@ -2453,6 +2457,7 @@
    "Nasty Plot",
    "Power Swap",
    "Protect",
+   "Psych Up",
    "Psychic",
    "Psychic Terrain",
    "Psycho Cut",
@@ -2976,6 +2981,7 @@
    "Minimize",
    "Power Gem",
    "Protect",
+   "Psych Up",
    "Psychic",
    "Psycho Cut",
    "Psyshock",
@@ -3403,6 +3409,7 @@
    "Liquidation",
    "Mud-Slap",
    "Muddy Water",
+   "Play Rough",
    "Protect",
    "Quick Attack",
    "Rain Dance",
@@ -3463,6 +3470,7 @@
    "Metal Sound",
    "Mud-Slap",
    "Pin Missile",
+   "Play Rough",
    "Protect",
    "Quick Attack",
    "Rain Dance",
@@ -3525,6 +3533,7 @@
    "Lava Plume",
    "Mud-Slap",
    "Overheat",
+   "Play Rough",
    "Protect",
    "Quick Attack",
    "Rain Dance",
@@ -4379,6 +4388,7 @@
    "Magic Room",
    "Morning Sun",
    "Mud-Slap",
+   "Play Rough",
    "Power Gem",
    "Power Swap",
    "Protect",
@@ -4450,6 +4460,7 @@
    "Moonlight",
    "Mud-Slap",
    "Payback",
+   "Play Rough",
    "Protect",
    "Psych Up",
    "Psychic",
@@ -4481,6 +4492,7 @@
    "Trailblaze",
    "Weather Ball",
    "Wish",
+   "Wonder Room",
    "Yawn"
   ]
  },
@@ -5867,6 +5879,7 @@
    "Pluck",
    "Power Swap",
    "Protect",
+   "Psych Up",
    "Rain Dance",
    "Rest",
    "Roar",
@@ -5978,6 +5991,7 @@
    "Ice Beam",
    "Icy Wind",
    "Protect",
+   "Psych Up",
    "Rain Dance",
    "Rest",
    "Round",
@@ -6179,6 +6193,7 @@
    "Phantom Force",
    "Play Rough",
    "Protect",
+   "Psych Up",
    "Psycho Cut",
    "Quick Attack",
    "Rain Dance",
@@ -6602,6 +6617,7 @@
    "Poison Jab",
    "Power Whip",
    "Protect",
+   "Psych Up",
    "Rain Dance",
    "Rest",
    "Round",
@@ -6888,6 +6904,7 @@
    "Phantom Force",
    "Poltergeist",
    "Protect",
+   "Psych Up",
    "Psychic",
    "Psyshock",
    "Rain Dance",
@@ -7320,6 +7337,7 @@
    "Payback",
    "Poison Jab",
    "Protect",
+   "Psych Up",
    "Psycho Cut",
    "Quick Attack",
    "Rain Dance",
@@ -7483,6 +7501,7 @@
    "Leech Seed",
    "Mud Shot",
    "Mud-Slap",
+   "Play Rough",
    "Protect",
    "Quick Attack",
    "Rain Dance",
@@ -7547,6 +7566,7 @@
    "Mirror Coat",
    "Mud Shot",
    "Mud-Slap",
+   "Play Rough",
    "Protect",
    "Quick Attack",
    "Rain Dance",
@@ -7920,6 +7940,7 @@
    "Pain Split",
    "Poltergeist",
    "Protect",
+   "Psych Up",
    "Rain Dance",
    "Reflect",
    "Rest",
@@ -8059,6 +8080,7 @@
    "Scald",
    "Scary Face",
    "Scorching Sands",
+   "Slack Off",
    "Sleep Talk",
    "Smack Down",
    "Snore",
@@ -8310,6 +8332,7 @@
    "Payback",
    "Play Rough",
    "Protect",
+   "Psych Up",
    "Psychic Fangs",
    "Psycho Cut",
    "Quick Attack",
@@ -8610,6 +8633,7 @@
    "Mega Kick",
    "Misty Terrain",
    "Protect",
+   "Psych Up",
    "Psychic",
    "Psyshock",
    "Rain Dance",
@@ -8882,6 +8906,7 @@
    "Power Split",
    "Power Swap",
    "Protect",
+   "Psych Up",
    "Psychic",
    "Rain Dance",
    "Rest",
@@ -9268,6 +9293,7 @@
    "Solar Beam",
    "Speed Swap",
    "Substitute",
+   "Tailwind",
    "Taunt",
    "Thunder",
    "Thunder Wave",
@@ -9660,6 +9686,7 @@
    "Roar",
    "Rock Slide",
    "Rock Tomb",
+   "Roost",
    "Round",
    "Scale Shot",
    "Scary Face",
@@ -10622,6 +10649,7 @@
    "Misty Explosion",
    "Play Rough",
    "Protect",
+   "Psych Up",
    "Psychic",
    "Rain Dance",
    "Rest",
@@ -12654,6 +12682,7 @@
    "Outrage",
    "Play Rough",
    "Protect",
+   "Psych Up",
    "Rain Dance",
    "Rest",
    "Rock Slide",
@@ -14976,6 +15005,7 @@
    "Pain Split",
    "Poltergeist",
    "Protect",
+   "Psych Up",
    "Rain Dance",
    "Reflect",
    "Rest",
@@ -15025,6 +15055,7 @@
    "Pain Split",
    "Poltergeist",
    "Protect",
+   "Psych Up",
    "Rain Dance",
    "Reflect",
    "Rest",
@@ -15074,6 +15105,7 @@
    "Pain Split",
    "Poltergeist",
    "Protect",
+   "Psych Up",
    "Rain Dance",
    "Reflect",
    "Rest",
@@ -15123,6 +15155,7 @@
    "Pain Split",
    "Poltergeist",
    "Protect",
+   "Psych Up",
    "Rain Dance",
    "Reflect",
    "Rest",
@@ -15172,6 +15205,7 @@
    "Pain Split",
    "Poltergeist",
    "Protect",
+   "Psych Up",
    "Rain Dance",
    "Reflect",
    "Rest",
@@ -16084,6 +16118,7 @@
    "Power Split",
    "Power Swap",
    "Protect",
+   "Psych Up",
    "Psychic",
    "Psychic Terrain",
    "Psyshock",
@@ -16902,18 +16937,19 @@
    "Rest",
    "Sleep Talk",
    "Soak",
+   "Splash",
    "Substitute",
    "Surf",
    "Taunt",
+   "Triple Axel",
    "Water Pulse",
    "Whirlpool"
   ],
-  "source": "provisional: latest mainline learnset (pokemon-showdown engine; Gen 8 + 9, or the species' newest generation) intersected with the Champions move pool; replace when the Champions M-D learnsets are published"
+  "source": "champions: Regulation M-D game data (scripts/md_changes.txt, 2026-12-02)"
  },
  "heatran": {
   "moves": [
    "Ancient Power",
-   "Attract",
    "Body Press",
    "Body Slam",
    "Bulldoze",
@@ -16964,7 +17000,6 @@
    "Solar Beam",
    "Stealth Rock",
    "Steel Beam",
-   "Steel Roller",
    "Stomping Tantrum",
    "Stone Edge",
    "Substitute",
@@ -16973,7 +17008,7 @@
    "Uproar",
    "Will-O-Wisp"
   ],
-  "source": "provisional: latest mainline learnset (pokemon-showdown engine; Gen 8 + 9, or the species' newest generation) intersected with the Champions move pool; replace when the Champions M-D learnsets are published"
+  "source": "champions: Regulation M-D game data (scripts/md_changes.txt, 2026-12-02)"
  },
  "dondozo": {
   "moves": [
@@ -16990,13 +17025,13 @@
    "Earthquake",
    "Endure",
    "Facade",
-   "Fissure",
    "Flail",
    "Giga Impact",
    "Heavy Slam",
    "Hydro Pump",
    "Hyper Beam",
    "Ice Fang",
+   "Iron Tail",
    "Liquidation",
    "Noble Roar",
    "Order Up",
@@ -17016,10 +17051,9 @@
    "Water Pulse",
    "Waterfall",
    "Wave Crash",
-   "Yawn",
    "Zen Headbutt"
   ],
-  "source": "provisional: latest mainline learnset (pokemon-showdown engine; Gen 8 + 9, or the species' newest generation) intersected with the Champions move pool; replace when the Champions M-D learnsets are published"
+  "source": "champions: Regulation M-D game data (scripts/md_changes.txt, 2026-12-02)"
  },
  "latias": {
   "moves": [
@@ -17028,8 +17062,6 @@
    "Air Cutter",
    "Air Slash",
    "Alluring Voice",
-   "Ally Switch",
-   "Attract",
    "Aura Sphere",
    "Baton Pass",
    "Body Slam",
@@ -17094,7 +17126,6 @@
    "Substitute",
    "Sunny Day",
    "Surf",
-   "Sweet Kiss",
    "Tailwind",
    "Thunder",
    "Thunder Wave",
@@ -17108,7 +17139,7 @@
    "Wish",
    "Zen Headbutt"
   ],
-  "source": "provisional: latest mainline learnset (pokemon-showdown engine; Gen 8 + 9, or the species' newest generation) intersected with the Champions move pool; replace when the Champions M-D learnsets are published"
+  "source": "champions: Regulation M-D game data (scripts/md_changes.txt, 2026-12-02)"
  },
  "latios": {
   "moves": [
@@ -17117,7 +17148,6 @@
    "Air Cutter",
    "Air Slash",
    "Ally Switch",
-   "Attract",
    "Aura Sphere",
    "Baton Pass",
    "Body Slam",
@@ -17190,11 +17220,11 @@
    "Water Pulse",
    "Waterfall",
    "Weather Ball",
-   "Whirlpool",
+   "Wish",
    "Wonder Room",
    "Zen Headbutt"
   ],
-  "source": "provisional: latest mainline learnset (pokemon-showdown engine; Gen 8 + 9, or the species' newest generation) intersected with the Champions move pool; replace when the Champions M-D learnsets are published"
+  "source": "champions: Regulation M-D game data (scripts/md_changes.txt, 2026-12-02)"
  },
  "cobalion": {
   "moves": [
@@ -17255,7 +17285,7 @@
    "X-Scissor",
    "Zen Headbutt"
   ],
-  "source": "provisional: latest mainline learnset (pokemon-showdown engine; Gen 8 + 9, or the species' newest generation) intersected with the Champions move pool; replace when the Champions M-D learnsets are published"
+  "source": "champions: Regulation M-D game data (scripts/md_changes.txt, 2026-12-02)"
  },
  "terrakion": {
   "moves": [
@@ -17268,6 +17298,7 @@
    "Calm Mind",
    "Close Combat",
    "Coaching",
+   "Double Kick",
    "Double-Edge",
    "Earth Power",
    "Earthquake",
@@ -17275,6 +17306,7 @@
    "Facade",
    "Focus Blast",
    "Giga Impact",
+   "Head Smash",
    "Helping Hand",
    "High Horsepower",
    "Hyper Beam",
@@ -17312,7 +17344,7 @@
    "X-Scissor",
    "Zen Headbutt"
   ],
-  "source": "provisional: latest mainline learnset (pokemon-showdown engine; Gen 8 + 9, or the species' newest generation) intersected with the Champions move pool; replace when the Champions M-D learnsets are published"
+  "source": "champions: Regulation M-D game data (scripts/md_changes.txt, 2026-12-02)"
  },
  "virizion": {
   "moves": [
@@ -17336,6 +17368,7 @@
    "Grass Knot",
    "Grassy Glide",
    "Helping Hand",
+   "Horn Leech",
    "Hyper Beam",
    "Leaf Blade",
    "Leaf Storm",
@@ -17372,7 +17405,7 @@
    "X-Scissor",
    "Zen Headbutt"
   ],
-  "source": "provisional: latest mainline learnset (pokemon-showdown engine; Gen 8 + 9, or the species' newest generation) intersected with the Champions move pool; replace when the Champions M-D learnsets are published"
+  "source": "champions: Regulation M-D game data (scripts/md_changes.txt, 2026-12-02)"
  },
  "regieleki": {
   "moves": [
@@ -17404,6 +17437,7 @@
    "Rest",
    "Rising Voltage",
    "Round",
+   "Safeguard",
    "Screech",
    "Self-Destruct",
    "Sleep Talk",
@@ -17419,7 +17453,7 @@
    "Wild Charge",
    "Zap Cannon"
   ],
-  "source": "provisional: latest mainline learnset (pokemon-showdown engine; Gen 8 + 9, or the species' newest generation) intersected with the Champions move pool; replace when the Champions M-D learnsets are published"
+  "source": "champions: Regulation M-D game data (scripts/md_changes.txt, 2026-12-02)"
  },
  "regidrago": {
   "moves": [
@@ -17452,6 +17486,7 @@
    "Rest",
    "Reversal",
    "Round",
+   "Safeguard",
    "Scale Shot",
    "Self-Destruct",
    "Sleep Talk",
@@ -17460,10 +17495,11 @@
    "Thrash",
    "Thunder Fang"
   ],
-  "source": "provisional: latest mainline learnset (pokemon-showdown engine; Gen 8 + 9, or the species' newest generation) intersected with the Champions move pool; replace when the Champions M-D learnsets are published"
+  "source": "champions: Regulation M-D game data (scripts/md_changes.txt, 2026-12-02)"
  },
  "grumpig": {
   "moves": [
+   "Ally Switch",
    "Amnesia",
    "Belch",
    "Body Press",
@@ -17497,9 +17533,11 @@
    "Helping Hand",
    "Hyper Beam",
    "Hyper Voice",
+   "Hypnosis",
    "Ice Punch",
    "Icy Wind",
    "Imprison",
+   "Iron Tail",
    "Light Screen",
    "Low Kick",
    "Low Sweep",
@@ -17520,6 +17558,7 @@
    "Rain Dance",
    "Reflect",
    "Rest",
+   "Round",
    "Seed Bomb",
    "Shadow Ball",
    "Simple Beam",
@@ -17544,7 +17583,7 @@
    "Whirlwind",
    "Zen Headbutt"
   ],
-  "source": "provisional: latest mainline learnset (pokemon-showdown engine; Gen 8 + 9, or the species' newest generation) intersected with the Champions move pool; replace when the Champions M-D learnsets are published"
+  "source": "champions: Regulation M-D game data (scripts/md_changes.txt, 2026-12-02)"
  },
  "flygon": {
   "moves": [
@@ -17603,6 +17642,7 @@
    "Rest",
    "Rock Slide",
    "Rock Tomb",
+   "Roost",
    "Round",
    "Sand Tomb",
    "Sandstorm",
@@ -17626,7 +17666,7 @@
    "Uproar",
    "Vacuum Wave"
   ],
-  "source": "provisional: latest mainline learnset (pokemon-showdown engine; Gen 8 + 9, or the species' newest generation) intersected with the Champions move pool; replace when the Champions M-D learnsets are published"
+  "source": "champions: Regulation M-D game data (scripts/md_changes.txt, 2026-12-02)"
  },
  "zangoose": {
   "moves": [
@@ -17650,6 +17690,7 @@
    "Endeavor",
    "Endure",
    "Facade",
+   "Fake Out",
    "Feint",
    "Final Gambit",
    "Fire Blast",
@@ -17667,10 +17708,12 @@
    "Ice Beam",
    "Ice Punch",
    "Icy Wind",
+   "Iron Tail",
    "Knock Off",
    "Low Kick",
    "Low Sweep",
    "Night Slash",
+   "Payback",
    "Poison Jab",
    "Power Trip",
    "Protect",
@@ -17682,11 +17725,13 @@
    "Roar",
    "Rock Slide",
    "Rock Tomb",
+   "Round",
    "Seed Bomb",
    "Shadow Ball",
    "Shadow Claw",
    "Slash",
    "Sleep Talk",
+   "Snore",
    "Solar Beam",
    "Substitute",
    "Sunny Day",
@@ -17704,7 +17749,7 @@
    "X-Scissor",
    "Zen Headbutt"
   ],
-  "source": "provisional: latest mainline learnset (pokemon-showdown engine; Gen 8 + 9, or the species' newest generation) intersected with the Champions move pool; replace when the Champions M-D learnsets are published"
+  "source": "champions: Regulation M-D game data (scripts/md_changes.txt, 2026-12-02)"
  },
  "seviper": {
   "moves": [
@@ -17715,6 +17760,7 @@
    "Body Slam",
    "Breaking Swipe",
    "Brick Break",
+   "Brutal Swing",
    "Bulldoze",
    "Coil",
    "Crunch",
@@ -17740,17 +17786,23 @@
    "Hyper Beam",
    "Ice Fang",
    "Iron Head",
+   "Iron Tail",
    "Knock Off",
    "Lash Out",
    "Night Slash",
+   "Payback",
    "Poison Fang",
    "Poison Jab",
+   "Poison Tail",
    "Pounce",
+   "Power Whip",
    "Protect",
    "Psychic Fangs",
    "Rain Dance",
    "Rest",
    "Reversal",
+   "Round",
+   "Scale Shot",
    "Scary Face",
    "Screech",
    "Seed Bomb",
@@ -17759,6 +17811,7 @@
    "Sludge Bomb",
    "Sludge Wave",
    "Snarl",
+   "Snore",
    "Spit Up",
    "Stockpile",
    "Substitute",
@@ -17778,30 +17831,31 @@
    "X-Scissor",
    "Zen Headbutt"
   ],
-  "source": "provisional: latest mainline learnset (pokemon-showdown engine; Gen 8 + 9, or the species' newest generation) intersected with the Champions move pool; replace when the Champions M-D learnsets are published"
+  "source": "champions: Regulation M-D game data (scripts/md_changes.txt, 2026-12-02)"
  },
  "kecleon": {
   "moves": [
    "Aerial Ace",
-   "After You",
    "Ancient Power",
-   "Aqua Tail",
+   "Astonish",
    "Attract",
    "Bind",
    "Blizzard",
+   "Body Slam",
    "Brick Break",
+   "Camouflage",
    "Charge Beam",
-   "Disable",
-   "Double Team",
+   "Dig",
    "Drain Punch",
+   "Endure",
    "Facade",
    "Fake Out",
    "Feint",
    "Fire Blast",
    "Fire Punch",
+   "First Impression",
    "Flamethrower",
    "Fling",
-   "Focus Punch",
    "Foul Play",
    "Grass Knot",
    "Ice Beam",
@@ -17809,19 +17863,17 @@
    "Icy Wind",
    "Iron Tail",
    "Knock Off",
-   "Last Resort",
    "Low Kick",
+   "Mega Kick",
    "Nasty Plot",
+   "Power Whip",
    "Protect",
-   "Psych Up",
    "Rain Dance",
-   "Recover",
-   "Recycle",
    "Rest",
    "Rock Slide",
    "Rock Tomb",
-   "Role Play",
    "Round",
+   "Scale Shot",
    "Screech",
    "Shadow Ball",
    "Shadow Claw",
@@ -17835,19 +17887,16 @@
    "Substitute",
    "Sucker Punch",
    "Sunny Day",
-   "Swagger",
    "Thief",
    "Thunder",
    "Thunder Punch",
    "Thunder Wave",
    "Thunderbolt",
-   "Toxic",
    "Trick",
    "Trick Room",
-   "Water Pulse",
    "Wonder Room"
   ],
-  "source": "provisional: latest mainline learnset (pokemon-showdown engine; Gen 8 + 9, or the species' newest generation) intersected with the Champions move pool; replace when the Champions M-D learnsets are published"
+  "source": "champions: Regulation M-D game data (scripts/md_changes.txt, 2026-12-02)"
  },
  "regirock": {
   "moves": [
@@ -17857,6 +17906,7 @@
    "Brick Break",
    "Bulldoze",
    "Charge Beam",
+   "Counter",
    "Curse",
    "Dig",
    "Double-Edge",
@@ -17885,6 +17935,7 @@
    "Meteor Beam",
    "Power Gem",
    "Protect",
+   "Psych Up",
    "Rest",
    "Rock Blast",
    "Rock Slide",
@@ -17909,7 +17960,7 @@
    "Thunderbolt",
    "Zap Cannon"
   ],
-  "source": "provisional: latest mainline learnset (pokemon-showdown engine; Gen 8 + 9, or the species' newest generation) intersected with the Champions move pool; replace when the Champions M-D learnsets are published"
+  "source": "champions: Regulation M-D game data (scripts/md_changes.txt, 2026-12-02)"
  },
  "registeel": {
   "moves": [
@@ -17942,9 +17993,12 @@
    "Iron Head",
    "Lock-On",
    "Mega Kick",
+   "Metal Burst",
+   "Metal Claw",
    "Metal Sound",
    "Meteor Beam",
    "Protect",
+   "Psych Up",
    "Rain Dance",
    "Rest",
    "Rock Slide",
@@ -17970,7 +18024,7 @@
    "Thunderbolt",
    "Zap Cannon"
   ],
-  "source": "provisional: latest mainline learnset (pokemon-showdown engine; Gen 8 + 9, or the species' newest generation) intersected with the Champions move pool; replace when the Champions M-D learnsets are published"
+  "source": "champions: Regulation M-D game data (scripts/md_changes.txt, 2026-12-02)"
  },
  "regice": {
   "moves": [
@@ -18005,7 +18059,9 @@
    "Iron Head",
    "Lock-On",
    "Mega Kick",
+   "Mirror Coat",
    "Protect",
+   "Psych Up",
    "Rain Dance",
    "Rest",
    "Rock Slide",
@@ -18025,15 +18081,17 @@
    "Thunderbolt",
    "Zap Cannon"
   ],
-  "source": "provisional: latest mainline learnset (pokemon-showdown engine; Gen 8 + 9, or the species' newest generation) intersected with the Champions move pool; replace when the Champions M-D learnsets are published"
+  "source": "champions: Regulation M-D game data (scripts/md_changes.txt, 2026-12-02)"
  },
  "porygon-z": {
   "moves": [
    "Agility",
-   "Ally Switch",
    "Blizzard",
    "Charge",
    "Charge Beam",
+   "Confuse Ray",
+   "Conversion",
+   "Conversion 2",
    "Dark Pulse",
    "Discharge",
    "Double-Edge",
@@ -18051,6 +18109,7 @@
    "Iron Tail",
    "Lock-On",
    "Magnet Rise",
+   "Metal Sound",
    "Nasty Plot",
    "Power Swap",
    "Protect",
@@ -18059,9 +18118,9 @@
    "Rain Dance",
    "Recover",
    "Recycle",
-   "Reflect",
    "Rest",
    "Round",
+   "Self-Destruct",
    "Shadow Ball",
    "Sleep Talk",
    "Snore",
@@ -18073,16 +18132,16 @@
    "Thunder",
    "Thunder Wave",
    "Thunderbolt",
-   "Toxic",
    "Tri Attack",
    "Trick",
    "Trick Room",
    "Uproar",
+   "Volt Switch",
    "Wonder Room",
    "Zap Cannon",
    "Zen Headbutt"
   ],
-  "source": "provisional: latest mainline learnset (pokemon-showdown engine; Gen 8 + 9, or the species' newest generation) intersected with the Champions move pool; replace when the Champions M-D learnsets are published"
+  "source": "champions: Regulation M-D game data (scripts/md_changes.txt, 2026-12-02)"
  },
  "regigigas": {
   "moves": [
@@ -18118,8 +18177,8 @@
    "Knock Off",
    "Mega Kick",
    "Payback",
-   "Pound",
    "Protect",
+   "Psych Up",
    "Rain Dance",
    "Rest",
    "Rock Slide",
@@ -18142,7 +18201,7 @@
    "Wide Guard",
    "Zen Headbutt"
   ],
-  "source": "provisional: latest mainline learnset (pokemon-showdown engine; Gen 8 + 9, or the species' newest generation) intersected with the Champions move pool; replace when the Champions M-D learnsets are published"
+  "source": "champions: Regulation M-D game data (scripts/md_changes.txt, 2026-12-02)"
  },
  "cryogonal": {
   "moves": [
@@ -18193,7 +18252,7 @@
    "Triple Axel",
    "Water Pulse"
   ],
-  "source": "provisional: latest mainline learnset (pokemon-showdown engine; Gen 8 + 9, or the species' newest generation) intersected with the Champions move pool; replace when the Champions M-D learnsets are published"
+  "source": "champions: Regulation M-D game data (scripts/md_changes.txt, 2026-12-02)"
  },
  "grafaiai": {
   "moves": [
@@ -18225,6 +18284,7 @@
    "Parting Shot",
    "Poison Fang",
    "Poison Jab",
+   "Poison Tail",
    "Pounce",
    "Protect",
    "Psych Up",
@@ -18244,15 +18304,17 @@
    "Switcheroo",
    "Swords Dance",
    "Taunt",
+   "Tera Blast",
    "Thief",
    "Throat Chop",
    "Toxic",
+   "Toxic Spikes",
    "Trailblaze",
    "U-turn",
    "Venoshock",
    "X-Scissor"
   ],
-  "source": "provisional: latest mainline learnset (pokemon-showdown engine; Gen 8 + 9, or the species' newest generation) intersected with the Champions move pool; replace when the Champions M-D learnsets are published"
+  "source": "champions: Regulation M-D game data (scripts/md_changes.txt, 2026-12-02)"
  },
  "flamigo": {
   "moves": [
@@ -18306,6 +18368,6 @@
    "Water Pulse",
    "Wide Guard"
   ],
-  "source": "provisional: latest mainline learnset (pokemon-showdown engine; Gen 8 + 9, or the species' newest generation) intersected with the Champions move pool; replace when the Champions M-D learnsets are published"
+  "source": "champions: Regulation M-D game data (scripts/md_changes.txt, 2026-12-02)"
  }
 }

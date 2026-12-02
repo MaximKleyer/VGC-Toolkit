@@ -1,0 +1,2443 @@
+Pokémon changes: New: 32 | Removed: 0 | Changed: 47
+
+############
+NEW POKÉMON (32)
+############
+
+======
+326 - Grumpig [0326000]
+======
+Base Stats: 80.45.65.90.110.80 (BST: 470)
+Abilities: Thick Fat (1) | Own Tempo (2) | Gluttony (H)
+Type: Psychic
+Gender Ratio: 0
+Weight: 071.5kg
+Parameters: ff=00 rr=00 ffge=0 poke_class=0 is_valid=1 reg_no=4 is_same=0 cod=
+Moves (83):
+- Ally Switch
+- Amnesia
+- Belch
+- Body Press
+- Body Slam
+- Bounce
+- Brick Break
+- Bulldoze
+- Calm Mind
+- Charge Beam
+- Chilling Water
+- Confuse Ray
+- Dazzling Gleam
+- Dig
+- Drain Punch
+- Earth Power
+- Encore
+- Endeavor
+- Endure
+- Energy Ball
+- Expanding Force
+- Extrasensory
+- Facade
+- Fire Punch
+- Flash Cannon
+- Fling
+- Focus Blast
+- Focus Punch
+- Future Sight
+- Giga Impact
+- Grass Knot
+- Helping Hand
+- Hyper Beam
+- Hyper Voice
+- Hypnosis
+- Ice Punch
+- Icy Wind
+- Imprison
+- Iron Tail
+- Light Screen
+- Low Kick
+- Low Sweep
+- Lunge
+- Mirror Coat
+- Mud Shot
+- Mud-Slap
+- Nasty Plot
+- Night Shade
+- Payback
+- Power Gem
+- Protect
+- Psych Up
+- Psychic
+- Psychic Noise
+- Psychic Terrain
+- Psyshock
+- Rain Dance
+- Reflect
+- Rest
+- Round
+- Seed Bomb
+- Shadow Ball
+- Simple Beam
+- Skill Swap
+- Sleep Talk
+- Snarl
+- Snore
+- Snowscape
+- Stomping Tantrum
+- Stored Power
+- Substitute
+- Sunny Day
+- Taunt
+- Teeter Dance
+- Thief
+- Thunder Punch
+- Thunder Wave
+- Trailblaze
+- Trick
+- Trick Room
+- Uproar
+- Whirlwind
+- Zen Headbutt
+
+======
+330 - Flygon [0330000]
+======
+Base Stats: 80.100.80.80.80.100 (BST: 520)
+Abilities: Levitate (1) | Levitate (2) | Levitate (H)
+Type: Ground / Dragon
+Gender Ratio: 0
+Weight: 082.0kg
+Parameters: ff=00 rr=00 ffge=0 poke_class=0 is_valid=1 reg_no=4 is_same=0 cod=
+Moves (78):
+- Aerial Ace
+- Agility
+- Air Cutter
+- Air Slash
+- Alluring Voice
+- Attract
+- Bite
+- Body Slam
+- Boomburst
+- Breaking Swipe
+- Brutal Swing
+- Bug Bite
+- Bug Buzz
+- Bulldoze
+- Crunch
+- Dig
+- Double-Edge
+- Draco Meteor
+- Dragon Cheer
+- Dragon Claw
+- Dragon Dance
+- Dragon Pulse
+- Dragon Rush
+- Dragon Tail
+- Dual Wingbeat
+- Earth Power
+- Earthquake
+- Endure
+- Facade
+- Feint
+- Fire Blast
+- Fire Punch
+- Fire Spin
+- First Impression
+- Fissure
+- Flail
+- Flamethrower
+- Fly
+- Focus Energy
+- Giga Drain
+- Giga Impact
+- Heat Wave
+- Helping Hand
+- Hyper Beam
+- Iron Tail
+- Mega Kick
+- Mud Shot
+- Mud-Slap
+- Outrage
+- Protect
+- Psychic Noise
+- Quick Attack
+- Rest
+- Rock Slide
+- Rock Tomb
+- Roost
+- Round
+- Sand Tomb
+- Sandstorm
+- Scale Shot
+- Scorching Sands
+- Screech
+- Sleep Talk
+- Snore
+- Solar Beam
+- Stealth Rock
+- Steel Wing
+- Stone Edge
+- Struggle Bug
+- Substitute
+- Sunny Day
+- Superpower
+- Tailwind
+- Throat Chop
+- Thunder Punch
+- U-turn
+- Uproar
+- Vacuum Wave
+
+======
+335 - Zangoose [0335000]
+======
+Base Stats: 73.115.60.60.60.90 (BST: 458)
+Abilities: Immunity (1) | Immunity (2) | Toxic Boost (H)
+Type: Normal
+Gender Ratio: 0
+Weight: 040.3kg
+Parameters: ff=00 rr=00 ffge=0 poke_class=0 is_valid=1 reg_no=4 is_same=0 cod=
+Moves (78):
+- Aerial Ace
+- Agility
+- Aura Sphere
+- Baton Pass
+- Belly Drum
+- Blizzard
+- Body Slam
+- Brick Break
+- Close Combat
+- Counter
+- Crush Claw
+- Curse
+- Detect
+- Dig
+- Disable
+- Double Hit
+- Double-Edge
+- Endeavor
+- Endure
+- Facade
+- Fake Out
+- Feint
+- Final Gambit
+- Fire Blast
+- Fire Punch
+- Flail
+- Flamethrower
+- Fling
+- Focus Blast
+- Focus Punch
+- Giga Impact
+- Grass Knot
+- Gunk Shot
+- Helping Hand
+- Hyper Beam
+- Ice Beam
+- Ice Punch
+- Icy Wind
+- Iron Tail
+- Knock Off
+- Low Kick
+- Low Sweep
+- Night Slash
+- Payback
+- Poison Jab
+- Power Trip
+- Protect
+- Quick Attack
+- Quick Guard
+- Rain Dance
+- Rest
+- Reversal
+- Roar
+- Rock Slide
+- Rock Tomb
+- Round
+- Seed Bomb
+- Shadow Ball
+- Shadow Claw
+- Slash
+- Sleep Talk
+- Snore
+- Solar Beam
+- Substitute
+- Sunny Day
+- Surf
+- Switcheroo
+- Swords Dance
+- Taunt
+- Thief
+- Throat Chop
+- Thunder
+- Thunder Punch
+- Thunder Wave
+- Thunderbolt
+- Upper Hand
+- X-Scissor
+- Zen Headbutt
+
+======
+336 - Seviper [0336000]
+======
+Base Stats: 73.100.60.100.60.65 (BST: 458)
+Abilities: Shed Skin (1) | Shed Skin (2) | Infiltrator (H)
+Type: Poison
+Gender Ratio: 0
+Weight: 052.5kg
+Parameters: ff=00 rr=00 ffge=0 poke_class=0 is_valid=1 reg_no=4 is_same=0 cod=
+Moves (77):
+- Acid Spray
+- Assurance
+- Belch
+- Bite
+- Body Slam
+- Breaking Swipe
+- Brick Break
+- Brutal Swing
+- Bulldoze
+- Coil
+- Crunch
+- Curse
+- Dark Pulse
+- Dig
+- Double-Edge
+- Earthquake
+- Endeavor
+- Endure
+- Facade
+- Feint
+- Final Gambit
+- Fire Fang
+- Flamethrower
+- Gastro Acid
+- Giga Drain
+- Giga Impact
+- Glare
+- Gunk Shot
+- Haze
+- Helping Hand
+- Hyper Beam
+- Ice Fang
+- Iron Head
+- Iron Tail
+- Knock Off
+- Lash Out
+- Night Slash
+- Payback
+- Poison Fang
+- Poison Jab
+- Poison Tail
+- Pounce
+- Power Whip
+- Protect
+- Psychic Fangs
+- Rain Dance
+- Rest
+- Reversal
+- Round
+- Scale Shot
+- Scary Face
+- Screech
+- Seed Bomb
+- Skitter Smack
+- Sleep Talk
+- Sludge Bomb
+- Sludge Wave
+- Snarl
+- Snore
+- Spit Up
+- Stockpile
+- Substitute
+- Sunny Day
+- Swagger
+- Swallow
+- Switcheroo
+- Swords Dance
+- Taunt
+- Thief
+- Throat Chop
+- Thunder Fang
+- Toxic
+- Trailblaze
+- Venoshock
+- Wrap
+- X-Scissor
+- Zen Headbutt
+
+======
+352 - Kecleon [0352000]
+======
+Base Stats: 60.90.70.60.120.40 (BST: 440)
+Abilities: Color Change (1) | Color Change (2) | Protean (H)
+Type: Normal
+Gender Ratio: 0
+Weight: 022.0kg
+Parameters: ff=00 rr=00 ffge=0 poke_class=0 is_valid=1 reg_no=4 is_same=0 cod=
+Moves (60):
+- Aerial Ace
+- Ancient Power
+- Astonish
+- Attract
+- Bind
+- Blizzard
+- Body Slam
+- Brick Break
+- Camouflage
+- Charge Beam
+- Dig
+- Drain Punch
+- Endure
+- Facade
+- Fake Out
+- Feint
+- Fire Blast
+- Fire Punch
+- First Impression
+- Flamethrower
+- Fling
+- Foul Play
+- Grass Knot
+- Ice Beam
+- Ice Punch
+- Icy Wind
+- Iron Tail
+- Knock Off
+- Low Kick
+- Mega Kick
+- Nasty Plot
+- Power Whip
+- Protect
+- Rain Dance
+- Rest
+- Rock Slide
+- Rock Tomb
+- Round
+- Scale Shot
+- Screech
+- Shadow Ball
+- Shadow Claw
+- Shadow Sneak
+- Skill Swap
+- Slash
+- Sleep Talk
+- Snore
+- Solar Beam
+- Stealth Rock
+- Substitute
+- Sucker Punch
+- Sunny Day
+- Thief
+- Thunder
+- Thunder Punch
+- Thunder Wave
+- Thunderbolt
+- Trick
+- Trick Room
+- Wonder Room
+
+======
+377 - Regirock [0377000]
+======
+Base Stats: 80.100.200.50.100.50 (BST: 580)
+Abilities: Clear Body (1) | Clear Body (2) | Sturdy (H)
+Type: Rock
+Gender Ratio: 2
+Weight: 230.0kg
+Parameters: ff=00 rr=00 ffge=0 poke_class=1 is_valid=1 reg_no=4 is_same=0 cod=
+Moves (59):
+- Ancient Power
+- Body Press
+- Body Slam
+- Brick Break
+- Bulldoze
+- Charge Beam
+- Counter
+- Curse
+- Dig
+- Double-Edge
+- Drain Punch
+- Earth Power
+- Earthquake
+- Endure
+- Explosion
+- Facade
+- Fire Punch
+- Flash Cannon
+- Fling
+- Focus Blast
+- Focus Punch
+- Giga Impact
+- Gravity
+- Hammer Arm
+- Hard Press
+- Heavy Slam
+- Hyper Beam
+- Ice Punch
+- Iron Defense
+- Iron Head
+- Lock-On
+- Mega Kick
+- Meteor Beam
+- Power Gem
+- Protect
+- Psych Up
+- Rest
+- Rock Blast
+- Rock Slide
+- Rock Tomb
+- Round
+- Safeguard
+- Sand Tomb
+- Sandstorm
+- Self-Destruct
+- Sleep Talk
+- Smack Down
+- Snore
+- Stealth Rock
+- Stomping Tantrum
+- Stone Edge
+- Substitute
+- Sunny Day
+- Superpower
+- Thunder
+- Thunder Punch
+- Thunder Wave
+- Thunderbolt
+- Zap Cannon
+
+======
+378 - Regice [0378000]
+======
+Base Stats: 80.50.100.100.200.50 (BST: 580)
+Abilities: Clear Body (1) | Clear Body (2) | Ice Body (H)
+Type: Ice
+Gender Ratio: 2
+Weight: 175.0kg
+Parameters: ff=00 rr=00 ffge=0 poke_class=1 is_valid=1 reg_no=4 is_same=0 cod=
+Moves (52):
+- Amnesia
+- Ancient Power
+- Avalanche
+- Blizzard
+- Body Press
+- Body Slam
+- Brick Break
+- Bulldoze
+- Charge Beam
+- Curse
+- Earthquake
+- Endure
+- Explosion
+- Facade
+- Flash Cannon
+- Fling
+- Focus Blast
+- Focus Punch
+- Giga Impact
+- Gravity
+- Hammer Arm
+- Heavy Slam
+- Hyper Beam
+- Ice Beam
+- Ice Punch
+- Ice Spinner
+- Icicle Spear
+- Icy Wind
+- Iron Head
+- Lock-On
+- Mega Kick
+- Mirror Coat
+- Protect
+- Psych Up
+- Rain Dance
+- Rest
+- Rock Slide
+- Rock Tomb
+- Round
+- Safeguard
+- Self-Destruct
+- Sleep Talk
+- Snore
+- Snowscape
+- Stomping Tantrum
+- Substitute
+- Superpower
+- Thunder
+- Thunder Punch
+- Thunder Wave
+- Thunderbolt
+- Zap Cannon
+
+======
+379 - Registeel [0379000]
+======
+Base Stats: 80.75.150.75.150.50 (BST: 580)
+Abilities: Clear Body (1) | Clear Body (2) | Light Metal (H)
+Type: Steel
+Gender Ratio: 2
+Weight: 205.0kg
+Parameters: ff=00 rr=00 ffge=0 poke_class=1 is_valid=1 reg_no=4 is_same=0 cod=
+Moves (59):
+- Amnesia
+- Ancient Power
+- Body Press
+- Body Slam
+- Brick Break
+- Bulldoze
+- Charge Beam
+- Curse
+- Double-Edge
+- Earthquake
+- Endure
+- Explosion
+- Facade
+- Flash Cannon
+- Fling
+- Focus Blast
+- Focus Punch
+- Giga Impact
+- Gravity
+- Hammer Arm
+- Hard Press
+- Heavy Slam
+- Hyper Beam
+- Ice Punch
+- Ice Spinner
+- Iron Defense
+- Iron Head
+- Lock-On
+- Mega Kick
+- Metal Burst
+- Metal Claw
+- Metal Sound
+- Meteor Beam
+- Protect
+- Psych Up
+- Rain Dance
+- Rest
+- Rock Slide
+- Rock Tomb
+- Round
+- Safeguard
+- Sand Tomb
+- Sandstorm
+- Self-Destruct
+- Shadow Claw
+- Sleep Talk
+- Snore
+- Stealth Rock
+- Steel Beam
+- Steel Roller
+- Stomping Tantrum
+- Substitute
+- Sunny Day
+- Superpower
+- Thunder
+- Thunder Punch
+- Thunder Wave
+- Thunderbolt
+- Zap Cannon
+
+======
+380 - Latias [0380000]
+======
+Base Stats: 80.80.90.110.130.110 (BST: 600)
+Abilities: Levitate (1) | Levitate (2) | Levitate (H)
+Type: Dragon / Psychic
+Gender Ratio: 3
+Weight: 040.0kg
+Parameters: ff=00 rr=00 ffge=0 poke_class=1 is_valid=1 reg_no=4 is_same=0 cod=
+Moves (81):
+- Aerial Ace
+- Agility
+- Air Cutter
+- Air Slash
+- Alluring Voice
+- Aura Sphere
+- Baton Pass
+- Body Slam
+- Breaking Swipe
+- Bulldoze
+- Calm Mind
+- Charge Beam
+- Charm
+- Chilling Water
+- Dive
+- Double-Edge
+- Draco Meteor
+- Dragon Cheer
+- Dragon Claw
+- Dragon Dance
+- Dragon Pulse
+- Draining Kiss
+- Dual Wingbeat
+- Earthquake
+- Endure
+- Energy Ball
+- Facade
+- Fly
+- Future Sight
+- Giga Impact
+- Grass Knot
+- Guard Split
+- Heal Pulse
+- Healing Wish
+- Helping Hand
+- Hyper Beam
+- Ice Beam
+- Icy Wind
+- Light Screen
+- Liquidation
+- Magic Room
+- Mist Ball
+- Mystical Fire
+- Outrage
+- Protect
+- Psych Up
+- Psychic
+- Psycho Cut
+- Psyshock
+- Rain Dance
+- Recover
+- Reflect
+- Reflect Type
+- Rest
+- Roar
+- Round
+- Safeguard
+- Sandstorm
+- Scale Shot
+- Shadow Ball
+- Shadow Claw
+- Sleep Talk
+- Snore
+- Solar Beam
+- Steel Wing
+- Stored Power
+- Substitute
+- Sunny Day
+- Surf
+- Tailwind
+- Thunder
+- Thunder Wave
+- Thunderbolt
+- Tri Attack
+- Trick
+- Water Pulse
+- Waterfall
+- Weather Ball
+- Whirlpool
+- Wish
+- Zen Headbutt
+
+======
+380 - Latias (Mega Latias) [0380001]
+======
+Base Stats: 80.100.120.140.150.110 (BST: 700)
+Abilities: Levitate (1) | Levitate (2) | Levitate (H)
+Type: Dragon / Psychic
+Gender Ratio: 3
+Weight: 052.0kg
+Parameters: ff=51 rr=00 ffge=0 poke_class=1 is_valid=1 reg_no=4 is_same=0 cod=
+Moves (81):
+- Aerial Ace
+- Agility
+- Air Cutter
+- Air Slash
+- Alluring Voice
+- Aura Sphere
+- Baton Pass
+- Body Slam
+- Breaking Swipe
+- Bulldoze
+- Calm Mind
+- Charge Beam
+- Charm
+- Chilling Water
+- Dive
+- Double-Edge
+- Draco Meteor
+- Dragon Cheer
+- Dragon Claw
+- Dragon Dance
+- Dragon Pulse
+- Draining Kiss
+- Dual Wingbeat
+- Earthquake
+- Endure
+- Energy Ball
+- Facade
+- Fly
+- Future Sight
+- Giga Impact
+- Grass Knot
+- Guard Split
+- Heal Pulse
+- Healing Wish
+- Helping Hand
+- Hyper Beam
+- Ice Beam
+- Icy Wind
+- Light Screen
+- Liquidation
+- Magic Room
+- Mist Ball
+- Mystical Fire
+- Outrage
+- Protect
+- Psych Up
+- Psychic
+- Psycho Cut
+- Psyshock
+- Rain Dance
+- Recover
+- Reflect
+- Reflect Type
+- Rest
+- Roar
+- Round
+- Safeguard
+- Sandstorm
+- Scale Shot
+- Shadow Ball
+- Shadow Claw
+- Sleep Talk
+- Snore
+- Solar Beam
+- Steel Wing
+- Stored Power
+- Substitute
+- Sunny Day
+- Surf
+- Tailwind
+- Thunder
+- Thunder Wave
+- Thunderbolt
+- Tri Attack
+- Trick
+- Water Pulse
+- Waterfall
+- Weather Ball
+- Whirlpool
+- Wish
+- Zen Headbutt
+
+======
+381 - Latios [0381000]
+======
+Base Stats: 80.90.80.130.110.110 (BST: 600)
+Abilities: Levitate (1) | Levitate (2) | Levitate (H)
+Type: Dragon / Psychic
+Gender Ratio: 1
+Weight: 060.0kg
+Parameters: ff=00 rr=00 ffge=0 poke_class=1 is_valid=1 reg_no=4 is_same=0 cod=
+Moves (80):
+- Aerial Ace
+- Agility
+- Air Cutter
+- Air Slash
+- Ally Switch
+- Aura Sphere
+- Baton Pass
+- Body Slam
+- Breaking Swipe
+- Bulldoze
+- Calm Mind
+- Charge Beam
+- Chilling Water
+- Dive
+- Double-Edge
+- Draco Meteor
+- Dragon Cheer
+- Dragon Claw
+- Dragon Dance
+- Dragon Pulse
+- Dual Wingbeat
+- Earthquake
+- Endure
+- Energy Ball
+- Facade
+- Flip Turn
+- Fly
+- Future Sight
+- Giga Impact
+- Grass Knot
+- Heal Pulse
+- Helping Hand
+- Hyper Beam
+- Ice Beam
+- Icy Wind
+- Light Screen
+- Liquidation
+- Luster Purge
+- Memento
+- Mystical Fire
+- Outrage
+- Power Split
+- Protect
+- Psych Up
+- Psychic
+- Psychic Noise
+- Psycho Cut
+- Psyshock
+- Rain Dance
+- Recover
+- Reflect
+- Rest
+- Roar
+- Round
+- Safeguard
+- Sandstorm
+- Scale Shot
+- Shadow Ball
+- Shadow Claw
+- Simple Beam
+- Sleep Talk
+- Snore
+- Solar Beam
+- Steel Wing
+- Stored Power
+- Substitute
+- Sunny Day
+- Surf
+- Tailwind
+- Thunder
+- Thunder Wave
+- Thunderbolt
+- Tri Attack
+- Trick
+- Water Pulse
+- Waterfall
+- Weather Ball
+- Wish
+- Wonder Room
+- Zen Headbutt
+
+======
+381 - Latios (Mega Latios) [0381001]
+======
+Base Stats: 80.130.100.160.120.110 (BST: 700)
+Abilities: Levitate (1) | Levitate (2) | Levitate (H)
+Type: Dragon / Psychic
+Gender Ratio: 1
+Weight: 070.0kg
+Parameters: ff=51 rr=00 ffge=0 poke_class=1 is_valid=1 reg_no=4 is_same=0 cod=
+Moves (80):
+- Aerial Ace
+- Agility
+- Air Cutter
+- Air Slash
+- Ally Switch
+- Aura Sphere
+- Baton Pass
+- Body Slam
+- Breaking Swipe
+- Bulldoze
+- Calm Mind
+- Charge Beam
+- Chilling Water
+- Dive
+- Double-Edge
+- Draco Meteor
+- Dragon Cheer
+- Dragon Claw
+- Dragon Dance
+- Dragon Pulse
+- Dual Wingbeat
+- Earthquake
+- Endure
+- Energy Ball
+- Facade
+- Flip Turn
+- Fly
+- Future Sight
+- Giga Impact
+- Grass Knot
+- Heal Pulse
+- Helping Hand
+- Hyper Beam
+- Ice Beam
+- Icy Wind
+- Light Screen
+- Liquidation
+- Luster Purge
+- Memento
+- Mystical Fire
+- Outrage
+- Power Split
+- Protect
+- Psych Up
+- Psychic
+- Psychic Noise
+- Psycho Cut
+- Psyshock
+- Rain Dance
+- Recover
+- Reflect
+- Rest
+- Roar
+- Round
+- Safeguard
+- Sandstorm
+- Scale Shot
+- Shadow Ball
+- Shadow Claw
+- Simple Beam
+- Sleep Talk
+- Snore
+- Solar Beam
+- Steel Wing
+- Stored Power
+- Substitute
+- Sunny Day
+- Surf
+- Tailwind
+- Thunder
+- Thunder Wave
+- Thunderbolt
+- Tri Attack
+- Trick
+- Water Pulse
+- Waterfall
+- Weather Ball
+- Wish
+- Wonder Room
+- Zen Headbutt
+
+======
+474 - Porygon-Z [0474000]
+======
+Base Stats: 85.80.70.135.75.90 (BST: 535)
+Abilities: Adaptability (1) | Download (2) | Analytic (H)
+Type: Normal
+Gender Ratio: 2
+Weight: 034.0kg
+Parameters: ff=00 rr=00 ffge=0 poke_class=0 is_valid=1 reg_no=4 is_same=0 cod=
+Moves (55):
+- Agility
+- Blizzard
+- Charge
+- Charge Beam
+- Confuse Ray
+- Conversion
+- Conversion 2
+- Dark Pulse
+- Discharge
+- Double-Edge
+- Eerie Impulse
+- Electroweb
+- Endure
+- Facade
+- Foul Play
+- Giga Impact
+- Gravity
+- Guard Swap
+- Hyper Beam
+- Ice Beam
+- Icy Wind
+- Iron Tail
+- Lock-On
+- Magnet Rise
+- Metal Sound
+- Nasty Plot
+- Power Swap
+- Protect
+- Psychic
+- Psyshock
+- Rain Dance
+- Recover
+- Recycle
+- Rest
+- Round
+- Self-Destruct
+- Shadow Ball
+- Sleep Talk
+- Snore
+- Solar Beam
+- Speed Swap
+- Substitute
+- Sunny Day
+- Thief
+- Thunder
+- Thunder Wave
+- Thunderbolt
+- Tri Attack
+- Trick
+- Trick Room
+- Uproar
+- Volt Switch
+- Wonder Room
+- Zap Cannon
+- Zen Headbutt
+
+======
+485 - Heatran [0485000]
+======
+Base Stats: 91.90.106.130.106.77 (BST: 600)
+Abilities: Flash Fire (1) | Flash Fire (2) | Flame Body (H)
+Type: Fire / Steel
+Gender Ratio: 0
+Weight: 430.0kg
+Parameters: ff=00 rr=00 ffge=0 poke_class=1 is_valid=1 reg_no=4 is_same=0 cod=
+Moves (58):
+- Ancient Power
+- Body Press
+- Body Slam
+- Bulldoze
+- Burning Jealousy
+- Crunch
+- Dark Pulse
+- Dig
+- Dragon Pulse
+- Earth Power
+- Earthquake
+- Endure
+- Facade
+- Fire Blast
+- Fire Fang
+- Fire Spin
+- Flame Charge
+- Flamethrower
+- Flare Blitz
+- Flash Cannon
+- Giga Impact
+- Hard Press
+- Heat Crash
+- Heat Wave
+- Heavy Slam
+- Hyper Beam
+- Iron Defense
+- Iron Head
+- Lava Plume
+- Lunge
+- Magma Storm
+- Metal Sound
+- Overheat
+- Payback
+- Pounce
+- Power Gem
+- Protect
+- Rest
+- Rock Blast
+- Rock Slide
+- Rock Tomb
+- Round
+- Sandstorm
+- Scary Face
+- Scorching Sands
+- Self-Destruct
+- Sleep Talk
+- Snore
+- Solar Beam
+- Stealth Rock
+- Steel Beam
+- Stomping Tantrum
+- Stone Edge
+- Substitute
+- Sunny Day
+- Taunt
+- Uproar
+- Will-O-Wisp
+
+======
+485 - Heatran (Mega Heatran) [0485001]
+======
+Base Stats: 91.120.106.175.141.67 (BST: 700)
+Abilities: Water Compaction (1) | Water Compaction (2) | Water Compaction (H)
+Type: Fire / Steel
+Gender Ratio: 0
+Weight: 570.0kg
+Parameters: ff=51 rr=00 ffge=0 poke_class=1 is_valid=1 reg_no=4 is_same=0 cod=
+Moves (58):
+- Ancient Power
+- Body Press
+- Body Slam
+- Bulldoze
+- Burning Jealousy
+- Crunch
+- Dark Pulse
+- Dig
+- Dragon Pulse
+- Earth Power
+- Earthquake
+- Endure
+- Facade
+- Fire Blast
+- Fire Fang
+- Fire Spin
+- Flame Charge
+- Flamethrower
+- Flare Blitz
+- Flash Cannon
+- Giga Impact
+- Hard Press
+- Heat Crash
+- Heat Wave
+- Heavy Slam
+- Hyper Beam
+- Iron Defense
+- Iron Head
+- Lava Plume
+- Lunge
+- Magma Storm
+- Metal Sound
+- Overheat
+- Payback
+- Pounce
+- Power Gem
+- Protect
+- Rest
+- Rock Blast
+- Rock Slide
+- Rock Tomb
+- Round
+- Sandstorm
+- Scary Face
+- Scorching Sands
+- Self-Destruct
+- Sleep Talk
+- Snore
+- Solar Beam
+- Stealth Rock
+- Steel Beam
+- Stomping Tantrum
+- Stone Edge
+- Substitute
+- Sunny Day
+- Taunt
+- Uproar
+- Will-O-Wisp
+
+======
+486 - Regigigas [0486000]
+======
+Base Stats: 110.160.110.80.110.100 (BST: 670)
+Abilities: Slow Start (1) | Slow Start (2) | Slow Start (H)
+Type: Normal
+Gender Ratio: 2
+Weight: 420.0kg
+Parameters: ff=00 rr=00 ffge=0 poke_class=1 is_valid=1 reg_no=4 is_same=0 cod=
+Moves (55):
+- Avalanche
+- Body Press
+- Body Slam
+- Brick Break
+- Bulldoze
+- Confuse Ray
+- Crush Grip
+- Darkest Lariat
+- Double-Edge
+- Drain Punch
+- Earth Power
+- Earthquake
+- Endure
+- Facade
+- Fire Punch
+- Fling
+- Focus Blast
+- Focus Punch
+- Giga Impact
+- Gravity
+- Hammer Arm
+- Hard Press
+- Heat Crash
+- Heavy Slam
+- High Horsepower
+- Hyper Beam
+- Ice Punch
+- Icy Wind
+- Iron Head
+- Knock Off
+- Mega Kick
+- Payback
+- Protect
+- Psych Up
+- Rain Dance
+- Rest
+- Rock Slide
+- Rock Tomb
+- Round
+- Safeguard
+- Sleep Talk
+- Smack Down
+- Snore
+- Stomping Tantrum
+- Stone Edge
+- Substitute
+- Sunny Day
+- Superpower
+- Terrain Pulse
+- Thunder
+- Thunder Punch
+- Thunder Wave
+- Thunderbolt
+- Wide Guard
+- Zen Headbutt
+
+======
+615 - Cryogonal [0615000]
+======
+Base Stats: 80.50.50.95.135.105 (BST: 515)
+Abilities: Levitate (1) | Levitate (2) | Levitate (H)
+Type: Ice
+Gender Ratio: 2
+Weight: 148.0kg
+Parameters: ff=00 rr=00 ffge=0 poke_class=0 is_valid=1 reg_no=4 is_same=0 cod=
+Moves (46):
+- Acid Armor
+- Acrobatics
+- Ancient Power
+- Aurora Veil
+- Avalanche
+- Bind
+- Blizzard
+- Body Slam
+- Chilling Water
+- Confuse Ray
+- Endure
+- Explosion
+- Facade
+- Flash Cannon
+- Freeze-Dry
+- Frost Breath
+- Giga Impact
+- Haze
+- Hyper Beam
+- Ice Beam
+- Ice Shard
+- Ice Spinner
+- Icicle Spear
+- Icy Wind
+- Iron Defense
+- Light Screen
+- Night Slash
+- Poison Jab
+- Protect
+- Rain Dance
+- Rapid Spin
+- Recover
+- Reflect
+- Rest
+- Round
+- Scary Face
+- Self-Destruct
+- Sheer Cold
+- Slash
+- Sleep Talk
+- Snore
+- Snowscape
+- Solar Beam
+- Substitute
+- Triple Axel
+- Water Pulse
+
+======
+638 - Cobalion [0638000]
+======
+Base Stats: 91.90.129.90.72.108 (BST: 580)
+Abilities: Justified (1) | Justified (2) | Justified (H)
+Type: Steel / Fighting
+Gender Ratio: 2
+Weight: 250.0kg
+Parameters: ff=00 rr=00 ffge=0 poke_class=1 is_valid=1 reg_no=4 is_same=0 cod=
+Moves (56):
+- Aerial Ace
+- Air Slash
+- Aura Sphere
+- Body Press
+- Body Slam
+- Bounce
+- Brick Break
+- Calm Mind
+- Close Combat
+- Coaching
+- Double-Edge
+- Endure
+- Facade
+- Flash Cannon
+- Focus Blast
+- Giga Impact
+- Heavy Slam
+- Helping Hand
+- Hyper Beam
+- Iron Defense
+- Iron Head
+- Megahorn
+- Metal Burst
+- Metal Sound
+- Poison Jab
+- Protect
+- Psych Up
+- Quick Attack
+- Quick Guard
+- Rain Dance
+- Reflect
+- Rest
+- Reversal
+- Roar
+- Round
+- Sacred Sword
+- Safeguard
+- Sandstorm
+- Scary Face
+- Sleep Talk
+- Smart Strike
+- Snore
+- Stealth Rock
+- Steel Beam
+- Stone Edge
+- Substitute
+- Sunny Day
+- Superpower
+- Swords Dance
+- Taunt
+- Thunder Wave
+- Upper Hand
+- Vacuum Wave
+- Volt Switch
+- X-Scissor
+- Zen Headbutt
+
+======
+639 - Terrakion [0639000]
+======
+Base Stats: 91.129.90.72.90.108 (BST: 580)
+Abilities: Justified (1) | Justified (2) | Justified (H)
+Type: Rock / Fighting
+Gender Ratio: 2
+Weight: 260.0kg
+Parameters: ff=00 rr=00 ffge=0 poke_class=1 is_valid=1 reg_no=4 is_same=0 cod=
+Moves (54):
+- Aerial Ace
+- Air Slash
+- Aura Sphere
+- Body Slam
+- Brick Break
+- Bulldoze
+- Calm Mind
+- Close Combat
+- Coaching
+- Double Kick
+- Double-Edge
+- Earth Power
+- Earthquake
+- Endure
+- Facade
+- Focus Blast
+- Giga Impact
+- Head Smash
+- Helping Hand
+- High Horsepower
+- Hyper Beam
+- Iron Head
+- Megahorn
+- Poison Jab
+- Protect
+- Psych Up
+- Quick Attack
+- Quick Guard
+- Reflect
+- Rest
+- Reversal
+- Roar
+- Rock Blast
+- Rock Slide
+- Rock Tomb
+- Round
+- Sacred Sword
+- Safeguard
+- Sandstorm
+- Scary Face
+- Sleep Talk
+- Smack Down
+- Smart Strike
+- Snore
+- Stealth Rock
+- Stomping Tantrum
+- Stone Edge
+- Substitute
+- Superpower
+- Swords Dance
+- Taunt
+- Upper Hand
+- X-Scissor
+- Zen Headbutt
+
+======
+640 - Virizion [0640000]
+======
+Base Stats: 91.90.72.90.129.108 (BST: 580)
+Abilities: Justified (1) | Justified (2) | Justified (H)
+Type: Grass / Fighting
+Gender Ratio: 2
+Weight: 200.0kg
+Parameters: ff=00 rr=00 ffge=0 poke_class=1 is_valid=1 reg_no=4 is_same=0 cod=
+Moves (56):
+- Aerial Ace
+- Air Slash
+- Aura Sphere
+- Body Slam
+- Bounce
+- Brick Break
+- Bullet Seed
+- Calm Mind
+- Close Combat
+- Coaching
+- Double-Edge
+- Endure
+- Energy Ball
+- Facade
+- Focus Blast
+- Giga Drain
+- Giga Impact
+- Grass Knot
+- Grassy Glide
+- Helping Hand
+- Horn Leech
+- Hyper Beam
+- Leaf Blade
+- Leaf Storm
+- Light Screen
+- Megahorn
+- Protect
+- Psych Up
+- Quick Attack
+- Quick Guard
+- Reflect
+- Rest
+- Reversal
+- Roar
+- Round
+- Sacred Sword
+- Safeguard
+- Scary Face
+- Seed Bomb
+- Sleep Talk
+- Smart Strike
+- Snore
+- Solar Beam
+- Solar Blade
+- Stone Edge
+- Substitute
+- Sunny Day
+- Superpower
+- Swords Dance
+- Synthesis
+- Taunt
+- Trailblaze
+- Upper Hand
+- Vacuum Wave
+- X-Scissor
+- Zen Headbutt
+
+======
+658 - Greninja (Battle Bond) [0658001]
+======
+Base Stats: 72.95.67.103.71.122 (BST: 530)
+Abilities: Battle Bond (1) | Battle Bond (2) | Battle Bond (H)
+Type: Water / Dark
+Gender Ratio: 1
+Weight: 040.0kg
+Parameters: ff=11 rr=00 ffge=0 poke_class=4 is_valid=1 reg_no=4 is_same=0 cod=
+Moves (64):
+- Acrobatics
+- Aerial Ace
+- Blizzard
+- Bounce
+- Brick Break
+- Brutal Swing
+- Chilling Water
+- Counter
+- Dark Pulse
+- Dig
+- Dive
+- Double Team
+- Endure
+- Extrasensory
+- Facade
+- Fling
+- Flip Turn
+- Giga Impact
+- Grass Knot
+- Gunk Shot
+- Haze
+- Helping Hand
+- Hydro Cannon
+- Hydro Pump
+- Hyper Beam
+- Ice Beam
+- Ice Punch
+- Icy Wind
+- Liquidation
+- Low Kick
+- Low Sweep
+- Mud Shot
+- Mud-Slap
+- Night Slash
+- Protect
+- Quick Attack
+- Rain Dance
+- Rest
+- Rock Slide
+- Rock Tomb
+- Role Play
+- Round
+- Shadow Sneak
+- Skitter Smack
+- Sleep Talk
+- Sludge Wave
+- Smack Down
+- Snore
+- Snowscape
+- Spikes
+- Substitute
+- Surf
+- Switcheroo
+- Swords Dance
+- Taunt
+- Thief
+- Toxic Spikes
+- Trailblaze
+- U-turn
+- Upper Hand
+- Water Pulse
+- Water Shuriken
+- Waterfall
+- Weather Ball
+
+======
+894 - Regieleki [0894000]
+======
+Base Stats: 80.100.50.100.50.200 (BST: 580)
+Abilities: Transistor (1) | Transistor (2) | Transistor (H)
+Type: Electric
+Gender Ratio: 2
+Weight: 145.0kg
+Parameters: ff=00 rr=00 ffge=0 poke_class=1 is_valid=1 reg_no=4 is_same=0 cod=
+Moves (43):
+- Acrobatics
+- Agility
+- Ancient Power
+- Assurance
+- Body Slam
+- Bounce
+- Charge
+- Charge Beam
+- Eerie Impulse
+- Electric Terrain
+- Electro Ball
+- Electroweb
+- Endure
+- Explosion
+- Extreme Speed
+- Facade
+- Giga Impact
+- Hyper Beam
+- Light Screen
+- Lock-On
+- Magnet Rise
+- Protect
+- Rain Dance
+- Rapid Spin
+- Reflect
+- Rest
+- Rising Voltage
+- Round
+- Safeguard
+- Screech
+- Self-Destruct
+- Sleep Talk
+- Snore
+- Substitute
+- Supercell Slam
+- Thrash
+- Thunder
+- Thunder Cage
+- Thunder Wave
+- Thunderbolt
+- Volt Switch
+- Wild Charge
+- Zap Cannon
+
+======
+895 - Regidrago [0895000]
+======
+Base Stats: 200.100.50.100.50.80 (BST: 580)
+Abilities: Dragon’s Maw (1) | Dragon’s Maw (2) | Dragon’s Maw (H)
+Type: Dragon
+Gender Ratio: 2
+Weight: 200.0kg
+Parameters: ff=00 rr=00 ffge=0 poke_class=1 is_valid=1 reg_no=4 is_same=0 cod=
+Moves (37):
+- Ancient Power
+- Bite
+- Body Slam
+- Breaking Swipe
+- Crunch
+- Draco Meteor
+- Dragon Cheer
+- Dragon Claw
+- Dragon Dance
+- Dragon Energy
+- Dragon Pulse
+- Earth Power
+- Earthquake
+- Endure
+- Explosion
+- Facade
+- Fire Fang
+- Focus Energy
+- Giga Impact
+- Hammer Arm
+- Hyper Beam
+- Ice Fang
+- Light Screen
+- Outrage
+- Protect
+- Reflect
+- Rest
+- Reversal
+- Round
+- Safeguard
+- Scale Shot
+- Self-Destruct
+- Sleep Talk
+- Snore
+- Substitute
+- Thrash
+- Thunder Fang
+
+======
+945 - Grafaiai [0945000]
+======
+Base Stats: 63.95.65.80.72.110 (BST: 485)
+Abilities: Unburden (1) | Poison Touch (2) | Prankster (H)
+Type: Poison / Normal
+Gender Ratio: 0
+Weight: 027.2kg
+Parameters: ff=00 rr=00 ffge=0 poke_class=0 is_valid=1 reg_no=4 is_same=0 cod=
+Moves (57):
+- Acid Spray
+- Acrobatics
+- Baton Pass
+- Bite
+- Copycat
+- Cross Poison
+- Dig
+- Doodle
+- Double-Edge
+- Encore
+- Endeavor
+- Endure
+- Facade
+- Flatter
+- Fling
+- Foul Play
+- Giga Impact
+- Gunk Shot
+- Helping Hand
+- Knock Off
+- Low Kick
+- Low Sweep
+- Mud Shot
+- Mud-Slap
+- Nasty Plot
+- Parting Shot
+- Poison Fang
+- Poison Jab
+- Poison Tail
+- Pounce
+- Protect
+- Psych Up
+- Rain Dance
+- Rest
+- Scary Face
+- Shadow Claw
+- Skitter Smack
+- Slash
+- Sleep Talk
+- Sludge Bomb
+- Sludge Wave
+- Substitute
+- Sunny Day
+- Super Fang
+- Swagger
+- Switcheroo
+- Swords Dance
+- Taunt
+- Tera Blast
+- Thief
+- Throat Chop
+- Toxic
+- Toxic Spikes
+- Trailblaze
+- U-turn
+- Venoshock
+- X-Scissor
+
+======
+973 - Flamigo [0973000]
+======
+Base Stats: 82.115.74.75.64.90 (BST: 500)
+Abilities: Scrappy (1) | Tangled Feet (2) | Costar (H)
+Type: Flying / Fighting
+Gender Ratio: 0
+Weight: 037.0kg
+Parameters: ff=00 rr=00 ffge=0 poke_class=0 is_valid=1 reg_no=4 is_same=0 cod=
+Moves (49):
+- Acrobatics
+- Aerial Ace
+- Agility
+- Air Cutter
+- Air Slash
+- Brave Bird
+- Bulk Up
+- Chilling Water
+- Close Combat
+- Copycat
+- Detect
+- Double Team
+- Dual Wingbeat
+- Endeavor
+- Endure
+- Facade
+- Feather Dance
+- Feint
+- Fling
+- Fly
+- Focus Energy
+- Giga Impact
+- Hurricane
+- Hyper Beam
+- Liquidation
+- Low Kick
+- Low Sweep
+- Lunge
+- Mega Kick
+- Payback
+- Pounce
+- Protect
+- Psych Up
+- Quick Guard
+- Rest
+- Reversal
+- Roost
+- Sky Attack
+- Sleep Talk
+- Substitute
+- Swords Dance
+- Tailwind
+- Taunt
+- Thief
+- Throat Chop
+- U-turn
+- Upper Hand
+- Water Pulse
+- Wide Guard
+
+======
+977 - Dondozo [0977000]
+======
+Base Stats: 150.100.115.65.65.35 (BST: 530)
+Abilities: Unaware (1) | Oblivious (2) | Water Veil (H)
+Type: Water
+Gender Ratio: 0
+Weight: 220.0kg
+Parameters: ff=00 rr=00 ffge=0 poke_class=0 is_valid=1 reg_no=4 is_same=0 cod=
+Moves (40):
+- Aqua Tail
+- Avalanche
+- Body Press
+- Body Slam
+- Bulldoze
+- Chilling Water
+- Crunch
+- Curse
+- Dive
+- Double-Edge
+- Earthquake
+- Endure
+- Facade
+- Flail
+- Giga Impact
+- Heavy Slam
+- Hydro Pump
+- Hyper Beam
+- Ice Fang
+- Iron Tail
+- Liquidation
+- Noble Roar
+- Order Up
+- Outrage
+- Protect
+- Rain Dance
+- Rest
+- Rock Slide
+- Scary Face
+- Sleep Talk
+- Soak
+- Stomping Tantrum
+- Substitute
+- Surf
+- Thrash
+- Tickle
+- Water Pulse
+- Waterfall
+- Wave Crash
+- Zen Headbutt
+
+======
+978 - Tatsugiri (Curly Form) [0978000]
+======
+Base Stats: 68.50.60.120.95.82 (BST: 475)
+Abilities: Commander (1) | Commander (2) | Storm Drain (H)
+Type: Dragon / Water
+Gender Ratio: 0
+Weight: 008.0kg
+Parameters: ff=11 rr=00 ffge=0 poke_class=0 is_valid=1 reg_no=4 is_same=0 cod=
+Moves (33):
+- Baton Pass
+- Chilling Water
+- Counter
+- Draco Meteor
+- Dragon Cheer
+- Dragon Dance
+- Dragon Pulse
+- Endure
+- Facade
+- Giga Impact
+- Helping Hand
+- Hydro Pump
+- Hyper Beam
+- Icy Wind
+- Lunge
+- Memento
+- Mirror Coat
+- Muddy Water
+- Nasty Plot
+- Outrage
+- Protect
+- Rain Dance
+- Rapid Spin
+- Rest
+- Sleep Talk
+- Soak
+- Splash
+- Substitute
+- Surf
+- Taunt
+- Triple Axel
+- Water Pulse
+- Whirlpool
+
+======
+978 - Tatsugiri (Droopy Form) [0978001]
+======
+Base Stats: 68.50.60.120.95.82 (BST: 475)
+Abilities: Commander (1) | Commander (2) | Storm Drain (H)
+Type: Dragon / Water
+Gender Ratio: 0
+Weight: 008.0kg
+Parameters: ff=12 rr=00 ffge=0 poke_class=0 is_valid=1 reg_no=4 is_same=0 cod=0978000
+Moves (33):
+- Baton Pass
+- Chilling Water
+- Counter
+- Draco Meteor
+- Dragon Cheer
+- Dragon Dance
+- Dragon Pulse
+- Endure
+- Facade
+- Giga Impact
+- Helping Hand
+- Hydro Pump
+- Hyper Beam
+- Icy Wind
+- Lunge
+- Memento
+- Mirror Coat
+- Muddy Water
+- Nasty Plot
+- Outrage
+- Protect
+- Rain Dance
+- Rapid Spin
+- Rest
+- Sleep Talk
+- Soak
+- Splash
+- Substitute
+- Surf
+- Taunt
+- Triple Axel
+- Water Pulse
+- Whirlpool
+
+======
+978 - Tatsugiri (Stretchy Form) [0978002]
+======
+Base Stats: 68.50.60.120.95.82 (BST: 475)
+Abilities: Commander (1) | Commander (2) | Storm Drain (H)
+Type: Dragon / Water
+Gender Ratio: 0
+Weight: 008.0kg
+Parameters: ff=13 rr=00 ffge=0 poke_class=0 is_valid=1 reg_no=4 is_same=0 cod=0978000
+Moves (33):
+- Baton Pass
+- Chilling Water
+- Counter
+- Draco Meteor
+- Dragon Cheer
+- Dragon Dance
+- Dragon Pulse
+- Endure
+- Facade
+- Giga Impact
+- Helping Hand
+- Hydro Pump
+- Hyper Beam
+- Icy Wind
+- Lunge
+- Memento
+- Mirror Coat
+- Muddy Water
+- Nasty Plot
+- Outrage
+- Protect
+- Rain Dance
+- Rapid Spin
+- Rest
+- Sleep Talk
+- Soak
+- Splash
+- Substitute
+- Surf
+- Taunt
+- Triple Axel
+- Water Pulse
+- Whirlpool
+
+======
+978 - Tatsugiri (Mega Tatsugiri) [0978003]
+======
+Base Stats: 68.65.90.135.125.92 (BST: 575)
+Abilities: Special Order (1) | Special Order (2) | Special Order (H)
+Type: Dragon / Water
+Gender Ratio: 0
+Weight: 024.0kg
+Parameters: ff=51 rr=00 ffge=0 poke_class=0 is_valid=1 reg_no=4 is_same=0 cod=
+Moves (33):
+- Baton Pass
+- Chilling Water
+- Counter
+- Draco Meteor
+- Dragon Cheer
+- Dragon Dance
+- Dragon Pulse
+- Endure
+- Facade
+- Giga Impact
+- Helping Hand
+- Hydro Pump
+- Hyper Beam
+- Icy Wind
+- Lunge
+- Memento
+- Mirror Coat
+- Muddy Water
+- Nasty Plot
+- Outrage
+- Protect
+- Rain Dance
+- Rapid Spin
+- Rest
+- Sleep Talk
+- Soak
+- Splash
+- Substitute
+- Surf
+- Taunt
+- Triple Axel
+- Water Pulse
+- Whirlpool
+
+======
+978 - Tatsugiri (Mega Tatsugiri) [0978004]
+======
+Base Stats: 68.65.90.135.125.92 (BST: 575)
+Abilities: Special Order (1) | Special Order (2) | Special Order (H)
+Type: Dragon / Water
+Gender Ratio: 0
+Weight: 024.0kg
+Parameters: ff=52 rr=00 ffge=0 poke_class=0 is_valid=1 reg_no=4 is_same=0 cod=
+Moves (33):
+- Baton Pass
+- Chilling Water
+- Counter
+- Draco Meteor
+- Dragon Cheer
+- Dragon Dance
+- Dragon Pulse
+- Endure
+- Facade
+- Giga Impact
+- Helping Hand
+- Hydro Pump
+- Hyper Beam
+- Icy Wind
+- Lunge
+- Memento
+- Mirror Coat
+- Muddy Water
+- Nasty Plot
+- Outrage
+- Protect
+- Rain Dance
+- Rapid Spin
+- Rest
+- Sleep Talk
+- Soak
+- Splash
+- Substitute
+- Surf
+- Taunt
+- Triple Axel
+- Water Pulse
+- Whirlpool
+
+======
+978 - Tatsugiri (Mega Tatsugiri) [0978005]
+======
+Base Stats: 68.65.90.135.125.92 (BST: 575)
+Abilities: Special Order (1) | Special Order (2) | Special Order (H)
+Type: Dragon / Water
+Gender Ratio: 0
+Weight: 024.0kg
+Parameters: ff=53 rr=00 ffge=0 poke_class=0 is_valid=1 reg_no=4 is_same=0 cod=
+Moves (33):
+- Baton Pass
+- Chilling Water
+- Counter
+- Draco Meteor
+- Dragon Cheer
+- Dragon Dance
+- Dragon Pulse
+- Endure
+- Facade
+- Giga Impact
+- Helping Hand
+- Hydro Pump
+- Hyper Beam
+- Icy Wind
+- Lunge
+- Memento
+- Mirror Coat
+- Muddy Water
+- Nasty Plot
+- Outrage
+- Protect
+- Rain Dance
+- Rapid Spin
+- Rest
+- Sleep Talk
+- Soak
+- Splash
+- Substitute
+- Surf
+- Taunt
+- Triple Axel
+- Water Pulse
+- Whirlpool
+
+############
+REMOVED POKÉMON (0)
+############
+
+############
+CHANGED POKÉMON (47)
+############
+
+======
+15 - Beedrill [0015000]
+======
+Moves added (1):
++ Roost
+
+======
+15 - Beedrill (Mega Beedrill) [0015001]
+======
+Moves added (1):
++ Roost
+
+======
+65 - Alakazam [0065000]
+======
+Moves added (1):
++ Psych Up
+
+======
+65 - Alakazam (Mega Alakazam) [0065001]
+======
+Moves added (1):
++ Psych Up
+
+======
+121 - Starmie [0121000]
+======
+Moves added (1):
++ Psych Up
+
+======
+121 - Starmie (Mega Starmie) [0121001]
+======
+Moves added (1):
++ Psych Up
+
+======
+122 - Mr. Mime [0122000]
+======
+Moves added (1):
++ Psych Up
+
+======
+134 - Vaporeon [0134000]
+======
+Moves added (1):
++ Play Rough
+
+======
+135 - Jolteon [0135000]
+======
+Moves added (1):
++ Play Rough
+
+======
+136 - Flareon [0136000]
+======
+Moves added (1):
++ Play Rough
+
+======
+196 - Espeon [0196000]
+======
+Moves added (1):
++ Play Rough
+
+======
+197 - Umbreon [0197000]
+======
+Moves added (2):
++ Play Rough
++ Wonder Room
+
+======
+303 - Mawile [0303000]
+======
+Moves added (1):
++ Psych Up
+
+======
+303 - Mawile (Mega Mawile) [0303001]
+======
+Moves added (1):
++ Psych Up
+
+======
+334 - Altaria [0334000]
+======
+Moves added (1):
++ Psych Up
+
+======
+334 - Altaria (Mega Altaria) [0334001]
+======
+Moves added (1):
++ Psych Up
+
+======
+351 - Castform (Normal) [0351000]
+======
+Moves added (1):
++ Psych Up
+
+======
+351 - Castform (Sunny Form) [0351001]
+======
+Moves added (1):
++ Psych Up
+
+======
+351 - Castform (Rainy Form) [0351002]
+======
+Moves added (1):
++ Psych Up
+
+======
+351 - Castform (Snowy Form) [0351003]
+======
+Moves added (1):
++ Psych Up
+
+======
+359 - Absol [0359000]
+======
+Moves added (1):
++ Psych Up
+
+======
+359 - Absol (Mega Absol) [0359001]
+======
+Moves added (1):
++ Psych Up
+
+======
+359 - Absol (Mega Absol Z) [0359002]
+======
+Moves added (1):
++ Psych Up
+
+======
+407 - Roserade [0407000]
+======
+Moves added (1):
++ Psych Up
+
+======
+442 - Spiritomb [0442000]
+======
+Moves added (1):
++ Psych Up
+
+======
+461 - Weavile [0461000]
+======
+Moves added (1):
++ Psych Up
+
+======
+470 - Leafeon [0470000]
+======
+Moves added (1):
++ Play Rough
+
+======
+471 - Glaceon [0471000]
+======
+Moves added (1):
++ Play Rough
+
+======
+479 - Rotom (Rotom) [0479000]
+======
+Moves added (1):
++ Psych Up
+
+======
+479 - Rotom (Heat Rotom) [0479001]
+======
+Moves added (1):
++ Psych Up
+
+======
+479 - Rotom (Wash Rotom) [0479002]
+======
+Moves added (1):
++ Psych Up
+
+======
+479 - Rotom (Frost Rotom) [0479003]
+======
+Moves added (1):
++ Psych Up
+
+======
+479 - Rotom (Fan Rotom) [0479004]
+======
+Moves added (1):
++ Psych Up
+
+======
+479 - Rotom (Mow Rotom) [0479005]
+======
+Moves added (1):
++ Psych Up
+
+======
+500 - Emboar [0500000]
+======
+Moves added (1):
++ Slack Off
+
+======
+500 - Emboar (Mega Emboar) [0500001]
+======
+Moves added (1):
++ Slack Off
+
+======
+510 - Liepard [0510000]
+======
+Moves added (1):
++ Psych Up
+
+======
+518 - Musharna [0518000]
+======
+Moves added (1):
++ Psych Up
+
+======
+531 - Audino [0531000]
+======
+Moves added (1):
++ Psych Up
+
+======
+531 - Audino (Mega Audino) [0531001]
+======
+Moves added (1):
++ Psych Up
+
+======
+563 - Cofagrigus [0563000]
+======
+Moves added (1):
++ Psych Up
+
+======
+587 - Emolga [0587000]
+======
+Moves added (1):
++ Tailwind
+
+======
+635 - Hydreigon [0635000]
+======
+Moves added (1):
++ Roost
+
+======
+685 - Slurpuff [0685000]
+======
+Moves added (1):
++ Psych Up
+
+======
+780 - Drampa [0780000]
+======
+Moves added (1):
++ Psych Up
+
+======
+780 - Drampa (Mega Drampa) [0780001]
+======
+Moves added (1):
++ Psych Up
+
+======
+979 - Annihilape [0979000]
+======
+Moves added (1):
++ Psych Up
+

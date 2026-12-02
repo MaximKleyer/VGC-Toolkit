@@ -124,9 +124,9 @@ class Field:
 #   Piercing Drill - user's contact moves hit through protection at 1/4 damage
 #   Spicy Spray    - burns any attacker that damages this Pokemon (no calc mod)
 #   Aura Guard     - halves damage taken from contact moves (Mega Lucario Z; 2026-09-03)
-#   Premium Grade  - Sp. Atk +1 every time it enters battle (leaked Mega Tatsugiri;
+#   Special Order  - Sp. Atk +1 every time it enters battle (Mega Tatsugiri;
 #                    Regulation M-D)
-#   Water Compaction - Defense +2 after a Water-type hit (leaked Mega Heatran; the
+#   Water Compaction - Defense +2 after a Water-type hit (Mega Heatran; the
 #                    mainline ability, unconfirmed for Champions)
 UNKNOWN_ABILITIES: set[str] = set()
 
@@ -445,13 +445,13 @@ def calculate(attacker: Combatant, defender: Combatant, move_name: str,
         atk_source = atk_stats
     atk_stage = (defender.stages if move_name in USES_DEFENDER_ATK
                  else attacker.stages).get(atk_key, 0)
-    # Premium Grade (Mega Tatsugiri, Regulation M-D): Sp. Atk +1
+    # Special Order (Mega Tatsugiri, Regulation M-D): Sp. Atk +1
     # each time it enters battle, so a fresh one attacks from +1. An explicit
     # Sp. Atk stage overrides the assumption.
-    if (atk_ability == "Premium Grade" and atk_key == "spa" and "spa" not in attacker.stages
+    if (atk_ability == "Special Order" and atk_key == "spa" and "spa" not in attacker.stages
             and attacker.ability_active and move_name not in USES_DEFENDER_ATK):
         atk_stage = 1
-        notes.append("Premium Grade: Sp. Atk +1 from entering battle (set a Sp. Atk stage to override)")
+        notes.append("Special Order: Sp. Atk +1 from entering battle (set a Sp. Atk stage to override)")
     if field.is_crit and atk_stage < 0:
         atk_stage = 0
     if def_ability == "Unaware":

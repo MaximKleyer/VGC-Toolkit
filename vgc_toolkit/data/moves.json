@@ -9243,5 +9243,159 @@
   "flags": {},
   "short_desc": "User and ally's Abilities become target's Ability.",
   "source": "md_2026-12: gen9 mainline definition (move added to the pool with Regulation M-D)"
+ },
+ "Poison Tail": {
+  "name": "Poison Tail",
+  "type": "Poison",
+  "category": "Physical",
+  "base_power": 50,
+  "accuracy": 100,
+  "pp": 25,
+  "priority": 0,
+  "target": "normal",
+  "flags": {
+   "contact": 1,
+   "protect": 1,
+   "mirror": 1,
+   "metronome": 1
+  },
+  "short_desc": "High critical hit ratio. 10% chance to poison.",
+  "source": "md_2026-12: gen9 mainline definition (move added to the pool with Regulation M-D)"
+ },
+ "Astonish": {
+  "name": "Astonish",
+  "type": "Ghost",
+  "category": "Physical",
+  "base_power": 30,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "target": "normal",
+  "flags": {
+   "contact": 1,
+   "protect": 1,
+   "mirror": 1,
+   "metronome": 1
+  },
+  "short_desc": "30% chance to make the target flinch.",
+  "source": "md_2026-12: gen9 mainline definition (move added to the pool with Regulation M-D)"
+ },
+ "Camouflage": {
+  "name": "Camouflage",
+  "type": "Normal",
+  "category": "Status",
+  "base_power": 0,
+  "accuracy": null,
+  "pp": 20,
+  "priority": 0,
+  "target": "self",
+  "flags": {
+   "snatch": 1,
+   "metronome": 1
+  },
+  "short_desc": "Changes user's type by terrain (default Normal).",
+  "source": "md_2026-12: gen9 mainline definition (move added to the pool with Regulation M-D)"
+ },
+ "Metal Claw": {
+  "name": "Metal Claw",
+  "type": "Steel",
+  "category": "Physical",
+  "base_power": 50,
+  "accuracy": 95,
+  "pp": 35,
+  "priority": 0,
+  "target": "normal",
+  "flags": {
+   "contact": 1,
+   "protect": 1,
+   "mirror": 1,
+   "metronome": 1
+  },
+  "short_desc": "10% chance to raise the user's Attack by 1.",
+  "source": "md_2026-12: gen9 mainline definition (move added to the pool with Regulation M-D)"
+ },
+ "Conversion": {
+  "name": "Conversion",
+  "type": "Normal",
+  "category": "Status",
+  "base_power": 0,
+  "accuracy": null,
+  "pp": 30,
+  "priority": 0,
+  "target": "self",
+  "flags": {
+   "snatch": 1,
+   "metronome": 1
+  },
+  "short_desc": "Changes user's type to match its first move.",
+  "source": "md_2026-12: gen9 mainline definition (move added to the pool with Regulation M-D)"
+ },
+ "Conversion 2": {
+  "name": "Conversion 2",
+  "type": "Normal",
+  "category": "Status",
+  "base_power": 0,
+  "accuracy": null,
+  "pp": 30,
+  "priority": 0,
+  "target": "normal",
+  "flags": {
+   "bypasssub": 1,
+   "metronome": 1
+  },
+  "short_desc": "Changes user's type to resist target's last move.",
+  "source": "md_2026-12: gen9 mainline definition (move added to the pool with Regulation M-D)"
+ },
+ "Double Kick": {
+  "name": "Double Kick",
+  "type": "Fighting",
+  "category": "Physical",
+  "base_power": 30,
+  "accuracy": 100,
+  "pp": 30,
+  "priority": 0,
+  "target": "normal",
+  "flags": {
+   "contact": 1,
+   "protect": 1,
+   "mirror": 1,
+   "metronome": 1
+  },
+  "short_desc": "Hits 2 times in one turn.",
+  "source": "md_2026-12: gen9 mainline definition (move added to the pool with Regulation M-D)"
+ },
+ "Tera Blast": {
+  "name": "Tera Blast",
+  "type": "Normal",
+  "category": "Special",
+  "base_power": 80,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "target": "normal",
+  "flags": {
+   "protect": 1,
+   "mirror": 1,
+   "metronome": 1,
+   "mustpressure": 1
+  },
+  "short_desc": "If Terastallized: Phys. if Atk > SpA, type = Tera.",
+  "source": "md_2026-12: gen9 mainline definition (move added to the pool with Regulation M-D)"
+ },
+ "Splash": {
+  "name": "Splash",
+  "type": "Normal",
+  "category": "Status",
+  "base_power": 0,
+  "accuracy": null,
+  "pp": 40,
+  "priority": 0,
+  "target": "self",
+  "flags": {
+   "gravity": 1,
+   "metronome": 1
+  },
+  "short_desc": "No competitive use.",
+  "source": "md_2026-12: gen9 mainline definition (move added to the pool with Regulation M-D)"
  }
 }

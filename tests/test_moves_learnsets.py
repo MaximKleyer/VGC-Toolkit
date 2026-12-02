@@ -11,7 +11,8 @@ class TestMoves:
         # 496 from Champions learnsets + Drum Beating and Glaive Rush (M-C signatures)
         # + the six signature moves of the Reg M-C Experimental predictions
         # + the Regulation M-D signature moves (Magma Storm, Order Up, ... Crush Grip, Doodle)
-        assert len(moves) == 519
+        # + 9 the M-D game learnsets use (Astonish, Camouflage, Conversion, ... Tera Blast)
+        assert len(moves) == 528
         assert not any(m.get("needs_definition") for m in moves.values())
 
     def test_move_spot_checks(self):

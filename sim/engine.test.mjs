@@ -415,20 +415,20 @@ test('forced replacements with one Pokémon left are "switch N, pass"', async ()
 });
 
 // Regulation M-D: the new Mega abilities change real battles.
-// Mega Tatsugiri gets Sp. Atk +1 as it Mega Evolves (Premium Grade), and Mega
+// Mega Tatsugiri gets Sp. Atk +1 as it Mega Evolves (Special Order), and Mega
 // Heatran gets Defense +2 from a Water hit (Water Compaction).
-test('M-D Megas: Premium Grade and Water Compaction trigger in battle', async () => {
+test('M-D Megas: Special Order and Water Compaction trigger in battle', async () => {
   patchChampionsData();
   const dex = Dex.forFormat(resolveFormat('gen9championsvgc2026regmd'));
   assert.equal(SYNTHETIC_FORMATS.gen9championsvgc2026regmdexp, undefined, 'the prediction format is gone');
   assert.ok(!SYNTHETIC_FORMATS.gen9championsvgc2026regmd.experimental);
-  assert.equal(dex.species.get('Tatsugiri-Droopy-Mega').abilities[0], 'Premium Grade');
-  assert.equal(dex.species.get('Tatsugiri-Stretchy-Mega').abilities[0], 'Premium Grade');
+  assert.equal(dex.species.get('Tatsugiri-Droopy-Mega').abilities[0], 'Special Order');
+  assert.equal(dex.species.get('Tatsugiri-Stretchy-Mega').abilities[0], 'Special Order');
   // Every release Pokemon and item validates in the provisional format.
   const md = Teams.import(`Tatsugiri-Droopy @ Tatsugirinite\nAbility: Commander\nLevel: 50\n- Draco Meteor\n\nDondozo @ Assault Vest\nAbility: Unaware\nLevel: 50\n- Order Up\n\nRegigigas @ Choice Band\nAbility: Slow Start\nLevel: 50\n- Crush Grip\n\nGreninja-Bond @ Choice Specs\nAbility: Battle Bond\nLevel: 50\n- Water Shuriken\n\nGrafaiai @ Mirror Herb\nAbility: Prankster\nLevel: 50\n- Doodle\n\nPorygon-Z @ Weakness Policy\nAbility: Adaptability\nLevel: 50\n- Tri Attack\n`);
   assert.deepEqual(normalizeTeam(md, 'gen9championsvgc2026regmd'), []);
   assert.equal(validateTeam('gen9championsvgc2026regmd', md), null);
-  assert.equal(dex.species.get('Tatsugiri-Mega').abilities[0], 'Premium Grade');
+  assert.equal(dex.species.get('Tatsugiri-Mega').abilities[0], 'Special Order');
   assert.equal(dex.species.get('Heatran-Mega').abilities[0], 'Water Compaction');
   const p1 = Teams.import(`Tatsugiri @ Tatsugirinite\nAbility: Commander\nLevel: 50\n- Surf\n\nIndeedee-F @ Focus Sash\nAbility: Psychic Surge\nLevel: 50\n- Protect\n`);
   const p2 = Teams.import(`Heatran @ Heatranite\nAbility: Flash Fire\nLevel: 50\n- Protect\n- Flash Cannon\n\nKingambit @ Black Glasses\nAbility: Defiant\nLevel: 50\n- Protect\n`);
@@ -450,6 +450,6 @@ test('M-D Megas: Premium Grade and Water Compaction trigger in battle', async ()
   }
   clearTimeout(timer);
   assert.ok(!seen.some((l) => l.startsWith('|error|')), seen.filter((l) => l.startsWith('|error|')).join(' ; '));
-  assert.ok(seen.some((l) => /^\|-boost\|p1a: Tatsugiri\|spa\|1/.test(l)), `Premium Grade: ${seen.filter((l) => /Tatsugiri/.test(l)).join(' ; ')}`);
+  assert.ok(seen.some((l) => /^\|-boost\|p1a: Tatsugiri\|spa\|1/.test(l)), `Special Order: ${seen.filter((l) => /Tatsugiri/.test(l)).join(' ; ')}`);
   assert.ok(seen.some((l) => /^\|-boost\|p2a: Heatran\|def\|2/.test(l)), `Water Compaction: ${seen.filter((l) => /Heatran/.test(l)).join(' ; ')}`);
 });
