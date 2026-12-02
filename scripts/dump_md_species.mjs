@@ -13,17 +13,30 @@ const require = createRequire(new URL('../sim/package.json', import.meta.url));
 const { Dex } = require('pokemon-showdown');
 const dex = Dex.mod('gen9');
 
-const SPECIES = { tatsugiri: 'Tatsugiri', 'tatsugiri-mega': 'Tatsugiri-Curly-Mega', heatran: 'Heatran', 'heatran-mega': 'Heatran-Mega', dondozo: 'Dondozo',
+const SPECIES = { tatsugiri: 'Tatsugiri', 'tatsugiri-mega': 'Tatsugiri-Curly-Mega',
+  'tatsugiri-droopy': 'Tatsugiri-Droopy', 'tatsugiri-droopy-mega': 'Tatsugiri-Droopy-Mega',
+  'tatsugiri-stretchy': 'Tatsugiri-Stretchy', 'tatsugiri-stretchy-mega': 'Tatsugiri-Stretchy-Mega',
+  heatran: 'Heatran', 'heatran-mega': 'Heatran-Mega', dondozo: 'Dondozo',
   latias: 'Latias', 'latias-mega': 'Latias-Mega', latios: 'Latios', 'latios-mega': 'Latios-Mega',
-  cobalion: 'Cobalion', terrakion: 'Terrakion', virizion: 'Virizion', regieleki: 'Regieleki', regidrago: 'Regidrago' };
+  cobalion: 'Cobalion', terrakion: 'Terrakion', virizion: 'Virizion', regieleki: 'Regieleki', regidrago: 'Regidrago',
+  // Regulation M-D as released (2026-12-01): the rest of the official list.
+  grumpig: 'Grumpig', flygon: 'Flygon', zangoose: 'Zangoose', seviper: 'Seviper', kecleon: 'Kecleon',
+  regirock: 'Regirock', registeel: 'Registeel', regice: 'Regice', 'porygon-z': 'Porygon-Z', regigigas: 'Regigigas',
+  cryogonal: 'Cryogonal', 'greninja-bond': 'Greninja-Bond', grafaiai: 'Grafaiai', flamigo: 'Flamigo' };
 
 function mainlineLearnset(name) {
   const moves = new Set();
   let sp = dex.species.get(name);
   while (sp && sp.exists) {
     const data = dex.species.getLearnsetData(sp.id);
-    for (const [move, sources] of Object.entries((data && data.learnset) || {})) {
-      if (sources.some((s) => s.startsWith('9') || s.startsWith('8'))) moves.add(dex.moves.get(move).name);
+    // The latest games the species appears in: Gen 8 + 9 where it has entries
+    // there, otherwise its newest generation (Zangoose, Seviper, Kecleon and
+    // Grumpig last had learnsets in Gen 7).
+    const entries = Object.entries((data && data.learnset) || {});
+    const gens = new Set(entries.flatMap(([, src]) => src.map((x) => Number(x[0]))));
+    const want = (gens.has(9) || gens.has(8)) ? [8, 9] : [Math.max(0, ...gens)];
+    for (const [move, sources] of entries) {
+      if (sources.some((x) => want.includes(Number(x[0])))) moves.add(dex.moves.get(move).name);
     }
     if (!data?.learnset && sp.baseSpecies !== sp.name) { sp = dex.species.get(sp.baseSpecies); continue; }
     sp = sp.prevo ? dex.species.get(sp.prevo) : null;
@@ -51,6 +64,6 @@ for (const [id, name] of Object.entries(SPECIES)) {
 }
 console.log(JSON.stringify({
   _note: 'Gen 8 + Gen 9 mainline data from the pokemon-showdown engine in sim/ (scripts/dump_md_species.mjs) for the '
-       + 'predicted Regulation M-D additions. Consumed by scripts/add_md_exp.py.',
+       + 'Regulation M-D additions. Consumed by scripts/add_md_release.py.',
   species, moves, stones,
 }, null, 1));

@@ -123,6 +123,16 @@ def all_abilities() -> list[str]:
     return sorted(names)
 
 
+def ability_text() -> dict:
+    """What each ability does, with doubles notes (boosts / counters /
+    countered_by). Built by scripts/dump_ability_text.mjs; empty when absent."""
+    path = DATA_DIR / "ability_text.json"
+    if not path.exists():
+        return {}
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    return {k: v for k, v in raw.items() if not k.startswith("_")}
+
+
 def learnsets() -> dict:
     return _load("learnsets.json")
 
@@ -142,6 +152,8 @@ def get_learnset(pokemon_id: str) -> dict:
     """Learnset for a pokemon. Megas resolve to their base form's learnset."""
     mon = get_pokemon(pokemon_id)
     lookup_id = mon.get("mega_of") or mon.get("forme_of") or pokemon_id
+    if lookup_id not in learnsets():        # the Mega of an alternate forme (Mega Tatsugiri-Droopy)
+        lookup_id = pokedex().get(lookup_id, {}).get("forme_of") or lookup_id
     ls = learnsets().get(lookup_id)
     if ls is None:
         raise KeyError(f"No learnset data for {lookup_id!r}")

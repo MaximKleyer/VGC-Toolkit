@@ -413,26 +413,31 @@ The header's regulation selector and every backend default are derived from
 the tags present in the data, so surfacing a new regulation needs no code
 change.
 
-**Regulation M-D prediction (tag `M-D-EXP`, 2026-11-27).** M-D is not announced, so
-`scripts/add_md_exp.py` keeps the toolkit's guesses under an experimental tag, the way
-M-C-EXP worked before M-C shipped: it never becomes the default, the header labels it
-"Reg M-D (predicted)", and its items are marked predicted. `M-D-EXP` is every M-C form
-plus Dondozo (confirmed for the game, regulation not yet announced); the Pokémon GO
-event legendaries that may join M-D (Latias, Latios and their Megas, Cobalion,
-Terrakion, Virizion, Regieleki and Regidrago, with mainline abilities and their
-signature moves Mist Ball, Luster Purge, Thunder Cage and Dragon Energy); and Tatsugiri
-and Heatran and their Megas, with the leaked abilities **Premium Grade**
-(Mega Tatsugiri: Sp. Atk +1 every time it enters battle) and **Water Compaction** (Mega
-Heatran: Defense +2 when hit by a Water move). Types, stats and weights come from the
-engine (`node scripts/dump_md_species.mjs > scripts/md_species.json`); learnsets are the
-Gen 8 + 9 mainline ones intersected with the Champions move pool, plus Magma Storm,
-Order Up and the four signature moves above. Their
-stones are Tatsugirinite, Heatranite, Latiasite and Latiosite. The calc applies
-Transistor (Electric x1.3) and Dragon's Maw (Dragon x1.5), gives a fresh Premium Grade user +1 Sp.
-Atk (an explicit Sp. Atk stage overrides it) and notes Water Compaction's boost; the
-sidecar adds Premium Grade to the engine, patches both Megas and exposes a
-`gen9championsvgc2026regmdexp` format the Battle tab picks when the header says M-D-EXP.
-When M-D is announced, promote what came true and drop the rest.
+**Regulation M-D (live since 2026-12-01).** `scripts/add_md_release.py` applies the
+release: M-D is every M-C form plus Grumpig, Flygon, Zangoose, Seviper, Kecleon,
+Regirock, Registeel, Regice, Latias, Latios, Porygon-Z, Heatran, Regigigas, Cryogonal,
+Cobalion, Terrakion, Virizion, Greninja with Battle Bond (`greninja-bond`), Regieleki,
+Regidrago, Grafaiai, Flamigo, Dondozo and Tatsugiri in all three forms (`tatsugiri` is
+Curly, plus `tatsugiri-droopy` and `tatsugiri-stretchy`), with Mega Latias, Mega Latios,
+Mega Heatran and a Mega for each Tatsugiri form (one Tatsugirinite serves all three;
+alternate formes share their species' learnset and Species Clause slot). It also retires
+the toolkit's old `M-D-EXP` prediction tag, every form of which shipped. Abilities are
+the mainline ones; the Megas have **Premium Grade** (Mega Tatsugiri: Sp. Atk +1 every
+time it enters battle), **Water Compaction** (Mega Heatran: Defense +2 when hit by a
+Water move) and Levitate (Mega Latias / Latios). New items, scoped to M-D: Choice Band,
+Choice Specs, Assault Vest, Flame Orb, Weakness Policy, Smoke Ball, Adrenaline Orb,
+Mirror Herb, Latiasite, Latiosite, Heatranite and Tatsugirinite; the items M-C
+introduced carry over. Types, stats and weights come from the engine
+(`node scripts/dump_md_species.mjs > scripts/md_species.json`). **Learnsets are
+provisional**: each species' latest mainline learnset (Gen 8 + 9, or Gen 7 for Grumpig,
+Zangoose, Seviper and Kecleon) intersected with the Champions move pool, plus the
+signature moves Magma Storm, Order Up, Mist Ball, Luster Purge, Thunder Cage, Dragon
+Energy, Crush Grip and Doodle; re-run the script with `--force-learnsets` once the
+Champions lists are published. The calc applies Transistor (Electric x1.3) and Dragon's
+Maw (Dragon x1.5), gives a fresh Premium Grade user +1 Sp. Atk (an explicit Sp. Atk
+stage overrides it) and notes Water Compaction's boost; the sidecar adds Premium Grade
+to the engine, patches the Megas and exposes a provisional `gen9championsvgc2026regmd`
+format the Battle tab picks when the header says M-D.
 
 **Regulation M-C (live since 2026-09-08).** Two additive, idempotent scripts
 carry the regulation. `scripts/add_mc_forms.py` (run first, August 2026)
@@ -476,14 +481,14 @@ an ability for. (`ingest_items.py` regenerates items.json from the doc and
 would drop the hand-added stones and M-C items; re-run both scripts
 afterwards to restore them.)
 
-Current data: **357 forms (271 base + 86 megas, including the 14 M-D-EXP predictions)** — 310 legal in M-B, all
-343 in M-C (the 33 additions carry only the M-C tag) — 21 alignments, 170
-items (57 held, 85 mega stones — all linked, 28 berries; the 12 M-C items are
-scoped to M-C), full 18×18 type chart, a weight for every form (Low Kick,
+Current data: **375 forms (287 base + 88 megas)** — 310 legal in M-B, 343 in M-C,
+all 375 in M-D (the 32 M-D additions carry only the M-D tag) — 21 alignments, 178
+items (65 held, 85 mega stones — all linked, 28 berries; the 12 M-C items are
+legal in M-C and M-D, the 12 M-D items in M-D only), full 18×18 type chart, a weight for every form (Low Kick,
 Grass Knot, Heavy Slam and Heat Crash compute their power from it; Heavy
-Metal and Light Metal apply), **511 moves (all defined)**, learnsets for
-every base species (megas share their base form's learnset; the 27 species
-M-C added are provisional). The Megas tab of the comparative doc is the
+Metal and Light Metal apply), **519 moves (all defined)**, learnsets for
+every base species (megas share their base form's learnset; the species
+M-C and M-D added are provisional). The Megas tab of the comparative doc is the
 authoritative layer for mega stats/types/abilities, including Champions-new
 abilities (Mega Sol, Dragonize, Piercing Drill, Spicy Spray, ...).
 

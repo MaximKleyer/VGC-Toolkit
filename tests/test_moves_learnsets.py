@@ -10,8 +10,8 @@ class TestMoves:
         moves = dataio.moves()
         # 496 from Champions learnsets + Drum Beating and Glaive Rush (M-C signatures)
         # + the six signature moves of the Reg M-C Experimental predictions
-        # + Magma Storm and Order Up for the Regulation M-D prediction (M-D-EXP)
-        assert len(moves) == 517
+        # + the Regulation M-D signature moves (Magma Storm, Order Up, ... Crush Grip, Doodle)
+        assert len(moves) == 519
         assert not any(m.get("needs_definition") for m in moves.values())
 
     def test_move_spot_checks(self):
@@ -37,8 +37,8 @@ class TestMoves:
 class TestLearnsets:
     def test_counts(self):
         # 233 M-B species + the 27 species Regulation M-C added (provisional learnsets)
-        # + Tatsugiri, Heatran and Dondozo, the Regulation M-D prediction (M-D-EXP)
-        assert len(dataio.learnsets()) == 270
+        # + the 23 species Regulation M-D added (alternate formes share their species' learnset)
+        assert len(dataio.learnsets()) == 283
 
     def test_known_learnset_facts(self):
         assert "Kowtow Cleave" in dataio.get_learnset("kingambit")["moves"]

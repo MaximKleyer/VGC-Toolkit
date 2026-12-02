@@ -31,10 +31,9 @@ class TestRegulations:
     def test_only_published_regulations_remain(self, client):
         r = client.get("/api/regulations").json()
         published = [x["regulation"] for x in r["regulations"] if not x["experimental"]]
-        assert published == ["M-B", "M-C"]
-        # The only experimental tag is the toolkit's own M-D prediction.
-        assert [x["regulation"] for x in r["regulations"] if x["experimental"]] == ["M-D-EXP"]
-        assert r["default"] == dataio.DEFAULT_REGULATION == "M-C"
+        assert published == ["M-B", "M-C", "M-D"]
+        assert not [x["regulation"] for x in r["regulations"] if x["experimental"]]
+        assert r["default"] == dataio.DEFAULT_REGULATION == "M-D"
         assert dataio.base_regulation("M-C") == "M-C"
 
     def test_mc_roster_is_mb_plus_the_release(self, client):
@@ -94,7 +93,7 @@ class TestMoves:
         assert dataio.get_move("Milk Drink")["target"] == "adjacentAllyOrSelf"
         for name in ("Overdrive", "Octolock", "Revival Blessing", "Jaw Lock", "Shift Gear"):
             assert dataio.get_move(name)["name"] == name
-        for gone in ("Strange Steam",):  # Order Up is back with Dondozo (M-D-EXP)
+        for gone in ("Strange Steam",):  # Order Up is back with Dondozo (M-D)
             with pytest.raises(KeyError):
                 dataio.get_move(gone)
 
@@ -115,10 +114,11 @@ class TestItems:
         items = dataio.items()
         names = {i["name"] for i in items.values()}
         assert set(NEW_ITEMS) <= names
-        assert not (set(RETIRED_ITEMS) & names)
+        # Assault Vest and the Choice items arrived with Regulation M-D; Tatsugirite never existed.
+        assert "Tatsugirite" not in names
         for name in NEW_ITEMS:
             it = next(i for i in items.values() if i["name"] == name)
-            assert it["regulations"] == ["M-C"] and "experimental" not in it, name
+            assert it["regulations"] == ["M-C", "M-D"] and "experimental" not in it, name
             assert dataio.item_legal(it, "M-C") and not dataio.item_legal(it, "M-B"), name
         mc = {i["name"] for i in client.get("/api/items", params={"regulation": "M-C"}).json()}
         mb = {i["name"] for i in client.get("/api/items", params={"regulation": "M-B"}).json()}

@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useState } from 'react';
 import { DataCtx } from '../App.jsx';
 import { post, combatant, emptySlot, loadSets } from '../api.js';
 import {
-  MoveSelect, PokemonPicker, Sprite, StatPointsEditor, TypeChip,
+  MoveSelect, PokemonPicker, Sprite, StatPointsEditor, TypeChip, AbilityNote, abilityTitle,
   useFullMon, useLearnset,
 } from './shared.jsx';
 
@@ -25,7 +25,7 @@ const emptyBuild = () => ({ ...emptySlot() });
 function BuildPanel({ build, setBuild, team, title, note }) {
   const { mon } = useFullMon(build.pokemonId);
   const learnset = useLearnset(build.pokemonId);
-  const { alignments, items } = useContext(DataCtx);
+  const { alignments, items, abilityInfo } = useContext(DataCtx);
   const sets = loadSets();
   const upd = (patch) => setBuild({ ...build, ...patch });
   const setMove = (i, name) => {
@@ -71,10 +71,12 @@ function BuildPanel({ build, setBuild, team, title, note }) {
           <div className="row">
             <label>
               Ability
-              <select value={build.ability} onChange={(e) => upd({ ability: e.target.value })}>
+              <select value={build.ability} onChange={(e) => upd({ ability: e.target.value })}
+                title={abilityTitle(abilityInfo, build.ability || mon.abilities[0])}>
                 <option value="">{mon.abilities[0] ? `${mon.abilities[0]} (default)` : '—'}</option>
-                {mon.abilities.map((a) => <option key={a} value={a}>{a}</option>)}
+                {mon.abilities.map((a) => <option key={a} value={a} title={abilityTitle(abilityInfo, a)}>{a}</option>)}
               </select>
+              <AbilityNote name={build.ability || mon.abilities[0]} />
             </label>
             <label>
               Item
@@ -110,7 +112,7 @@ function BuildPanel({ build, setBuild, team, title, note }) {
 }
 
 export default function ThreatScan({ team, sendToCalc }) {
-  const { moves: moveDb, metaSets, regulation, regulations } = useContext(DataCtx);
+  const { moves: moveDb, metaSets, regulation, regulations, abilityInfo } = useContext(DataCtx);
   const metaAvailable = Object.keys(metaSets?.pokemon || {}).length > 0;
   // How many regulations behind the selected one the ladder data is. One step
   // behind is normal right after a regulation change (its ladder has not run
@@ -402,8 +404,9 @@ export default function ThreatScan({ team, sendToCalc }) {
                   <select value={atkSide.ability}
                     onChange={(e) => setAtkSide({ ...atkSide, ability: e.target.value })}>
                     <option value="">{atkMon?.abilities?.[0] ? `${atkMon.abilities[0]} (default)` : '—'}</option>
-                    {(atkMon?.abilities || []).map((a) => <option key={a}>{a}</option>)}
+                    {(atkMon?.abilities || []).map((a) => <option key={a} title={abilityTitle(abilityInfo, a)}>{a}</option>)}
                   </select>
+                  <AbilityNote name={atkSide.ability || atkMon?.abilities?.[0]} />
                 </label>
               </div>
               <label>

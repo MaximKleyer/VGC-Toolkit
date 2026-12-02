@@ -60,6 +60,7 @@ export default function App() {
   const [staticData, setStaticData] = useState(null);
   const [pokemon, setPokemon] = useState(null);
   const [abilities, setAbilities] = useState([]);
+  const [abilityInfo, setAbilityInfo] = useState({});   // what each ability does (tooltips)
   // The item pool follows the regulation: experimental items exist only in theirs.
   const [items, setItems] = useState([]);
   const [regs, setRegs] = useState([]);
@@ -148,13 +149,15 @@ export default function App() {
     Promise.all([
       get(`/pokemon?regulation=${encodeURIComponent(regulation)}`),
       get('/abilities').catch(() => []),
+      get('/abilities/info').catch(() => ({})),
       get(`/items?regulation=${encodeURIComponent(regulation)}`),
     ])
-      .then(([list, abilityNames, itemList]) => {
+      .then(([list, abilityNames, abilityText, itemList]) => {
         if (!live) return;
         list.sort((a, b) => a.name.localeCompare(b.name));
         setPokemon(list);
         setAbilities(abilityNames);
+        setAbilityInfo(abilityText || {});
         setItems(itemList);
       })
       .catch((e) => live && setError(e.message));
@@ -163,10 +166,10 @@ export default function App() {
 
   // Memoised so context consumers don't re-render on unrelated App state.
   const data = React.useMemo(
-    () => ({ ...staticData, items, pokemon, abilities, regulation, regulations: regs,
+    () => ({ ...staticData, items, pokemon, abilities, abilityInfo, regulation, regulations: regs,
              setRegulation, dataVersion, refreshData,
              oppTeam, setOppTeam, teamLibrary, saveTeamEntry, deleteTeamEntry }),
-    [staticData, items, pokemon, abilities, regulation, regs, dataVersion, refreshData,
+    [staticData, items, pokemon, abilities, abilityInfo, regulation, regs, dataVersion, refreshData,
      oppTeam, teamLibrary, saveTeamEntry, deleteTeamEntry]);
 
   if (error)

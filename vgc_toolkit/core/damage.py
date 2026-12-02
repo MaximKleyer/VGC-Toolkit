@@ -125,7 +125,7 @@ class Field:
 #   Spicy Spray    - burns any attacker that damages this Pokemon (no calc mod)
 #   Aura Guard     - halves damage taken from contact moves (Mega Lucario Z; 2026-09-03)
 #   Premium Grade  - Sp. Atk +1 every time it enters battle (leaked Mega Tatsugiri;
-#                    Regulation M-D prediction, unconfirmed)
+#                    Regulation M-D)
 #   Water Compaction - Defense +2 after a Water-type hit (leaked Mega Heatran; the
 #                    mainline ability, unconfirmed for Champions)
 UNKNOWN_ABILITIES: set[str] = set()
@@ -445,7 +445,7 @@ def calculate(attacker: Combatant, defender: Combatant, move_name: str,
         atk_source = atk_stats
     atk_stage = (defender.stages if move_name in USES_DEFENDER_ATK
                  else attacker.stages).get(atk_key, 0)
-    # Premium Grade (leaked Mega Tatsugiri, Regulation M-D prediction): Sp. Atk +1
+    # Premium Grade (Mega Tatsugiri, Regulation M-D): Sp. Atk +1
     # each time it enters battle, so a fresh one attacks from +1. An explicit
     # Sp. Atk stage overrides the assumption.
     if (atk_ability == "Premium Grade" and atk_key == "spa" and "spa" not in attacker.stages

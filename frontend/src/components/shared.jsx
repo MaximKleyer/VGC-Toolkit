@@ -286,14 +286,41 @@ export function useFullMon(pokemonId) {
   return { mon, error };
 }
 
+// "Ability: what it does / Boosts / Counters / Countered by" as a hover title.
+export function abilityTitle(info, name) {
+  const a = name && info ? info[name] : null;
+  if (!a) return name || '';
+  return [`${name}: ${a.desc || 'no description'}`,
+    a.boosts && `Boosts: ${a.boosts}`, a.counters && `Counters: ${a.counters}`,
+    a.countered_by && `Countered by: ${a.countered_by}`].filter(Boolean).join('\n');
+}
+
+// The note under an ability picker: what the selected ability does, what it
+// boosts, what it stops and what stops it.
+export function AbilityNote({ name }) {
+  const { abilityInfo } = useContext(DataCtx);
+  const a = name && abilityInfo ? abilityInfo[name] : null;
+  if (!a) return null;
+  return (
+    <div className="ability-note" title={abilityTitle(abilityInfo, name)}>
+      <div>{a.desc}</div>
+      {a.boosts && <div><span className="an-k boost">Boosts</span> {a.boosts}</div>}
+      {a.counters && <div><span className="an-k counter">Counters</span> {a.counters}</div>}
+      {a.countered_by && <div><span className="an-k weak">Countered by</span> {a.countered_by}</div>}
+    </div>
+  );
+}
+
 export function MoveSelect({ moves, value, onChange, placeholder = '— move —' }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const boxRef = useRef(null);
   const selected = moves.find((m) => m.name === value);
-  const shown = query
+  // Grouped by type (alphabetical), then by move name within each type.
+  const shown = (query
     ? moves.filter((m) => m.name.toLowerCase().includes(query.toLowerCase()))
-    : moves;
+    : [...moves]
+  ).sort((a, b) => String(a.type || '').localeCompare(String(b.type || '')) || a.name.localeCompare(b.name));
 
   const close = () => { setOpen(false); setQuery(''); };
 
@@ -303,6 +330,7 @@ export function MoveSelect({ moves, value, onChange, placeholder = '— move —
         if (!boxRef.current.contains(e.relatedTarget)) close();
       }}>
       <button type="button" className="move-select-btn"
+        title={selected ? `${selected.name}: ${selected.short_desc || selected.category}` : undefined}
         onClick={() => (open ? close() : setOpen(true))}>
         {selected ? (
           <>
@@ -401,7 +429,7 @@ export async function switchForm(slot, targetId) {
 }
 
 export function CombatantPanel({ slot, onChange, title, withBattleState = false }) {
-  const { alignments, items } = useContext(DataCtx);
+  const { alignments, items, abilityInfo } = useContext(DataCtx);
   const { mon } = useFullMon(slot.pokemonId);
   const upd = (patch) => onChange({ ...slot, ...patch });
 
@@ -423,10 +451,12 @@ export function CombatantPanel({ slot, onChange, title, withBattleState = false 
           <div className="row">
             <label>
               Ability
-              <select value={slot.ability} onChange={(e) => upd({ ability: e.target.value })}>
+              <select value={slot.ability} onChange={(e) => upd({ ability: e.target.value })}
+                title={abilityTitle(abilityInfo, slot.ability || mon.abilities[0])}>
                 <option value="">{mon.abilities[0] ? `${mon.abilities[0]} (default)` : '—'}</option>
-                {mon.abilities.map((a) => <option key={a} value={a}>{a}</option>)}
+                {mon.abilities.map((a) => <option key={a} value={a} title={abilityTitle(abilityInfo, a)}>{a}</option>)}
               </select>
+              <AbilityNote name={slot.ability || mon.abilities[0]} />
             </label>
             <label>
               Item

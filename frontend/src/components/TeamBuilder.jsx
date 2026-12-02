@@ -4,6 +4,7 @@ import { post, emptySlot, emptyTeam, padTeam, slotsFromImport, teamMembers } fro
 import {
   MoveSelect, PokemonPicker, Sprite, StatPointsEditor, TypeChip, TYPE_HEX,
   useFullMon, useLearnset, itemLabel, stonesFor, megaSwitchTarget, switchForm, CategoryIcon, accuracyLabel,
+  AbilityNote, abilityTitle,
 } from './shared.jsx';
 import LiveAnalysis from './LiveAnalysis.jsx';
 import PlaybookCheck from './PlaybookCheck.jsx';
@@ -11,8 +12,14 @@ import WeaknessReview from './WeaknessReview.jsx';
 import SpeedTiers from './SpeedTiers.jsx';
 import AbilityOverride from './AbilityOverride.jsx';
 
+const STAT_LABEL = { atk: 'Atk', def: 'Def', spa: 'SpA', spd: 'SpD', spe: 'Spe' };
+const itemIconUrl = (name) => `https://play.pokemonshowdown.com/sprites/itemicons/${String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}.png`;
+
 function SlotCard({ index, slot, selected, onSelect, onClear }) {
-  const { moves: moveDb } = useContext(DataCtx) || {};
+  const { moves: moveDb, alignments, pokemon, abilityInfo } = useContext(DataCtx) || {};
+  const nature = alignments?.[slot.alignment];
+  // A Mega form's stone is locked to it and is not stored on the slot.
+  const item = slot.item || (pokemon || []).find((p) => p.id === slot.pokemonId)?.mega_stone || '';
   if (!slot.pokemonId)
     return (
       <button className={`slot-tile empty ${selected ? 'selected' : ''}`} onClick={onSelect}>
@@ -34,7 +41,18 @@ function SlotCard({ index, slot, selected, onSelect, onClear }) {
       <div className="slot-types">
         {(slot.types || []).map((t) => <TypeChip key={t} t={t} />)}
       </div>
-      <div className="slot-align warn small">{slot.alignment}</div>
+      <div className="slot-align small" title={nature?.boost ? `${slot.alignment}: +10% ${STAT_LABEL[nature.boost]}, -10% ${STAT_LABEL[nature.reduce]}` : `${slot.alignment}: neutral, no stat changed`}>
+        <span className="warn">{slot.alignment}</span>{' '}
+        {nature?.boost
+          ? <><span className="slot-up">+{STAT_LABEL[nature.boost]}</span> <span className="slot-down">−{STAT_LABEL[nature.reduce]}</span></>
+          : <span className="dim">neutral</span>}
+      </div>
+      <div className="slot-item small" title={item || 'no item'}>
+        {item
+          ? <><img src={itemIconUrl(item)} alt="" width="18" height="18" onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} /> {item}</>
+          : <span className="dim">no item</span>}
+      </div>
+      {slot.ability && <div className="slot-ability dim small" title={abilityTitle(abilityInfo, slot.ability)}>{slot.ability}</div>}
       <ul className="slot-moves dim small">
         {slot.moves.filter(Boolean).map((m) => (
           <li key={m} title={moveDb?.[m]?.short_desc}>
@@ -104,6 +122,7 @@ function MegaSwitch({ slot, mon, onChange, compact }) {
 }
 
 function SlotEditor({ slot, onChange, onClose, errors }) {
+  const { abilityInfo } = useContext(DataCtx) || {};
   const { mon, error: monError } = useFullMon(slot.pokemonId);
   const learnset = useLearnset(slot.pokemonId);
   const upd = (patch) => onChange({ ...slot, ...patch });
@@ -156,6 +175,7 @@ function SlotEditor({ slot, onChange, onClose, errors }) {
                   key={a}
                   className={`ability-btn ${(slot.ability || mon.abilities[0]) === a ? 'on' : ''}`}
                   onClick={() => upd({ ability: a })}
+                  title={abilityTitle(abilityInfo, a)}
                 >
                   {a}
                 </button>
@@ -164,6 +184,7 @@ function SlotEditor({ slot, onChange, onClose, errors }) {
                 <span className="dim small">No ability yet — set one below.</span>
               )}
             </div>
+            <AbilityNote name={slot.ability || mon.abilities[0]} />
             {(mon.abilities_provisional || mon.ability_override) && <AbilityOverride mon={mon} />}
             <h4>Held item</h4>
             <ItemSelect

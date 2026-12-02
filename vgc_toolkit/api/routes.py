@@ -58,6 +58,7 @@ def list_pokemon(regulation: list[str] | None = Query(
     return [
         {"id": m["id"], "name": m["name"], "types": m["types"],
          "base": m["base"], "is_mega": "mega_of" in m,
+         "mega_stone": m.get("mega_stone"),
          "regulations": m.get("regulations", []),
          # Champions ability not announced yet (UI offers the override editor)
          "abilities_provisional": bool(m.get("abilities_provisional")),
@@ -85,6 +86,13 @@ class AbilitiesIn(BaseModel):
 def list_abilities():
     """Every ability name known to the data set, for the ability picker."""
     return dataio.all_abilities()
+
+
+@router.get("/abilities/info")
+def ability_info():
+    """{ability: {desc, boosts?, counters?, countered_by?}} for the ability
+    tooltips and the note under every ability picker."""
+    return dataio.ability_text()
 
 
 @router.put("/pokemon/{pokemon_id}/abilities")

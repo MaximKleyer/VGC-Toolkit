@@ -9212,5 +9212,36 @@
   },
   "short_desc": "Less power as user's HP decreases. Hits foe(s).",
   "source": "engine dump for the M-D prediction (scripts/dump_md_species.mjs)"
+ },
+ "Crush Grip": {
+  "name": "Crush Grip",
+  "type": "Normal",
+  "category": "Physical",
+  "base_power": 0,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0,
+  "target": "normal",
+  "flags": {
+   "contact": 1,
+   "protect": 1,
+   "mirror": 1,
+   "metronome": 1
+  },
+  "short_desc": "More power the more HP the target has left.",
+  "source": "md_2026-12: gen9 mainline definition (move added to the pool with Regulation M-D)"
+ },
+ "Doodle": {
+  "name": "Doodle",
+  "type": "Normal",
+  "category": "Status",
+  "base_power": 0,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "target": "adjacentFoe",
+  "flags": {},
+  "short_desc": "User and ally's Abilities become target's Ability.",
+  "source": "md_2026-12: gen9 mainline definition (move added to the pool with Regulation M-D)"
  }
 }

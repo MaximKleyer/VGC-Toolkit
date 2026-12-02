@@ -47,7 +47,12 @@ class TeamMember:
 def species_root(pokemon_id: str) -> str:
     """Megas and battle formes collapse to their base species for clauses."""
     mon = dataio.get_pokemon(pokemon_id)
-    return mon.get("mega_of") or mon.get("forme_of") or pokemon_id
+    root = mon.get("mega_of") or mon.get("forme_of") or pokemon_id
+    # A Mega of an alternate forme (Mega Tatsugiri-Droopy -> Tatsugiri-Droopy -> Tatsugiri).
+    if root != pokemon_id:
+        base = dataio.pokedex().get(root, {})
+        root = base.get("forme_of") or root
+    return root
 
 
 def clause_species(pokemon_id: str) -> str:

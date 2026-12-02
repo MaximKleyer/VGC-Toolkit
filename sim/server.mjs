@@ -45,13 +45,13 @@ export const SYNTHETIC_FORMATS = {
     gameType: 'doubles', mod: 'champions', provisional: true,
     formatid: 'gen9championsvgc2026regmb@@@!Obtainable',
   },
-  // The toolkit's own Regulation M-D prediction (tag M-D-EXP): M-C plus the
-  // leaked Mega Tatsugiri and Mega Heatran. Same rules; the regulation tag in
-  // the name lets the Battle tab pick it when the header says M-D-EXP.
-  gen9championsvgc2026regmdexp: {
-    id: 'gen9championsvgc2026regmdexp',
-    name: '[Gen 9 Champions] VGC 2026 Reg M-D-EXP (predicted)',
-    gameType: 'doubles', mod: 'champions', provisional: true, experimental: true,
+  // Regulation M-D (live since 2026-12-01): M-C plus the Regis, the Lati
+  // twins, the Swords of Justice, Heatran, Dondozo, Tatsugiri and the rest.
+  // Same rules; the tag in the name lets the Battle tab pick it for M-D.
+  gen9championsvgc2026regmd: {
+    id: 'gen9championsvgc2026regmd',
+    name: '[Gen 9 Champions] VGC 2026 Reg M-D (provisional)',
+    gameType: 'doubles', mod: 'champions', provisional: true,
     formatid: 'gen9championsvgc2026regmb@@@!Obtainable',
   },
 };
@@ -96,7 +96,7 @@ export function patchChampionsData(overrides = loadAbilityOverrides()) {
       if (move.flags['contact']) return this.chainModify(0.5);
     },
   };
-  // Premium Grade (leaked Mega Tatsugiri ability, Regulation M-D prediction):
+  // Premium Grade (Mega Tatsugiri, Regulation M-D):
   // Sp. Atk +1 every time it enters battle. Mega Evolving counts, since the
   // engine starts the new ability when the forme changes.
   dex.data.Abilities.premiumgrade = {
@@ -134,8 +134,9 @@ export function patchChampionsData(overrides = loadAbilityOverrides()) {
   };
   const fixes = { absolmegaz: 'Sharpness', garchompmegaz: 'Levitate', lucariomegaz: 'Aura Guard',
     salamencemega: 'Aerilate', golisopodmega: 'Tough Claws', baxcaliburmega: 'Thermal Exchange',
-    // Leaked Regulation M-D abilities (M-D-EXP), unconfirmed.
-    tatsugiricurlymega: 'Premium Grade', heatranmega: 'Water Compaction' };
+    // Regulation M-D Megas (all three Tatsugiri forms share the ability).
+    tatsugiricurlymega: 'Premium Grade', tatsugiridroopymega: 'Premium Grade', tatsugiristretchymega: 'Premium Grade',
+    heatranmega: 'Water Compaction' };
   for (const [id, ability] of Object.entries(fixes)) setAbility(id, ability);
   for (const [toolkitId, choice] of Object.entries(overrides)) {
     const ability = Array.isArray(choice) ? choice[0] : choice;

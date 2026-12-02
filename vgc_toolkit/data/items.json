@@ -1082,7 +1082,8 @@
    "stat": "def"
   },
   "regulations": [
-   "M-C"
+   "M-C",
+   "M-D"
   ]
  },
  "electric-seed": {
@@ -1095,7 +1096,8 @@
    "stat": "def"
   },
   "regulations": [
-   "M-C"
+   "M-C",
+   "M-D"
   ]
  },
  "psychic-seed": {
@@ -1108,7 +1110,8 @@
    "stat": "spd"
   },
   "regulations": [
-   "M-C"
+   "M-C",
+   "M-D"
   ]
  },
  "misty-seed": {
@@ -1121,7 +1124,8 @@
    "stat": "spd"
   },
   "regulations": [
-   "M-C"
+   "M-C",
+   "M-D"
   ]
  },
  "leek": {
@@ -1135,7 +1139,8 @@
    "sirfetch-d"
   ],
   "regulations": [
-   "M-C"
+   "M-C",
+   "M-D"
   ]
  },
  "rocky-helmet": {
@@ -1144,7 +1149,8 @@
   "effect": "An item to be held by a Pokemon. If the holder is hit, the attacker will also be damaged upon contact.",
   "category": "held",
   "regulations": [
-   "M-C"
+   "M-C",
+   "M-D"
   ]
  },
  "air-balloon": {
@@ -1154,7 +1160,8 @@
   "category": "held",
   "airborne": true,
   "regulations": [
-   "M-C"
+   "M-C",
+   "M-D"
   ]
  },
  "red-card": {
@@ -1163,7 +1170,8 @@
   "effect": "An item to be held by a Pokemon. When the holder is hit by an attack, the attacker is removed from battle.",
   "category": "held",
   "regulations": [
-   "M-C"
+   "M-C",
+   "M-D"
   ]
  },
  "binding-band": {
@@ -1172,7 +1180,8 @@
   "effect": "An item to be held by a Pokemon. A band that increases the power of binding moves when held.",
   "category": "held",
   "regulations": [
-   "M-C"
+   "M-C",
+   "M-D"
   ]
  },
  "eject-button": {
@@ -1181,7 +1190,8 @@
   "effect": "An item to be held by a Pokemon. If the holder is hit by an attack, it will be switched out of battle.",
   "category": "held",
   "regulations": [
-   "M-C"
+   "M-C",
+   "M-D"
   ]
  },
  "normal-gem": {
@@ -1192,7 +1202,8 @@
   "gem_type": "Normal",
   "gem_multiplier": 1.3,
   "regulations": [
-   "M-C"
+   "M-C",
+   "M-D"
   ]
  },
  "terrain-extender": {
@@ -1201,7 +1212,8 @@
   "effect": "An item to be held by a Pokemon. It extends the duration of the terrain caused by the holder's Ability or a move.",
   "category": "held",
   "regulations": [
-   "M-C"
+   "M-C",
+   "M-D"
   ]
  },
  "tatsugirinite": {
@@ -1211,9 +1223,8 @@
   "category": "mega_stone",
   "mega_form": "tatsugiri-mega",
   "regulations": [
-   "M-D-EXP"
-  ],
-  "experimental": true
+   "M-D"
+  ]
  },
  "heatranite": {
   "id": "heatranite",
@@ -1222,9 +1233,8 @@
   "category": "mega_stone",
   "mega_form": "heatran-mega",
   "regulations": [
-   "M-D-EXP"
-  ],
-  "experimental": true
+   "M-D"
+  ]
  },
  "latiasite": {
   "id": "latiasite",
@@ -1233,9 +1243,8 @@
   "category": "mega_stone",
   "mega_form": "latias-mega",
   "regulations": [
-   "M-D-EXP"
-  ],
-  "experimental": true
+   "M-D"
+  ]
  },
  "latiosite": {
   "id": "latiosite",
@@ -1244,8 +1253,91 @@
   "category": "mega_stone",
   "mega_form": "latios-mega",
   "regulations": [
-   "M-D-EXP"
-  ],
-  "experimental": true
+   "M-D"
+  ]
+ },
+ "choice-band": {
+  "id": "choice-band",
+  "name": "Choice Band",
+  "effect": "An item to be held by a Pokemon. This curious headband boosts Attack but only allows the use of one move.",
+  "category": "held",
+  "stat_multiplier": {
+   "atk": 1.5
+  },
+  "choice_lock": true,
+  "regulations": [
+   "M-D"
+  ]
+ },
+ "choice-specs": {
+  "id": "choice-specs",
+  "name": "Choice Specs",
+  "effect": "An item to be held by a Pokemon. These curious glasses boost Sp. Atk but only allow the use of one move.",
+  "category": "held",
+  "stat_multiplier": {
+   "spa": 1.5
+  },
+  "choice_lock": true,
+  "regulations": [
+   "M-D"
+  ]
+ },
+ "assault-vest": {
+  "id": "assault-vest",
+  "name": "Assault Vest",
+  "effect": "An item to be held by a Pokemon. This offensive vest raises Sp. Def but prevents the use of status moves.",
+  "category": "held",
+  "stat_multiplier": {
+   "spd": 1.5
+  },
+  "no_status_moves": true,
+  "regulations": [
+   "M-D"
+  ]
+ },
+ "flame-orb": {
+  "id": "flame-orb",
+  "name": "Flame Orb",
+  "effect": "An item to be held by a Pokemon. It is a bizarre orb that will afflict the holder with a burn during battle.",
+  "category": "held",
+  "regulations": [
+   "M-D"
+  ]
+ },
+ "weakness-policy": {
+  "id": "weakness-policy",
+  "name": "Weakness Policy",
+  "effect": "An item to be held by a Pokemon. The holder's Attack and Sp. Atk sharply increase if it is hit by a move it is weak to.",
+  "category": "held",
+  "regulations": [
+   "M-D"
+  ]
+ },
+ "smoke-ball": {
+  "id": "smoke-ball",
+  "name": "Smoke Ball",
+  "effect": "An item to be held by a Pokemon. It enables the holder to flee from any wild Pokemon encounter without fail.",
+  "category": "held",
+  "regulations": [
+   "M-D"
+  ]
+ },
+ "adrenaline-orb": {
+  "id": "adrenaline-orb",
+  "name": "Adrenaline Orb",
+  "effect": "An item to be held by a Pokemon. It boosts Speed when the holder is intimidated. It can be used only once.",
+  "category": "held",
+  "regulations": [
+   "M-D"
+  ]
+ },
+ "mirror-herb": {
+  "id": "mirror-herb",
+  "name": "Mirror Herb",
+  "effect": "An item to be held by a Pokemon. It copies an opponent's stat increases once, then is consumed.",
+  "category": "held",
+  "regulations": [
+   "M-D"
+  ]
  }
 }

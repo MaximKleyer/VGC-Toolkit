@@ -805,6 +805,15 @@ input[type='range']:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px 
 .move-select-pop ul { list-style: none; margin: 0; padding: 4px;
   max-height: 280px; overflow-y: auto; }
 /* one grid for the header and every row: move | type | category | flags | BP | accuracy */
+.slot-item { display: flex; align-items: center; justify-content: center; gap: 4px; }
+.slot-item img { image-rendering: pixelated; }
+.slot-up { color: var(--ok, #5ec98a); font-weight: 600; }
+.slot-down { color: var(--danger); font-weight: 600; }
+.ability-note { margin-top: 4px; font-size: 11px; line-height: 1.35; color: var(--text-soft); white-space: normal; font-weight: 400; text-transform: none; letter-spacing: 0; }
+.ability-note .an-k { font-size: 9.5px; letter-spacing: .6px; text-transform: uppercase; font-weight: 700; margin-right: 3px; }
+.ability-note .an-k.boost { color: var(--ok, #5ec98a); }
+.ability-note .an-k.counter { color: var(--accent); }
+.ability-note .an-k.weak { color: var(--danger); }
 .move-select-pop li, .ms-head {
   display: grid; grid-template-columns: minmax(0, 1fr) 62px 20px 78px 34px 42px;
   align-items: center; gap: 6px; padding: 6px 9px;

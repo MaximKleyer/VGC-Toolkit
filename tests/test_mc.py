@@ -29,7 +29,7 @@ def client():
 
 class TestMCRoster:
     def test_default_is_mc_and_mb_roster_is_unchanged(self, client):
-        assert dataio.DEFAULT_REGULATION == "M-C"
+        assert dataio.DEFAULT_REGULATION == "M-D"      # the newest published regulation
         assert len(client.get("/api/pokemon", params={"regulation": "M-B"}).json()) == 310
         assert len(client.get("/api/pokemon", params={"regulation": "M-C"}).json()) == 343
 

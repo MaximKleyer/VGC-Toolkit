@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useRef, useState } from 'react';
 import { DataCtx } from '../App.jsx';
 import { post, combatant, emptySlot, SETS_KEY, loadSets } from '../api.js';
 import {
-  MoveSelect, PokemonPicker, Sprite, StatPointsEditor, TypeChip,
+  MoveSelect, PokemonPicker, Sprite, StatPointsEditor, TypeChip, AbilityNote, abilityTitle,
   useFullMon, useLearnset, Toggle, HpBarFull, itemLabel, stonesFor, CategoryIcon, MoveTags, FieldEffects
 } from './shared.jsx';
 
@@ -49,7 +49,7 @@ function SidePanel({ label, side, setSide, sets, onSaveSet, onDeleteSet, teamStr
   onAbility, opponent, attackField }) {
   const { mon, error: monError } = useFullMon(side.pokemonId);
   const learnset = useLearnset(side.pokemonId);
-  const { alignments, items, metaSets } = useContext(DataCtx);
+  const { alignments, items, metaSets, abilityInfo } = useContext(DataCtx);
   const metaEntries = Object.entries(metaSets?.pokemon || {});
   const [setName, setSetName] = useState('');
   const [showImport, setShowImport] = useState(false);
@@ -193,10 +193,12 @@ function SidePanel({ label, side, setSide, sets, onSaveSet, onDeleteSet, teamStr
           <div className="row">
             <label>
               Ability
-              <select value={side.ability} onChange={(e) => upd({ ability: e.target.value })}>
+              <select value={side.ability} onChange={(e) => upd({ ability: e.target.value })}
+                title={abilityTitle(abilityInfo, side.ability || mon.abilities[0])}>
                 <option value="">{mon.abilities[0] ? `${mon.abilities[0]} (default)` : '—'}</option>
-                {mon.abilities.map((a) => <option key={a} value={a}>{a}</option>)}
+                {mon.abilities.map((a) => <option key={a} value={a} title={abilityTitle(abilityInfo, a)}>{a}</option>)}
               </select>
+              <AbilityNote name={side.ability || mon.abilities[0]} />
             </label>
             <label>
               Item
