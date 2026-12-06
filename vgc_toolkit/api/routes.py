@@ -244,6 +244,12 @@ class DamageFieldIn(BaseModel):
     fairy_aura: bool = False
     dark_aura: bool = False
     gravity: bool = False
+    is_spread: bool | None = None
+    battery: bool = False
+    power_spot: bool = False
+    steely_spirit: bool = False
+    charge: bool = False
+    flash_fire: bool = False
 
     def to_field(self) -> damage.Field:
         return damage.Field(**self.model_dump())

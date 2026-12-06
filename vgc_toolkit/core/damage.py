@@ -114,6 +114,12 @@ class Field:
     fairy_aura: bool = False     # x1.33 Fairy-type moves
     dark_aura: bool = False      # x1.33 Dark-type moves
     gravity: bool = False        # grounds everyone: Ground hits Flying/Levitate
+    # Attacker-side boosts (the Damage Calc's per-side field buttons)
+    battery: bool = False        # ally Battery: special moves x1.3
+    power_spot: bool = False     # ally Power Spot: all moves x1.3
+    steely_spirit: bool = False  # ally Steely Spirit: Steel moves x1.5
+    charge: bool = False         # user used Charge: next Electric move x2
+    flash_fire: bool = False     # Flash Fire activated: Fire moves x1.5 (attack stat)
 
 
 # ---------- mechanics tables (Champions pool) ----------
@@ -137,6 +143,17 @@ ATE_ABILITIES = {"Dragonize": "Dragon", "Aerilate": "Flying", "Pixilate": "Fairy
 # Normal-typed moves whose type is decided by other rules and are not converted.
 ATE_EXEMPT = {"Hidden Power", "Judgment", "Multi-Attack", "Natural Gift",
               "Revelation Dance", "Struggle", "Terrain Pulse", "Tera Blast"}
+
+# Recoil and drain as a fraction of the damage dealt (pokemon-showdown's move data),
+# and moves that cost half the user's max HP whenever they hit.
+RECOIL_MOVES = {"Brave Bird": (33, 100), "Double-Edge": (33, 100), "Flare Blitz": (33, 100),
+                "Head Smash": (1, 2), "Light of Ruin": (1, 2), "Volt Tackle": (33, 100),
+                "Wave Crash": (33, 100), "Wild Charge": (1, 4), "Wood Hammer": (33, 100),
+                "Take Down": (1, 4), "Submission": (1, 4), "Head Charge": (1, 4)}
+DRAIN_MOVES = {"Bitter Blade": (1, 2), "Drain Punch": (1, 2), "Draining Kiss": (3, 4),
+               "Giga Drain": (1, 2), "Horn Leech": (1, 2), "Leech Life": (1, 2),
+               "Matcha Gotcha": (1, 2), "Parabolic Charge": (1, 2), "Oblivion Wing": (3, 4)}
+HALF_HP_RECOIL_MOVES = {"Steel Beam", "Mind Blown", "Chloroblast"}
 
 TERRAIN_PULSE_TYPES = {"electric": "Electric", "grassy": "Grass",
                        "psychic": "Psychic", "misty": "Fairy"}
@@ -428,6 +445,14 @@ def calculate(attacker: Combatant, defender: Combatant, move_name: str,
         bp_mods.append(6144)
     if field.helping_hand:
         bp_mods.append(6144)
+    if field.battery and move["category"] == "Special":
+        bp_mods.append(5325)
+    if field.power_spot:
+        bp_mods.append(5325)
+    if field.steely_spirit and move_type == "Steel":
+        bp_mods.append(6144)
+    if field.charge and move_type == "Electric":
+        bp_mods.append(8192)
     if field.fairy_aura and move_type == "Fairy":
         bp_mods.append(5448)
     if field.dark_aura and move_type == "Dark":
@@ -488,6 +513,8 @@ def calculate(attacker: Combatant, defender: Combatant, move_name: str,
     if pinch.get(atk_ability) == move_type and attacker.current_hp_fraction <= 1 / 3:
         atk_mods.append(6144)
     if atk_ability == "Solar Power" and effective_weather == "sun" and not physical:
+        atk_mods.append(6144)
+    if field.flash_fire and move_type == "Fire":
         atk_mods.append(6144)
     if atk_ability == "Transistor" and move_type == "Electric":      # Gen 9: x1.3
         atk_mods.append(5325)
@@ -632,8 +659,39 @@ def calculate(attacker: Combatant, defender: Combatant, move_name: str,
         d = max(1, poke_round(d * final_mod / 4096))
         rolls.append(d)
 
-    return _result(move, rolls, def_stats, defender, hits, notes, eff, max_ko_hits,
-                   move_type=move_type)
+    out = _result(move, rolls, def_stats, defender, hits, notes, eff, max_ko_hits,
+                  move_type=move_type)
+    _add_recoil(out, move["name"], atk_stats["hp"], atk_ability, a_item)
+    return out
+
+
+def _add_recoil(out: dict, move_name: str, max_hp: int, ability: str | None, item: dict | None) -> None:
+    """HP the attacker loses (recoil, Steel Beam, Life Orb) or regains (drain), as
+    'recoil' / 'drain': {'hp': [lo, hi], 'pct': [lo, hi]} of its max HP. Damage dealt
+    is capped at the target's current HP, the way the game counts it."""
+    cap = out["defender_current_hp"]
+    dealt = [min(r, cap) for r in out["damage_range"]]
+    if not max(dealt):
+        return
+    rnd = lambda x: max(1, math.floor(x + 0.5))          # JS Math.round, at least 1
+    loss = [0, 0]
+    if ability != "Magic Guard":
+        if move_name in RECOIL_MOVES and ability != "Rock Head":
+            n, d = RECOIL_MOVES[move_name]
+            loss = [rnd(x * n / d) for x in dealt]
+        if move_name in HALF_HP_RECOIL_MOVES:
+            loss = [x + rnd(max_hp / 2) for x in loss]
+        if item and item.get("final_multiplier") and item.get("recoil_fraction"):   # Life Orb
+            loss = [x + max(1, math.floor(max_hp * item["recoil_fraction"])) for x in loss]
+    if loss[1]:
+        loss = [min(x, max_hp) for x in loss]
+        out["recoil"] = {"hp": loss, "pct": [round(x / max_hp * 100, 1) for x in loss]}
+    if move_name in DRAIN_MOVES:
+        n, d = DRAIN_MOVES[move_name]
+        if item and item.get("name") == "Big Root":
+            n = n * 13 / 10
+        heal = [min(rnd(x * n / d), max_hp) for x in dealt]
+        out["drain"] = {"hp": heal, "pct": [round(x / max_hp * 100, 1) for x in heal]}
 
 
 # ---------- output ----------
@@ -714,4 +772,15 @@ def describe(attacker: Combatant, defender: Combatant, result: dict) -> str:
     return (f"{a_sp[atk_key]} SP {atk_label} {a_mon['name']} {result['move']} vs "
             f"{d_sp['hp']} HP / {d_sp[def_key]} SP {def_label} {d_mon['name']}: "
             f"{result['damage_range'][0]}-{result['damage_range'][1]} "
-            f"({lo} - {hi}%){ko}")
+            f"({lo} - {hi}%){ko}{_hp_change_text(result)}")
+
+
+def _hp_change_text(result: dict) -> str:
+    parts = []
+    if result.get("recoil"):
+        a, b = result["recoil"]["pct"]
+        parts.append(f"{a} - {b}% recoil")
+    if result.get("drain"):
+        a, b = result["drain"]["pct"]
+        parts.append(f"{a} - {b}% recovered")
+    return f" ({'; '.join(parts)})" if parts else ""

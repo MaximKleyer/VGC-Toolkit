@@ -635,7 +635,7 @@ input[type='range'] { accent-color: var(--accent); padding: 0; background: trans
 .movelist-row.on { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
 .sel-result { display: flex; flex-direction: column; gap: 10px; }
 
-.calc3 { display: grid; grid-template-columns: 1fr 300px 1fr; gap: 16px; align-items: start; }
+.calc3 { display: grid; grid-template-columns: minmax(0, 1fr) 350px minmax(0, 1fr); gap: 16px; align-items: start; }
 .side-panel { gap: 10px; }
 .field-panel { gap: 12px; align-items: center; }
 .field-panel .segmented { width: 100%; display: flex; }
@@ -1302,3 +1302,49 @@ input.hp-bar::-moz-range-thumb {
 
 /* Long regulation labels (predicted tags) must not push the header onto two lines. */
 .reg-badge select { max-width: 190px; text-overflow: ellipsis; }
+
+/* ---- Damage Calc: Nimbasa-style field buttons, side colours, SP meter ---- */
+:root { --side1: #4f9dff; --side2: #ff8a3d; }
+:root[data-theme="light"] { --side1: #1f6fe0; --side2: #d9601a; }
+.field-panel { align-items: stretch; gap: 8px; }
+.fbtn-seg { display: flex; justify-content: center; }
+.fbtn-seg .fbtn { border-radius: 0; margin-left: -1px; }
+.fbtn-seg .fbtn:first-child { border-radius: 999px 0 0 999px; margin-left: 0; }
+.fbtn-seg .fbtn:last-child { border-radius: 0 999px 999px 0; }
+.fbtn-row { display: flex; gap: 4px; }
+.fbtn-row > .fbtn + .fbtn, .fbtn-row > .fbtn:has(+ .fbtn) { flex: 1 1 auto; padding: 4px 5px; }
+.fbtn-row.center { justify-content: center; flex-wrap: wrap; }
+.fbtn {
+  flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis;
+  padding: 4px 6px; font-size: 11px; line-height: 1.3; border-radius: 999px;
+  background: var(--panel-2); border: 1px solid var(--border); color: var(--text); white-space: nowrap;
+}
+.fbtn-row.center .fbtn, .fbtn-seg .fbtn { flex: 0 1 auto; }
+.fbtn.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+.fbtn.fbtn-s1.on { background: var(--side1); border-color: var(--side1); color: #fff; }
+.fbtn.fbtn-s2.on { background: var(--side2); border-color: var(--side2); color: #fff; }
+.fbtn-s1:hover:not(:disabled) { border-color: var(--side1); }
+.fbtn-s2:hover:not(:disabled) { border-color: var(--side2); }
+.field-rule { width: 100%; border: none; border-top: 1px solid var(--border); margin: 4px 0; }
+.field-sides { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.field-side { display: flex; flex-direction: column; gap: 4px; padding: 5px; border-radius: 10px; min-width: 0; }
+.field-side-1 { background: color-mix(in srgb, var(--side1) 7%, transparent); }
+.field-side-2 { background: color-mix(in srgb, var(--side2) 7%, transparent); }
+.field-side-head {
+  font-size: 10px; letter-spacing: 1px; text-transform: uppercase; font-weight: 700; text-align: center;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-bottom: 2px;
+}
+.field-side-1 .field-side-head { color: var(--side1); }
+.field-side-2 .field-side-head { color: var(--side2); }
+.side-panel.side-1 { border-top: 3px solid var(--side1); }
+.side-panel.side-2 { border-top: 3px solid var(--side2); }
+.side-panel.side-1 > .panel-title::before { background: var(--side1); box-shadow: 0 0 0 3px color-mix(in srgb, var(--side1) 25%, transparent); }
+.side-panel.side-2 > .panel-title::before { background: var(--side2); box-shadow: 0 0 0 3px color-mix(in srgb, var(--side2) 25%, transparent); }
+.side-active { display: flex; flex-wrap: wrap; gap: 4px; }
+.side-chip { font-size: 11px; padding: 2px 8px; border-radius: 999px; color: #fff; font-weight: 600; }
+.side-1 .side-chip { background: var(--side1); }
+.side-2 .side-chip { background: var(--side2); }
+.movelist-pct .recoil { color: var(--danger, #f85149); font-size: 11px; }
+.movelist-pct .drain { color: var(--ok, #3fb950); font-size: 11px; }
+.sp-meter { height: 6px; border-radius: 3px; background: var(--panel-2); overflow: hidden; pointer-events: none; }
+.sp-meter > span { display: block; height: 100%; background: var(--accent); transition: width 0.15s; }

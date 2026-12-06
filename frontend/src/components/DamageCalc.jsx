@@ -3,7 +3,7 @@ import { DataCtx } from '../App.jsx';
 import { post, combatant, emptySlot, SETS_KEY, loadSets } from '../api.js';
 import {
   MoveSelect, PokemonPicker, Sprite, StatPointsEditor, TypeChip, AbilityNote, abilityTitle,
-  useFullMon, useLearnset, Toggle, HpBarFull, ItemPicker, CategoryIcon, MoveTags, FieldEffects
+  useFullMon, useLearnset, HpBarFull, ItemPicker, CategoryIcon, MoveTags, FieldEffects
 } from './shared.jsx';
 
 const emptySide = () => ({ ...emptySlot(), hpPct: 100 });
@@ -17,7 +17,28 @@ const TERRAIN_LABELS = { electric: 'Electric Terrain', grassy: 'Grassy Terrain',
 const SIDE_FIELD = () => ({
   protect: false, helpingHand: false, reflect: false,
   lightScreen: false, auroraVeil: false, friendGuard: false, crit: false,
+  singleTarget: false, battery: false, powerSpot: false, steelySpirit: false,
+  charge: false, flashFire: false,
 });
+// Per-side field buttons. 'def' ones protect the side they're on (they change the
+// damage that side takes); 'atk' ones boost that side's own attacks. Rows of two
+// sit side by side, like the Nimbasa calc.
+const SIDE_ROWS = [
+  [['protect', 'Protect', 'def', 'Protected: only Piercing Drill gets through (at 1/4)']],
+  [['helpingHand', 'Helping Hand', 'atk', 'Ally used Helping Hand: x1.5 power']],
+  [['auroraVeil', 'Aurora Veil', 'def', 'Physical and special damage taken x2/3 in doubles (x1/2 singles)']],
+  [['reflect', 'Reflect', 'def', 'Physical damage taken x2/3 in doubles (x1/2 singles)'],
+   ['lightScreen', 'Light Screen', 'def', 'Special damage taken x2/3 in doubles (x1/2 singles)']],
+  [['friendGuard', 'Friend Guard', 'def', "Ally's Friend Guard: damage taken x3/4"]],
+  [['crit', 'Critical Hit', 'atk', "This side's attacks crit: x1.5, ignores bad stat stages and screens"]],
+  [['singleTarget', 'Single Target', 'atk', 'Spread moves hit one target only: no x0.75 spread penalty']],
+  [['battery', 'Battery', 'atk', "Ally's Battery: special moves x1.3"],
+   ['powerSpot', 'Power Spot', 'atk', "Ally's Power Spot: all moves x1.3"]],
+  [['steelySpirit', 'Steely Spirit', 'atk', "Ally's Steely Spirit: Steel moves x1.5"]],
+  [['flashFire', 'Flash Fire Boost', 'atk', 'Flash Fire activated: Fire moves x1.5']],
+  [['charge', 'Charge', 'atk', 'Used Charge: next Electric move x2']],
+];
+const SIDE_LABEL = Object.fromEntries(SIDE_ROWS.flat().map(([k, label]) => [k, label]));
 
 /* ---------------- roll readout: 16 numbers, KO-coded ---------------- */
 function RollNumbers({ result }) {
@@ -46,7 +67,7 @@ function RollNumbers({ result }) {
 
 /* ---------------- side panel ---------------- */
 function SidePanel({ label, side, setSide, sets, onSaveSet, onDeleteSet, teamStrip,
-  onAbility, opponent, attackField }) {
+  onAbility, opponent, attackField, sideNo, sideField }) {
   const { mon, error: monError } = useFullMon(side.pokemonId);
   const learnset = useLearnset(side.pokemonId);
   const { alignments, metaSets, abilityInfo } = useContext(DataCtx);
@@ -146,8 +167,9 @@ function SidePanel({ label, side, setSide, sets, onSaveSet, onDeleteSet, teamStr
 
 
   return (
-    <section className="panel side-panel">
+    <section className={`panel side-panel side-${sideNo}`}>
       <h3 className="panel-title">{label}</h3>
+      <ActiveOnSide sideField={sideField} />
       {teamStrip}
       <div className="row">
         <label style={{ flex: 2 }}>
@@ -316,53 +338,75 @@ function SidePanel({ label, side, setSide, sets, onSaveSet, onDeleteSet, teamStr
 }
 
 /* ---------------- field panel ---------------- */
-function Seg({ options, value, onChange }) {
+// The effects switched on for one side, shown on that Pokémon's panel in its side colour.
+function ActiveOnSide({ sideField }) {
+  const on = Object.keys(SIDE_LABEL).filter((k) => sideField?.[k]);
+  if (!on.length) return null;
   return (
-    <div className="segmented">
-      {options.map((o) => (
-        <button key={o} className={value === o ? 'on' : ''} onClick={() => onChange(o)}>
-          {o}
-        </button>
+    <div className="side-active">
+      {on.map((k) => <span key={k} className="side-chip">{SIDE_LABEL[k]}</span>)}
+    </div>
+  );
+}
+
+function FieldBtn({ on, onClick, title, children, sideNo }) {
+  return (
+    <button type="button" className={`fbtn ${on ? 'on' : ''} ${sideNo ? `fbtn-s${sideNo}` : ''}`}
+      aria-pressed={!!on} title={title} onClick={onClick}>
+      {children}
+    </button>
+  );
+}
+
+function SideColumn({ side, setSide, sideNo, name }) {
+  const who = name || `Pokémon ${sideNo}`;
+  return (
+    <div className={`field-side field-side-${sideNo}`}>
+      <div className="field-side-head">{sideNo === 1 ? '◀ ' : ''}{who}{sideNo === 2 ? ' ▶' : ''}</div>
+      {SIDE_ROWS.map((row) => (
+        <div key={row[0][0]} className="fbtn-row">
+          {row.map(([k, label, kind, tip]) => (
+            <FieldBtn key={k} on={side[k]} sideNo={sideNo}
+              title={`${who}'s side: ${tip}${kind === 'def' ? ' (affects damage it takes)' : ' (affects damage it deals)'}`}
+              onClick={() => setSide((s) => ({ ...s, [k]: !s[k] }))}>
+              {label}
+            </FieldBtn>
+          ))}
+        </div>
       ))}
     </div>
   );
 }
 
-function SideToggles({ side, setSide, title }) {
-  return (
-    <div className="side-toggles">
-      <div className="dim small">{title}</div>
-      {[['protect', 'Protect'], ['helpingHand', 'Helping Hand'], ['crit', 'Crits'],
-        ['reflect', 'Reflect'], ['lightScreen', 'Light Screen'],
-        ['auroraVeil', 'Aurora Veil'], ['friendGuard', 'Friend Guard']].map(([k, label]) => (
-        <Toggle key={k} small checked={side[k]} label={label}
-          onChange={() => setSide({ ...side, [k]: !side[k] })} />
+function FieldPanel({ field, setField, left, setLeft, right, setRight, names }) {
+  const seg = (key, opts) => (
+    <div className="fbtn-seg" role="group">
+      {opts.map(([v, label]) => (
+        <FieldBtn key={v} on={field[key] === v} onClick={() => setField((f) => ({ ...f, [key]: v }))}>
+          {label}
+        </FieldBtn>
       ))}
     </div>
   );
-}
-
-function FieldPanel({ field, setField, left, setLeft, right, setRight }) {
   return (
     <section className="panel field-panel">
       <h3 className="panel-title">Field</h3>
-      <Seg options={['Singles', 'Doubles']} value={field.mode}
-        onChange={(mode) => setField({ ...field, mode })} />
-      <Seg options={['none', 'sun', 'rain', 'sand', 'snow']} value={field.weather}
-        onChange={(weather) => setField({ ...field, weather })} />
-      <Seg options={['none', 'electric', 'grassy', 'misty', 'psychic']} value={field.terrain}
-        onChange={(terrain) => setField({ ...field, terrain })} />
-      <FieldEffects kind="weather" k={field.weather} className="small dim" />
-      <FieldEffects kind="terrain" k={field.terrain} className="small dim" />
-      <div className="row toggles" style={{ justifyContent: 'center' }}>
-        {[['gravity', 'Gravity'], ['fairyAura', 'Fairy Aura'], ['darkAura', 'Dark Aura']].map(([k, label]) => (
-          <Toggle key={k} checked={field[k]} label={label}
-            onChange={() => setField({ ...field, [k]: !field[k] })} />
+      {seg('mode', [['Singles', 'Singles'], ['Doubles', 'Doubles']])}
+      {seg('terrain', [['none', 'None'], ['electric', 'Electric'], ['grassy', 'Grassy'], ['misty', 'Misty'], ['psychic', 'Psychic']])}
+      {seg('weather', [['none', 'None'], ['sun', 'Sun'], ['rain', 'Rain'], ['sand', 'Sand'], ['snow', 'Snow']])}
+      <div className="fbtn-row center">
+        {[['fairyAura', 'Fairy Aura', 'Fairy moves x1.33'], ['darkAura', 'Dark Aura', 'Dark moves x1.33'],
+          ['gravity', 'Gravity', 'Grounds everyone: Ground moves hit Flying types and Levitate']].map(([k, label, tip]) => (
+          <FieldBtn key={k} on={field[k]} title={`Both sides: ${tip}`}
+            onClick={() => setField((f) => ({ ...f, [k]: !f[k] }))}>{label}</FieldBtn>
         ))}
       </div>
-      <div className="side-toggle-grid">
-        <SideToggles side={left} setSide={setLeft} title="POKÉMON 1 SIDE" />
-        <SideToggles side={right} setSide={setRight} title="POKÉMON 2 SIDE" />
+      <FieldEffects kind="weather" k={field.weather} className="small dim" />
+      <FieldEffects kind="terrain" k={field.terrain} className="small dim" />
+      <hr className="field-rule" />
+      <div className="field-sides">
+        <SideColumn side={left} setSide={setLeft} sideNo={1} name={names[0]} />
+        <SideColumn side={right} setSide={setRight} sideNo={2} name={names[1]} />
       </div>
     </section>
   );
@@ -452,9 +496,19 @@ function MoveList({ sideKey, side, title, results, selected, setSelected }) {
               <CategoryIcon category={moveDb?.[m]?.category} /> {m}
               <MoveTags m={moveDb?.[m]} compact showCategory={false} showAccuracy />
             </span>
-            <span className="mono">
+            <span className="mono movelist-pct">
               {r ? (r.category === 'Status' ? '—'
                 : `${r.pct_range[0]} – ${r.pct_range[1]}%`) : '…'}
+              {r?.recoil && (
+                <span className="recoil" title="HP the attacker loses (recoil, Steel Beam, Life Orb)">
+                  {' '}({r.recoil.pct[0]} – {r.recoil.pct[1]}% recoil)
+                </span>
+              )}
+              {r?.drain && (
+                <span className="drain" title="HP the attacker recovers">
+                  {' '}(+{r.drain.pct[0]} – {r.drain.pct[1]}%)
+                </span>
+              )}
             </span>
           </button>
         );
@@ -506,6 +560,9 @@ export default function DamageCalc({ team, preset, onPresetConsumed }) {
     is_doubles: field.mode === 'Doubles',
     gravity: field.gravity, fairy_aura: field.fairyAura, dark_aura: field.darkAura,
     is_crit: atkSide.crit, helping_hand: atkSide.helpingHand,
+    is_spread: atkSide.singleTarget ? false : null,
+    battery: atkSide.battery, power_spot: atkSide.powerSpot, steely_spirit: atkSide.steelySpirit,
+    charge: atkSide.charge, flash_fire: atkSide.flashFire,
     reflect: defSide.reflect, light_screen: defSide.lightScreen,
     aurora_veil: defSide.auroraVeil, friend_guard: defSide.friendGuard,
     defender_protected: defSide.protect,
@@ -622,7 +679,8 @@ export default function DamageCalc({ team, preset, onPresetConsumed }) {
       <div className="calc3">
         <SidePanel label="Pokémon 1" side={p1} setSide={setP1} sets={sets}
           onSaveSet={saveSet} onDeleteSet={deleteSet} teamStrip={teamStrip}
-          onAbility={onAbility} opponent={p2} attackField={buildField(s1, s2)} />
+          onAbility={onAbility} opponent={p2} attackField={buildField(s1, s2)}
+          sideNo={1} sideField={s1} />
         <div className="calc-middle">
           {fieldNote && (
             <div className="field-note" role="status" aria-live="polite">
@@ -630,12 +688,14 @@ export default function DamageCalc({ team, preset, onPresetConsumed }) {
             </div>
           )}
           <FieldPanel field={field} setField={setField}
-            left={s1} setLeft={setS1} right={s2} setRight={setS2} />
+            left={s1} setLeft={setS1} right={s2} setRight={setS2}
+            names={[p1.displayName, p2.displayName]} />
           <CustomSets sets={sets} onSave={saveSet} onDelete={deleteSet} />
         </div>
         <SidePanel label="Pokémon 2" side={p2} setSide={setP2} sets={sets}
           onSaveSet={saveSet} onDeleteSet={deleteSet} teamStrip={oppStrip}
-          onAbility={onAbility} opponent={p1} attackField={buildField(s2, s1)} />
+          onAbility={onAbility} opponent={p1} attackField={buildField(s2, s1)}
+          sideNo={2} sideField={s2} />
       </div>
     </div>
   );

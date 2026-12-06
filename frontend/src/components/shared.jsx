@@ -839,11 +839,10 @@ export function StatPointsEditor({ baseStats, spread, alignment, onChange,
             {LABELS[k]}
           </span>
           <span className="mono dim stat-base">{baseStats[k]}</span>
-          <input
-            type="range" min="0" max={MAX_SP_STAT}
-            value={spread[k]}
-            onChange={(e) => set(k, e.target.value)}
-          />
+          {/* Display-only meter: SP is typed in the box, so Tab moves box to box. */}
+          <div className="sp-meter" aria-hidden="true">
+            <span style={{ width: `${(spread[k] / MAX_SP_STAT) * 100}%` }} />
+          </div>
           <input
             type="number" min="0" max={MAX_SP_STAT}
             className="mono stat-num"
@@ -853,6 +852,7 @@ export function StatPointsEditor({ baseStats, spread, alignment, onChange,
           {calcMode && (
             STAGE_STATS.has(k) ? (
               <select className="stat-stage mono" value={stages?.[k] || 0}
+                tabIndex={-1} title="Stat stage (click to change; Tab skips it so it moves between SP boxes)"
                 onChange={(e) => onStage(k, Number(e.target.value))}>
                 {STAGES.map((s) => (
                   <option key={s} value={s}>{s > 0 ? `+${s}` : s}</option>
