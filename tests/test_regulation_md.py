@@ -209,3 +209,26 @@ def test_transistor_and_dragons_maw_boost_their_type():
         return calculate(atk, Combatant("incineroar"), move)["damage_range"][1]
     assert hit("regieleki", "Transistor", "Thunderbolt") > hit("regieleki", "Levitate", "Thunderbolt") * 1.25
     assert hit("regidrago", "Dragon's Maw", "Dragon Pulse") > hit("regidrago", "Levitate", "Dragon Pulse") * 1.45
+
+
+def test_hp_scaling_moves_follow_the_users_hp():
+    """Eruption / Water Spout / Dragon Energy: 150 x current HP / max HP (min 1)."""
+    from vgc_toolkit.core.damage import Combatant, calculate, user_hp_base_power
+    assert user_hp_base_power("Dragon Energy", 275, 1.0)[0] == 150
+    assert user_hp_base_power("Dragon Energy", 275, 0.5)[0] == 74      # 137/275
+    assert user_hp_base_power("Eruption", 200, 0.01)[0] == 1
+    assert [user_hp_base_power("Reversal", 100, f)[0] for f in (1.0, 0.5, 0.3, 0.2, 0.1, 0.04)] == \
+        [20, 40, 80, 100, 150, 200]
+    target = Combatant("incineroar")
+    full = calculate(Combatant("regidrago"), target, "Dragon Energy")
+    half = calculate(Combatant("regidrago", current_hp_fraction=0.5), target, "Dragon Energy")
+    low = calculate(Combatant("regidrago", current_hp_fraction=0.1), target, "Dragon Energy")
+    assert full["base_power"] == 150 and not any("variable base power" in n for n in full["notes"])
+    assert half["base_power"] < 76 and any("BP at" in n for n in half["notes"])
+    assert max(low["rolls"]) < max(half["rolls"]) < max(full["rolls"])
+    for mon, move in (("heatran", "Eruption"), ("blastoise", "Water Spout")):
+        hurt = calculate(Combatant(mon, current_hp_fraction=0.25), target, move)
+        assert hurt["base_power"] in (36, 37), (move, hurt["base_power"])
+    # an explicit override still wins
+    assert calculate(Combatant("regidrago", current_hp_fraction=0.5), target, "Dragon Energy",
+                     bp_override=150)["base_power"] == 150

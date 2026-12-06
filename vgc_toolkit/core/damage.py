@@ -158,10 +158,27 @@ USES_DEFENDER_ATK = {"Foul Play"}
 IGNORES_DEF_STAGES = {"Sacred Sword", "Darkest Lariat", "Chip Away"}
 
 VARIABLE_BP_MOVES = {
-    "Gyro Ball", "Electro Ball", "Stored Power", "Power Trip", "Reversal", "Flail",
-    "Eruption", "Water Spout", "Dragon Energy", "Hard Press", "Crush Grip",
-    "Last Respects", "Rage Fist",
+    "Gyro Ball", "Electro Ball", "Stored Power", "Power Trip",
+    "Hard Press", "Crush Grip", "Last Respects", "Rage Fist",
 }
+# Base power from the user's own remaining HP (Combatant.current_hp_fraction).
+# Eruption, Water Spout and Dragon Energy: 150 x current HP / max HP, at least 1.
+# Reversal and Flail climb as HP falls.
+USER_HP_SCALING_MOVES = {"Eruption", "Water Spout", "Dragon Energy"}
+USER_LOW_HP_MOVES = {"Reversal", "Flail"}
+USER_HP_MOVES = USER_HP_SCALING_MOVES | USER_LOW_HP_MOVES
+
+
+def user_hp_base_power(move_name: str, max_hp: int, hp_fraction: float) -> tuple[int, str]:
+    """Base power of a move that reads the user's HP -> (power, note)."""
+    cur = max(1, math.floor(max_hp * hp_fraction))
+    if move_name in USER_HP_SCALING_MOVES:
+        bp = max(1, math.floor(150 * cur / max_hp))
+    else:
+        ratio = math.floor(48 * cur / max_hp)
+        bp = next(p for limit, p in ((2, 200), (5, 150), (10, 100), (17, 80), (33, 40), (49, 20))
+                  if ratio < limit)
+    return bp, f"{move_name}: {bp} BP at {cur}/{max_hp} HP"
 
 # Weight-based base power (Gen 9 rules, which Champions keeps). Low Kick and
 # Grass Knot scale with the target's weight; Heavy Slam and Heat Crash with the
@@ -360,6 +377,10 @@ def calculate(attacker: Combatant, defender: Combatant, move_name: str,
         notes.append(why)
         if weight_bp is not None:
             bp = weight_bp
+    if move_name in USER_HP_MOVES and bp_override is None:
+        bp, why = user_hp_base_power(move_name, atk_stats["hp"], attacker.current_hp_fraction)
+        if bp != move["base_power"]:
+            notes.append(why)
     if move_name in VARIABLE_BP_MOVES and bp_override is None:
         notes.append(f"{move_name} has variable base power; pass bp_override "
                      f"for accuracy (using listed {bp})")
