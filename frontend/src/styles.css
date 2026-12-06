@@ -299,7 +299,8 @@ button.big { padding: 12px; font-size: 15px; }
   cursor: pointer;
   font-size: 13px;
 }
-.picker-list li:hover { background: var(--panel); }
+.picker-list li:hover, .picker-list li.hl { background: var(--panel); }
+.picker-list li.hl { box-shadow: inset 2px 0 0 var(--accent); }
 .picker-list .mono { font-size: 11px; }
 
 .type-chip {
@@ -844,7 +845,22 @@ input[type='range']:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px 
 .slot-move-acc { margin-left: auto; font-size: 10px; opacity: .7; }
 .battle-move-name { display: inline-flex; align-items: center; gap: 5px; }
 .battle-move .move-tags { margin: 0 4px; }
-.move-select-pop li:hover, .move-select-pop li.active { background: var(--hover); }
+.move-select-pop li.ms-clear:hover, .move-select-pop li.hl { background: var(--hover); }
+.move-select-pop li.hl { box-shadow: inset 2px 0 0 var(--accent); }
+.move-select-pop li.active .ms-name { color: var(--accent); font-weight: 600; }
+.move-select-btn:focus-visible, .ability-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+/* ---- item picker (reuses the move-select shell) ---- */
+.item-icon { display: inline-flex; flex: none; align-items: center; justify-content: center; background-repeat: no-repeat; }
+.item-icon img { image-rendering: pixelated; display: block; }
+.item-select .move-select-btn { color: var(--text); font-size: 13px; padding: 5px 10px; min-height: 35px; }
+.item-select .is-cur { display: inline-flex; align-items: center; gap: 7px; min-width: 0; }
+.item-select .is-cur .ms-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.item-select .is-caret { font-size: 10px; }
+.item-select .move-select-pop { min-width: min(400px, 92vw); color: var(--text); }
+.item-select .move-select-pop li.is-row { grid-template-columns: 24px max-content minmax(0, 1fr); gap: 8px; padding: 3px 9px; font-size: 13px; }
+.item-select .is-effect { font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.item-select .move-select-pop li.is-group { display: block; cursor: default; padding: 7px 9px 3px;
+  font-size: 9.5px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
 .move-select-pop li.ms-clear, .move-select-pop li.dim {
   display: block; color: var(--muted);
 }

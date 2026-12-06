@@ -1,4 +1,5 @@
 import React, { useContext, useEffect, useMemo, useRef, useState } from 'react';
+import ITEM_SPRITES from '../itemSprites.json';
 import { DataCtx } from '../App.jsx';
 import { get } from '../api.js';
 
@@ -154,11 +155,24 @@ export function MoveTags({ m, compact = false, showCategory = true, showAccuracy
   );
 }
 
+// ---- keyboard navigation shared by the searchable pickers ----
+// Rows a key moves the highlight by (0 = not a navigation key).
+const listStep = (key) => ({ ArrowDown: 1, ArrowUp: -1, PageDown: 8, PageUp: -8 }[key] || 0);
+
+// Keep the highlighted row of an open list scrolled into view.
+function useKeepVisible(listRef, open, index, query) {
+  useEffect(() => {
+    if (open) listRef.current?.querySelector('li.hl')?.scrollIntoView({ block: 'nearest' });
+  }, [listRef, open, index, query]);
+}
+
 export function PokemonPicker({ value, onPick, placeholder = 'Search Pokémon…' }) {
   const { pokemon } = useContext(DataCtx);
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
+  const [hi, setHi] = useState(0);          // keyboard-highlighted row
   const boxRef = useRef(null);
+  const listRef = useRef(null);
 
   const selected = pokemon.find((p) => p.id === value);
   const results = useMemo(() => {
@@ -175,13 +189,31 @@ export function PokemonPicker({ value, onPick, placeholder = 'Search Pokémon…
     return () => document.removeEventListener('mousedown', close);
   }, []);
 
+  const at = Math.min(hi, results.length - 1);
+  useKeepVisible(listRef, open, at, query);
+  const pick = (p) => { onPick(p); setOpen(false); setQuery(''); };
+  // Arrows move the highlight, Enter picks it, Escape closes; Tab moves on.
+  const onKey = (e) => {
+    if (!open) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); setQuery(''); setHi(0); setOpen(true); }
+      return;
+    }
+    const step = listStep(e.key);
+    if (step) { e.preventDefault(); setHi(Math.max(0, Math.min(results.length - 1, at + step))); }
+    else if (e.key === 'Enter') { e.preventDefault(); if (results[at]) pick(results[at]); }
+    else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); setOpen(false); }
+  };
+
   return (
     <div className="picker" ref={boxRef}>
       <input
         value={open ? query : selected ? selected.name : ''}
         placeholder={placeholder}
-        onFocus={() => { setOpen(true); setQuery(''); }}
-        onChange={(e) => setQuery(e.target.value)}
+        role="combobox" aria-expanded={open} aria-autocomplete="list"
+        onFocus={() => { setOpen(true); setQuery(''); setHi(0); }}
+        onBlur={() => setOpen(false)}
+        onChange={(e) => { setQuery(e.target.value); setHi(0); setOpen(true); }}
+        onKeyDown={onKey}
       />
       {selected && !open && (
         <span className="picker-types">
@@ -189,10 +221,12 @@ export function PokemonPicker({ value, onPick, placeholder = 'Search Pokémon…
         </span>
       )}
       {open && (
-        <ul className="picker-list">
-          {results.map((p) => (
-            <li key={p.id}
-                onMouseDown={(e) => { e.preventDefault(); onPick(p); setOpen(false); }}>
+        <ul className="picker-list" ref={listRef} role="listbox">
+          {results.map((p, i) => (
+            <li key={p.id} role="option" aria-selected={i === at}
+                className={i === at ? 'hl' : ''}
+                onMouseMove={() => i !== at && setHi(i)}
+                onMouseDown={(e) => { e.preventDefault(); pick(p); }}>
               <span>
                 {p.name}
                 {p.abilities_provisional && (
@@ -311,10 +345,13 @@ export function AbilityNote({ name }) {
   );
 }
 
-export function MoveSelect({ moves, value, onChange, placeholder = '— move —' }) {
+export function MoveSelect({ moves, value, onChange, placeholder = '— move —', autoFocus = false }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
+  const [hi, setHi] = useState(0);          // keyboard-highlighted row
   const boxRef = useRef(null);
+  const btnRef = useRef(null);
+  const listRef = useRef(null);
   const selected = moves.find((m) => m.name === value);
   // Grouped by type (alphabetical), then by move name within each type.
   const shown = (query
@@ -323,15 +360,40 @@ export function MoveSelect({ moves, value, onChange, placeholder = '— move —
   ).sort((a, b) => String(a.type || '').localeCompare(String(b.type || '')) || a.name.localeCompare(b.name));
 
   const close = () => { setOpen(false); setQuery(''); };
+  const at = Math.min(hi, shown.length - 1);
+  useKeepVisible(listRef, open, at, query);
+  // Opens on the current move (query is empty while closed, so `shown` is the
+  // whole list); typing a letter on the closed button opens already filtered.
+  const openWith = (q = '') => {
+    setQuery(q);
+    setHi(q ? 0 : Math.max(0, shown.findIndex((m) => m.name === value)));
+    setOpen(true);
+  };
+  // Focus goes back to the button so Tab carries on to the next field.
+  const pick = (name) => { onChange(name); btnRef.current?.focus(); close(); };
+  const onBtnKey = (e) => {
+    if (open || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); openWith(); }
+    else if ((e.key === 'Backspace' || e.key === 'Delete') && value) { e.preventDefault(); onChange(''); }
+    else if (e.key.length === 1 && e.key !== ' ') { e.preventDefault(); openWith(e.key); }
+  };
+  const onInputKey = (e) => {
+    const step = listStep(e.key);
+    if (step) { e.preventDefault(); setHi(Math.max(0, Math.min(shown.length - 1, at + step))); }
+    else if (e.key === 'Enter') { e.preventDefault(); if (shown[at]) pick(shown[at].name); }
+    else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); btnRef.current?.focus(); close(); }
+  };
 
   return (
     <div className="move-select" ref={boxRef} tabIndex={-1}
       onBlur={(e) => {
         if (!boxRef.current.contains(e.relatedTarget)) close();
       }}>
-      <button type="button" className="move-select-btn"
+      <button type="button" className="move-select-btn" ref={btnRef} autoFocus={autoFocus}
+        aria-haspopup="listbox" aria-expanded={open}
         title={selected ? `${selected.name}: ${selected.short_desc || selected.category}` : undefined}
-        onClick={() => (open ? close() : setOpen(true))}>
+        onKeyDown={onBtnKey}
+        onClick={() => (open ? close() : openWith())}>
         {selected ? (
           <>
             <span className="ms-name">{selected.name}</span>
@@ -349,24 +411,27 @@ export function MoveSelect({ moves, value, onChange, placeholder = '— move —
       </button>
       {open && (
         <div className="move-select-pop">
-          <input autoFocus placeholder="Filter moves…" value={query}
-            onChange={(e) => setQuery(e.target.value)} />
+          <input autoFocus placeholder="Filter moves…  ↑↓ to move, Enter to pick" value={query}
+            onChange={(e) => { setQuery(e.target.value); setHi(0); }}
+            onKeyDown={onInputKey} />
           <div className="ms-head dim">
             <span>Move</span><span>Type</span><span title="Physical / Special / Status">Cat</span>
             <span title="Spread, priority, contact, sound, pulse, ball, punch, bite, slicing, wind, dance, powder, charge, recharge — hover a glyph">Flags</span>
             <span title="base power">BP</span><span title="accuracy">Acc</span>
           </div>
-          <ul>
+          <ul ref={listRef} role="listbox">
             {value && (
               <li className="ms-clear" onMouseDown={(e) => {
-                e.preventDefault(); onChange(''); close();
+                e.preventDefault(); pick('');
               }}>× clear move</li>
             )}
-            {shown.map((m) => (
+            {shown.map((m, i) => (
               <li key={m.name} title={m.short_desc || m.category}
-                className={m.name === value ? 'active' : ''}
+                role="option" aria-selected={i === at}
+                className={`${m.name === value ? 'active' : ''} ${i === at ? 'hl' : ''}`}
+                onMouseMove={() => i !== at && setHi(i)}
                 onMouseDown={(e) => {
-                  e.preventDefault(); onChange(m.name); close();
+                  e.preventDefault(); pick(m.name);
                 }}>
                 <span className="ms-name">{m.name}</span>
                 <TypeChip t={m.type} />
@@ -420,6 +485,130 @@ export function megaSwitchTarget(slot, mon, items, roster) {
 // Switch a slot to another form of the same species, keeping spread, alignment,
 // moves, item and nickname. The ability follows the form: kept if the new form
 // has it, otherwise the form's first ability (blank for an unannounced one).
+// ---- item picker: icon + name, searchable, keyboard-driven like MoveSelect ----
+// Icons come from Showdown's item sprite sheet (24px cells, 16 per row; indexes in
+// itemSprites.json, built by scripts/dump_item_sprites.mjs). An item the sheet
+// index lacks falls back to the per-item file; the box keeps its size either
+// way, so names stay aligned.
+const ITEM_SHEET = 'https://play.pokemonshowdown.com/sprites/itemicons-sheet.png';
+const itemIconUrl = (name) => `https://play.pokemonshowdown.com/sprites/itemicons/${String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}.png`;
+
+export function ItemIcon({ name, size = 24 }) {
+  const num = name ? ITEM_SPRITES[name] : undefined;
+  const k = size / 24;
+  const style = { width: size, height: size };
+  if (num != null) Object.assign(style, {
+    backgroundImage: `url(${ITEM_SHEET})`,
+    backgroundSize: `${384 * k}px auto`,
+    backgroundPosition: `${-(num % 16) * 24 * k}px ${-Math.floor(num / 16) * 24 * k}px`,
+  });
+  return (
+    <span className="item-icon" style={style}>
+      {name && num == null && <img key={name} src={itemIconUrl(name)} alt="" width={size} height={size} loading="lazy"
+        onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} />}
+    </span>
+  );
+}
+
+const itemBlurb = (i) => String(i.effect || '').replace(/^An item to be held by a Pok.mon\.\s*/, '');
+
+// `mon` limits the Mega Stones to the ones this species can hold; `allStones`
+// lists every stone (panels where the Pokemon is not tied to a form).
+export function ItemPicker({ value, onChange, mon, allStones = false, placeholder = 'None' }) {
+  const { items } = useContext(DataCtx);
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState('');
+  const [hi, setHi] = useState(0);
+  const boxRef = useRef(null);
+  const btnRef = useRef(null);
+  const listRef = useRef(null);
+
+  const groups = useMemo(() => {
+    const byName = (a, b) => a.name.localeCompare(b.name);
+    const stones = allStones ? items.filter((i) => i.category === 'mega_stone') : stonesFor(mon, items);
+    return [['Mega Stone', [...stones].sort(byName)],
+      ['Held items', items.filter((i) => i.category === 'held').sort(byName)],
+      ['Berries', items.filter((i) => i.category === 'berry').sort(byName)]];
+  }, [items, mon, allStones]);
+
+  // Flat option list the highlight walks: "None" first (unless filtering), then each group.
+  const q = query.trim().toLowerCase();
+  const opts = q ? [] : [{ none: true }];
+  for (const [group, list] of groups)
+    for (const item of list)
+      if (!q || item.name.toLowerCase().includes(q)) opts.push({ item, group });
+
+  const selected = items.find((i) => i.name === value);
+  const close = () => { setOpen(false); setQuery(''); };
+  const at = Math.min(hi, opts.length - 1);
+  useKeepVisible(listRef, open, at, query);
+  const openWith = (text = '') => {
+    setQuery(text);
+    setHi(text ? 0 : Math.max(0, opts.findIndex((o) => o.item && o.item.name === value)));
+    setOpen(true);
+  };
+  const pick = (name) => { onChange(name); btnRef.current?.focus(); close(); };
+  const onBtnKey = (e) => {
+    if (open || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); openWith(); }
+    else if ((e.key === 'Backspace' || e.key === 'Delete') && value) { e.preventDefault(); onChange(''); }
+    else if (e.key.length === 1 && e.key !== ' ') { e.preventDefault(); openWith(e.key); }
+  };
+  const onInputKey = (e) => {
+    const step = listStep(e.key);
+    if (step) { e.preventDefault(); setHi(Math.max(0, Math.min(opts.length - 1, at + step))); }
+    else if (e.key === 'Enter') { e.preventDefault(); if (opts[at]) pick(opts[at].none ? '' : opts[at].item.name); }
+    else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); btnRef.current?.focus(); close(); }
+  };
+
+  return (
+    // preventDefault on click: inside a <label> a click on a row would otherwise
+    // be forwarded to the button and reopen the list.
+    <div className="move-select item-select" ref={boxRef} tabIndex={-1}
+      onClick={(e) => e.preventDefault()}
+      onBlur={(e) => { if (!boxRef.current.contains(e.relatedTarget)) close(); }}>
+      <button type="button" className="move-select-btn" ref={btnRef}
+        aria-haspopup="listbox" aria-expanded={open}
+        title={selected ? `${selected.name}: ${itemBlurb(selected)}` : undefined}
+        onKeyDown={onBtnKey}
+        onClick={() => (open ? close() : openWith())}>
+        {value ? (
+          <span className="is-cur"><ItemIcon name={value} /><span className="ms-name">{selected ? itemLabel(selected) : value}</span></span>
+        ) : (
+          <span className="is-cur dim"><ItemIcon /><span className="ms-name">{placeholder}</span></span>
+        )}
+        <span className="is-caret dim">▾</span>
+      </button>
+      {open && (
+        <div className="move-select-pop">
+          <input autoFocus placeholder="Filter items…  ↑↓ to move, Enter to pick" value={query}
+            onChange={(e) => { setQuery(e.target.value); setHi(0); }}
+            onKeyDown={onInputKey} />
+          <ul ref={listRef} role="listbox">
+            {opts.map((o, i) => (
+              <React.Fragment key={o.none ? '(none)' : o.item.id}>
+                {!o.none && (i === 0 || opts[i - 1].group !== o.group) && (
+                  <li className="is-group" role="presentation" onMouseDown={(e) => e.preventDefault()}>{o.group}</li>
+                )}
+                <li role="option" aria-selected={i === at}
+                  title={o.none ? 'No held item' : `${o.item.name}: ${itemBlurb(o.item)}`}
+                  className={`is-row ${(o.none ? !value : o.item.name === value) ? 'active' : ''} ${i === at ? 'hl' : ''}`}
+                  onMouseMove={() => i !== at && setHi(i)}
+                  onMouseDown={(e) => { e.preventDefault(); pick(o.none ? '' : o.item.name); }}>
+                  <ItemIcon name={o.none ? '' : o.item.name} />
+                  <span className="ms-name">{o.none ? 'None' : itemLabel(o.item)}</span>
+                  <span className="is-effect dim">{o.none ? '' : itemBlurb(o.item)}</span>
+                </li>
+              </React.Fragment>
+            ))}
+            {!opts.length && <li className="dim">no matches</li>}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export async function switchForm(slot, targetId) {
   const full = await get(`/pokemon/${targetId}`);
   const abilities = full.abilities || [];
@@ -429,15 +618,9 @@ export async function switchForm(slot, targetId) {
 }
 
 export function CombatantPanel({ slot, onChange, title, withBattleState = false }) {
-  const { alignments, items, abilityInfo } = useContext(DataCtx);
+  const { alignments, abilityInfo } = useContext(DataCtx);
   const { mon } = useFullMon(slot.pokemonId);
   const upd = (patch) => onChange({ ...slot, ...patch });
-
-  const grouped = useMemo(() => ({
-    held: items.filter((i) => i.category === 'held'),
-    berry: items.filter((i) => i.category === 'berry'),
-    mega_stone: items.filter((i) => i.category === 'mega_stone'),
-  }), [items]);
 
   return (
     <section className="panel">
@@ -460,18 +643,7 @@ export function CombatantPanel({ slot, onChange, title, withBattleState = false 
             </label>
             <label>
               Item
-              <select value={slot.item} onChange={(e) => upd({ item: e.target.value })}>
-                <option value="">None</option>
-                <optgroup label="Held items">
-                  {grouped.held.map((i) => <option key={i.id} value={i.name}>{itemLabel(i)}</option>)}
-                </optgroup>
-                <optgroup label="Berries">
-                  {grouped.berry.map((i) => <option key={i.id} value={i.name}>{itemLabel(i)}</option>)}
-                </optgroup>
-                <optgroup label="Mega stones">
-                  {grouped.mega_stone.map((i) => <option key={i.id} value={i.name}>{itemLabel(i)}</option>)}
-                </optgroup>
-              </select>
+              <ItemPicker value={slot.item} onChange={(item) => upd({ item })} allStones />
             </label>
             <label>
               Alignment

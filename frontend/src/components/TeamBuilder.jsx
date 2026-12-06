@@ -3,7 +3,7 @@ import { DataCtx } from '../App.jsx';
 import { post, emptySlot, emptyTeam, padTeam, slotsFromImport, teamMembers } from '../api.js';
 import {
   MoveSelect, PokemonPicker, Sprite, StatPointsEditor, TypeChip, TYPE_HEX,
-  useFullMon, useLearnset, itemLabel, stonesFor, megaSwitchTarget, switchForm, CategoryIcon, accuracyLabel,
+  useFullMon, useLearnset, ItemPicker, ItemIcon, megaSwitchTarget, switchForm, CategoryIcon, accuracyLabel,
   AbilityNote, abilityTitle,
 } from './shared.jsx';
 import LiveAnalysis from './LiveAnalysis.jsx';
@@ -13,7 +13,6 @@ import SpeedTiers from './SpeedTiers.jsx';
 import AbilityOverride from './AbilityOverride.jsx';
 
 const STAT_LABEL = { atk: 'Atk', def: 'Def', spa: 'SpA', spd: 'SpD', spe: 'Spe' };
-const itemIconUrl = (name) => `https://play.pokemonshowdown.com/sprites/itemicons/${String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}.png`;
 
 function SlotCard({ index, slot, selected, onSelect, onClear }) {
   const { moves: moveDb, alignments, pokemon, abilityInfo } = useContext(DataCtx) || {};
@@ -49,7 +48,7 @@ function SlotCard({ index, slot, selected, onSelect, onClear }) {
       </div>
       <div className="slot-item small" title={item || 'no item'}>
         {item
-          ? <><img src={itemIconUrl(item)} alt="" width="18" height="18" onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} /> {item}</>
+          ? <><ItemIcon name={item} size={18} /> {item}</>
           : <span className="dim">no item</span>}
       </div>
       {slot.ability && <div className="slot-ability dim small" title={abilityTitle(abilityInfo, slot.ability)}>{slot.ability}</div>}
@@ -66,30 +65,15 @@ function SlotCard({ index, slot, selected, onSelect, onClear }) {
 }
 
 function ItemSelect({ slot, mon, upd }) {
-  const { items } = useContext(DataCtx);
   if (mon.mega_stone)
     return (
       <div className="locked-item">
+        <ItemIcon name={mon.mega_stone} />
         <span>{mon.mega_stone}</span>
         <span className="chip warn small">MEGA STONE · LOCKED</span>
       </div>
     );
-  const stones = stonesFor(mon, items);
-  const groups = {
-    ...(stones.length ? { 'Mega Stone': stones } : {}),
-    'Held items': items.filter((i) => i.category === 'held'),
-    Berries: items.filter((i) => i.category === 'berry'),
-  };
-  return (
-    <select value={slot.item} onChange={(e) => upd({ item: e.target.value })}>
-      <option value="">None</option>
-      {Object.entries(groups).map(([label, list]) => (
-        <optgroup label={label} key={label}>
-          {list.map((i) => <option key={i.id} value={i.name}>{itemLabel(i)}</option>)}
-        </optgroup>
-      ))}
-    </select>
-  );
+  return <ItemPicker value={slot.item} onChange={(item) => upd({ item })} mon={mon} />;
 }
 
 function AlignmentSelect({ slot, upd }) {
@@ -166,7 +150,9 @@ function SlotEditor({ slot, onChange, onClose, errors }) {
           <div className="editor-col">
             <h4>Moves</h4>
             {slot.moves.map((m, i) => (
-              <MoveSelect key={i} moves={learnset} value={m} onChange={(v) => setMove(i, v)} />
+              // A freshly picked Pokemon lands the keyboard on its first move.
+              <MoveSelect key={i} moves={learnset} value={m} onChange={(v) => setMove(i, v)}
+                autoFocus={i === 0 && slot.moves.every((x) => !x)} />
             ))}
             <h4>Ability</h4>
             <div className="ability-list">

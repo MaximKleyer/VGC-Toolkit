@@ -3,7 +3,7 @@ import { DataCtx } from '../App.jsx';
 import { post, combatant, emptySlot, SETS_KEY, loadSets } from '../api.js';
 import {
   MoveSelect, PokemonPicker, Sprite, StatPointsEditor, TypeChip, AbilityNote, abilityTitle,
-  useFullMon, useLearnset, Toggle, HpBarFull, itemLabel, stonesFor, CategoryIcon, MoveTags, FieldEffects
+  useFullMon, useLearnset, Toggle, HpBarFull, ItemPicker, CategoryIcon, MoveTags, FieldEffects
 } from './shared.jsx';
 
 const emptySide = () => ({ ...emptySlot(), hpPct: 100 });
@@ -49,7 +49,7 @@ function SidePanel({ label, side, setSide, sets, onSaveSet, onDeleteSet, teamStr
   onAbility, opponent, attackField }) {
   const { mon, error: monError } = useFullMon(side.pokemonId);
   const learnset = useLearnset(side.pokemonId);
-  const { alignments, items, metaSets, abilityInfo } = useContext(DataCtx);
+  const { alignments, metaSets, abilityInfo } = useContext(DataCtx);
   const metaEntries = Object.entries(metaSets?.pokemon || {});
   const [setName, setSetName] = useState('');
   const [showImport, setShowImport] = useState(false);
@@ -144,12 +144,6 @@ function SidePanel({ label, side, setSide, sets, onSaveSet, onDeleteSet, teamStr
     upd({ moves: next });
   };
 
-  const stones = stonesFor(mon, items);
-  const groupedItems = {
-    ...(stones.length ? { 'Mega Stone': stones } : {}),
-    'Held items': items.filter((i) => i.category === 'held'),
-    Berries: items.filter((i) => i.category === 'berry'),
-  };
 
   return (
     <section className="panel side-panel">
@@ -205,14 +199,7 @@ function SidePanel({ label, side, setSide, sets, onSaveSet, onDeleteSet, teamStr
               {mon.mega_stone ? (
                 <div className="locked-item small">{mon.mega_stone}</div>
               ) : (
-                <select value={side.item} onChange={(e) => upd({ item: e.target.value })}>
-                  <option value="">None</option>
-                  {Object.entries(groupedItems).map(([g, list]) => (
-                    <optgroup key={g} label={g}>
-                      {list.map((i) => <option key={i.id} value={i.name}>{itemLabel(i)}</option>)}
-                    </optgroup>
-                  ))}
-                </select>
+                <ItemPicker value={side.item} onChange={(item) => upd({ item })} mon={mon} />
               )}
             </label>
             <label>

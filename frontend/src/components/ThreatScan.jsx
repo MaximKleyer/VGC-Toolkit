@@ -3,7 +3,7 @@ import { DataCtx } from '../App.jsx';
 import { post, combatant, emptySlot, loadSets } from '../api.js';
 import {
   MoveSelect, PokemonPicker, Sprite, StatPointsEditor, TypeChip, AbilityNote, abilityTitle,
-  useFullMon, useLearnset,
+  useFullMon, useLearnset, ItemPicker,
 } from './shared.jsx';
 
 const DEF_SPEED_LABELS = {
@@ -25,7 +25,7 @@ const emptyBuild = () => ({ ...emptySlot() });
 function BuildPanel({ build, setBuild, team, title, note }) {
   const { mon } = useFullMon(build.pokemonId);
   const learnset = useLearnset(build.pokemonId);
-  const { alignments, items, abilityInfo } = useContext(DataCtx);
+  const { alignments, abilityInfo } = useContext(DataCtx);
   const sets = loadSets();
   const upd = (patch) => setBuild({ ...build, ...patch });
   const setMove = (i, name) => {
@@ -83,10 +83,7 @@ function BuildPanel({ build, setBuild, team, title, note }) {
               {mon.mega_stone ? (
                 <div className="locked-item small">{mon.mega_stone}</div>
               ) : (
-                <select value={build.item} onChange={(e) => upd({ item: e.target.value })}>
-                  <option value="">None</option>
-                  {items.map((i) => <option key={i.id} value={i.name}>{i.name}</option>)}
-                </select>
+                <ItemPicker value={build.item} onChange={(item) => upd({ item })} mon={mon} />
               )}
             </label>
             <label>
