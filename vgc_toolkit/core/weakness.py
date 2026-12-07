@@ -1,7 +1,6 @@
 """Finding a team's weaknesses.
 
-The checks follow the framework in Wolfe Glick's October 2026 Patreon video
-"Identifying Weaknesses in a Team" (Maxim's own notes and transcript live in the
+The checks follow the "Identifying Weaknesses in a Team" framework (personal notes and transcript live in the
 git-ignored notes/wolfe/ folder and are served by load_notes):
 
 * structural weaknesses: how the Pokemon fit together, whatever the opponent is

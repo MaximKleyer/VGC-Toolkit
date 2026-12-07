@@ -468,7 +468,7 @@ export function StepBanner({ step, onSkip }) {
   );
 }
 
-// ---------------------------------------------------------------- turn read (Wolfe's three questions)
+// ---------------------------------------------------------------- turn read (the three questions)
 // data comes from GET /sim/battle/:id/pressure: speed order, what each of yours
 // threatens on each of theirs and vice versa; at team preview, their six ranked
 // by the damage they threaten with your answers.

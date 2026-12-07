@@ -412,7 +412,7 @@ def team_preview(my_team: list[dict], opp_team: list[dict],
     def combo_eval(combo):
         sc, notes, why = 0.0, [], []
         # Coverage, weighted towards the Pokemon they are likely to bring, and
-        # Wolfe's rule: two answers to each of their Pokemon, an answer being a
+        # The playbook rule: two answers to each of their Pokemon, an answer being a
         # matchup cell at or above ANSWER_SCORE (a KO race you win).
         cov, wsum, gaps, answers, thin, twice = 0.0, 0.0, [], {}, [], 0
         for j in range(len(opp_sides)):

@@ -1,8 +1,7 @@
-"""Wolfe's VGC Playbook applied to a team.
+"""The VGC playbook applied to a team.
 
 Turns the teambuilding recipes, rules of thumb and the Appendix C worksheet of
-"Wolfe's VGC Playbook" (notes on Wolfe Glick's competitive Pokemon course,
-compiled 2026-09-05 for Pokemon Champions) into checks a team builder can run:
+the VGC playbook notes (compiled 2026-09-05 for Pokemon Champions) into checks a team builder can run:
 
 * composition (4 damage dealers, at most 2 support, 1-2 Megas; a base form
   holding its own stone is analysed as its Mega)
@@ -305,7 +304,7 @@ def _composition(ms: list[Member]) -> list[Check]:
     checks.append(Check("composition", "damage-dealers", status,
                         f"{len(dealers)} damage dealer{'s' if len(dealers) != 1 else ''} (target 4)",
                         f"Offense: {_names([m for m in ms if m.role == 'offense'])}. Hybrid: "
-                        f"{_names([m for m in ms if m.role == 'hybrid'])}. Wolfe: four Pokemon that deal "
+                        f"{_names([m for m in ms if m.role == 'hybrid'])}. The playbook: four Pokemon that deal "
                         "meaningful damage; if two attackers are bad in a matchup you still bring two.", "1.4, 2.5"))
     checks.append(Check("composition", "support-count", "pass" if 1 <= len(support) <= 2 else "warn",
                         f"{len(support)} support Pokemon (1 to 2)",
@@ -409,7 +408,7 @@ def _speed_plan(ms: list[Member], regulation: str) -> tuple[dict, list[Check]]:
     }
     if not primary:
         checks.append(Check("speed", "plan", "fail", "No speed-control plan",
-                            "Wolfe starts every build here: Tailwind, Trick Room, priority, Scarf, speed "
+                            "Every build starts here: Tailwind, Trick Room, priority, Scarf, speed "
                             "drops, paralysis, natural speed, or a Pokemon that boosts its own Speed "
                             "(Speed Boost, Unburden, Dragon Dance). Fixate on the outcome: moving first "
                             "more often than the opponent.", "1.3, 2.12"))
@@ -432,7 +431,7 @@ def _speed_plan(ms: list[Member], regulation: str) -> tuple[dict, list[Check]]:
                                 "so a second room can go up after the first setter falls.", "1.5"))
         elif tr:
             checks.append(Check("speed", "tr-setters", "pass", f"{len(tr)} Trick Room setter{'s' if len(tr) > 1 else ''}: {_names(tr)}",
-                                "Two bulky setters is Wolfe's recommendation when hard committing.", "1.5"))
+                                "Two bulky setters is the recommendation when hard committing.", "1.5"))
         blockers = [m for m in ms if m.ability in FAKE_OUT_BLOCKERS]
         checks.append(Check("speed", "tr-fake-out", "pass" if blockers else "warn",
                             "Fake Out blocker: " + (_names(blockers) if blockers else "none"),
@@ -494,7 +493,7 @@ def _offense(ms: list[Member], regulation: str) -> list[Check]:
             elif shown < ATTACK_STAT_FLOOR:
                 label += " (below 165)" + (f", but {m.ability} compensates" if boosted else "")
             checks.append(Check("offense", f"stat-{m.id}", status, label,
-                                "Wolfe's floor is an actual attacking stat of 165 unless a modifier such as "
+                                "The floor is an actual attacking stat of 165 unless a modifier such as "
                                 "Adaptability or Huge Power compensates.", "2.5"))
         types = [d["type"] for d in m.damaging]
         dup = {t for t in types if types.count(t) > 1}
@@ -642,7 +641,7 @@ def _movesets(ms: list[Member]) -> list[Check]:
         has_protect = any(mv in PROTECT_MOVES for mv in m.moves)
         if m.role == "offense" and not has_protect and m.item not in CHOICE_ITEMS:
             checks.append(Check("moves", f"protect-{m.id}", "info", f"{m.name}: offensive set without Protect",
-                                "Wolfe's offensive template is Protect, STAB, STAB or coverage, flex. Four attacks is "
+                                "The offensive template is Protect, STAB, STAB or coverage, flex. Four attacks is "
                                 "a deliberate choice: bulky Trick Room sweepers and priority users get away with it.", "1.9, 4.1"))
         if m.role == "support" and has_protect and m.bulk >= 480:
             checks.append(Check("moves", f"support-protect-{m.id}", "info", f"{m.name}: very bulky support running Protect",
@@ -693,7 +692,7 @@ def _spreads(ms: list[Member]) -> list[Check]:
                                     f"{m.name}: HP {hp} vs Def+SpD {dsum} — for generic bulk, {tip}",
                                     "Balanced bulk rule: HP roughly equal to Defense plus Special Defense (not for surviving one specific attack).", "1.10, 2.10"))
         if maxed and len(maxed) >= 2:
-            pass  # max-max is the default Wolfe recommends; nothing to say
+            pass  # max-max is the recommended default; nothing to say
     return checks
 
 
@@ -757,7 +756,7 @@ def _matchups(ms: list[Member], plan: dict, regulation: str, top_n: int) -> tupl
         if len(r["ohkos"]) >= 3 and len(r["answers"]) <= 1:
             checks.append(Check("matchups", f"instant-loss-{r['id']}", "fail",
                                 f"{r['name']} ({r['usage']:.0f}% usage) OHKOs {', '.join(r['ohkos'])} and has {len(r['answers'])} answer{'s' if len(r['answers']) != 1 else ''}",
-                                "Wolfe's finished team has no matchup where seeing the six is an instant loss. Add a "
+                                "A finished team has no matchup where seeing the six is an instant loss. Add a "
                                 "resist or a faster / priority answer, or a plan to keep those Pokemon off the field.", "2.1, 2.8"))
     for r in weak_rows:
         if any(c.id == f"instant-loss-{r['id']}" for c in checks):

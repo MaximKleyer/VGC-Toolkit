@@ -90,7 +90,7 @@ export default function Battle({ team }) {
   const [battle, setBattle] = useState(null);        // authoritative server state
   const [view, setView] = useState(null);            // what is drawn (lags during playback)
   const [playing, setPlaying] = useState(false);
-  // Wolfe's three questions for the turn (speed order, what you threaten, what
+  // The three questions for the turn (speed order, what you threaten, what
   // they threaten), computed by the sidecar from your view only.
   const [pressure, setPressure] = useState(null);
   // The turn read is a coach; switch it off to practise reading the turn yourself.

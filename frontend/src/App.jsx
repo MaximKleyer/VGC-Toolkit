@@ -50,7 +50,7 @@ const MODES = [['dark', '☾', 'Dark mode'], ['light', '☀', 'Light mode']];
 const savedMode = (v) => (v === 'light' || v === 'daylight' ? 'light' : 'dark');
 // The band at the top of every tab.
 const HEROES = {
-  builder: ['Build', 'Team Builder', 'Assemble your six, check legality, and get Wolfe’s playbook check and weakness review as you go.'],
+  builder: ['Build', 'Team Builder', 'Assemble your six, check legality, and get the playbook check and weakness review as you go.'],
   damage: ['Calculate', 'Damage Calc', 'Exact Champions damage rolls with SP spreads, abilities, items, weather and terrain.'],
   threats: ['Scout', 'Threat Scan', 'Every popular ladder set against your team: who threatens whom, and how hard.'],
   preview: ['Plan', 'Team Preview', 'See their six, choose your four and your lead, with the reasons behind each choice.'],

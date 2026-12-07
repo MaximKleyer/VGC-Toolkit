@@ -47,20 +47,21 @@ function Rows({ title, hint, rows, mons, onFocus, cols }) {
 
 // One of the focus panel's three tables: the same header row and column widths in each, so they line up.
 // cols: [[heading, value(row), class or class(row), hint]].
-function FocusTable({ title, hint, extra, rows, mons, onFocus, cols }) {
+function FocusTable({ title, hint, extra, rows, mons, onFocus, cols, action }) {
   return (
     <div className="ts-col">
       <div className="ts-col-top"><span className="ts-col-head" title={hint}>{title}</span>{extra}</div>
       <table className="ts-table">
         <thead>
-          <tr><th>Pokémon</th>{cols.map(([h, , , tip]) => <th key={h} className="num" title={tip}>{h}</th>)}</tr>
+          <tr><th>Pokémon</th>{cols.map(([h, , , tip]) => <th key={h} className="num" title={tip}>{h}</th>)}{action && <th className="act" />}</tr>
         </thead>
         <tbody>
-          {rows.length === 0 && <tr><td colSpan={cols.length + 1} className="dim small">Not enough games yet.</td></tr>}
+          {rows.length === 0 && <tr><td colSpan={cols.length + (action ? 2 : 1)} className="dim small">Not enough games yet.</td></tr>}
           {rows.map((r) => (
             <tr key={r.id}>
               <td><Mon id={r.id} mons={mons} onFocus={onFocus} size={28} /></td>
               {cols.map(([h, value, cls]) => <td key={h} className={`num mono ${typeof cls === 'function' ? cls(r) : cls || ''}`}>{value(r)}</td>)}
+              {action && <td className="act">{action(r)}</td>}
             </tr>
           ))}
         </tbody>
@@ -234,30 +235,22 @@ export default function TournamentStats({ slots, activeId, onAdd }) {
           {teamIds.length > 0 && (
             <div className="ts-cols ts-team">
               {teamIds.length < 6 && (
-                <Rows title={`Suggested for your open slot${teamIds.length < 5 ? 's' : ''}`}
+                <FocusTable title={`Suggested for your open slot${teamIds.length < 5 ? 's' : ''}`}
                   hint="Pokémon with the best win rate alongside the ones you've picked"
                   rows={ideas} mons={mons} onFocus={setFocus}
-                  cols={(r) => (<>
-                    <span className="mono dim" title={`Pairs with ${r.with} of your Pokémon, on ${r.share.toFixed(0)}% of their teams on average`}>×{r.with}</span>
-                    <span className={`mono ${wrClass(r.wr)}`} title="Average win rate together (small samples pulled toward 50%)">{pct(r.wr)}</span>
-                    <button type="button" className="bm-add" title="Add to the first open slot" onClick={() => onAdd(r.id)}>+ add</button>
-                  </>)} />
+                  cols={[['Pairs with', (r) => `${r.with} of ${teamIds.length}`, 'dim', 'How many of your Pokémon it has tournament results alongside'],
+                         ['Win rate', (r) => pct(r.wr), (r) => wrClass(r.wr), 'Average win rate together (small samples pulled toward 50%)']]}
+                  action={(r) => <button type="button" className="bm-add" title="Add to the first open slot" onClick={() => onAdd(r.id)}>+ add</button>} />
               )}
               {teamIds.length >= 2 && (
-                <Rows title="Your team struggles against" hint="Opposing Pokémon your picks lose to most, weighted by matches (3%+ usage)"
+                <FocusTable title="Your team struggles against" hint="Opposing Pokémon your picks lose to most, weighted by matches (3%+ usage)"
                   rows={threats.slice(0, 8)} mons={mons} onFocus={setFocus}
-                  cols={(r) => (<>
-                    <span className="mono dim" title="Its usage">{r.usage}%</span>
-                    <span className={`mono ${wrClass(r.wr)}`} title={`Your picks' win rate into it · ${r.games} matches across ${r.n} of your Pokémon`}>{pct(r.wr)}</span>
-                  </>)} />
+                  cols={[['Usage', (r) => `${r.usage}%`, 'dim'], ['Win rate', (r) => pct(r.wr), (r) => wrClass(r.wr), "Your picks' win rate into it"]]} />
               )}
               {teamIds.length >= 2 && (
-                <Rows title="Your team does well against" hint="Opposing Pokémon your picks beat most (3%+ usage)"
+                <FocusTable title="Your team does well against" hint="Opposing Pokémon your picks beat most (3%+ usage)"
                   rows={[...threats].reverse().slice(0, 8)} mons={mons} onFocus={setFocus}
-                  cols={(r) => (<>
-                    <span className="mono dim" title="Its usage">{r.usage}%</span>
-                    <span className={`mono ${wrClass(r.wr)}`}>{pct(r.wr)}</span>
-                  </>)} />
+                  cols={[['Usage', (r) => `${r.usage}%`, 'dim'], ['Win rate', (r) => pct(r.wr), (r) => wrClass(r.wr), "Your picks' win rate into it"]]} />
               )}
             </div>
           )}

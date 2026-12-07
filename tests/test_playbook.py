@@ -1,4 +1,4 @@
-"""Wolfe's playbook checks on a Trick Room team and on a deliberately bad team,
+"""The playbook checks on a Trick Room team and on a deliberately bad team,
 plus Megas pasted as base form + stone and self speed control (Speed Boost,
 Unburden, speed-boosting moves)."""
 
@@ -134,7 +134,7 @@ def test_golisopod_trick_room_team_passes_the_hard_trick_room_recipe():
     assert checks["offensive-items"]["status"] == "pass"     # Life Orb, Expert Belt, Mystic Water
     assert checks["type-count"]["status"] == "pass"
     assert checks["mix"]["status"] == "pass"
-    # Every attacker meets Wolfe's floors with these sets.
+    # Every attacker meets the playbook's floors with these sets.
     assert all(c["status"] == "pass" for cid, c in checks.items() if cid.startswith("stat-"))
     # Kingambit is the top threat and the team has answers for it.
     kingambit = next(r for r in result["threats"] if r["id"] == "kingambit")

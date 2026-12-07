@@ -652,7 +652,7 @@ class PlaybookRequest(TeamValidateRequest):
 
 @router.post("/team/playbook")
 def team_playbook(req: PlaybookRequest):
-    """Wolfe's VGC Playbook checks (composition, speed control, offense, defense,
+    """The VGC playbook checks (composition, speed control, offense, defense,
     items, movesets, spreads, matchup pass) plus the filled-in worksheet."""
     try:
         return playbook.analyze([m.to_member() for m in req.team], req.regulation, top_n=req.top_n)

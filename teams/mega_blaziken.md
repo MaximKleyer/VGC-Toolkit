@@ -1,6 +1,6 @@
 # Mega Blaziken for Regulation M-C
 
-> Built 2026-09-25 with the Champions VGC Toolkit: the damage calc, the Wolfe playbook check, and about 200,000 bot-vs-bot games in the Matchup Lab.
+> Built 2026-09-25 with the Champions VGC Toolkit: the damage calc, the playbook check, and about 200,000 bot-vs-bot games in the Matchup Lab.
 > Pastes for the Team Builder: [`mega_blaziken_kingambit.txt`](mega_blaziken_kingambit.txt) (recommended) and [`mega_blaziken_psychic_terrain.txt`](mega_blaziken_psychic_terrain.txt) (your Indeedee-F idea).
 
 **Five fixed members and one flex slot.**
@@ -366,7 +366,7 @@ Everything within about three points of another is a tie at this sample size. Th
 | Rotom-Wash | 9 of 19 | 64% | 65% | 0.68 |
 | Incineroar | 12 of 19 | 62% | 68% | 0.46 |
 
-## 8 · Wolfe playbook check
+## 8 · Playbook check
 
 The Team Builder's playbook check, on the Kingambit version: **14 pass, 7 warn, 2 fail**. The terrain version gets 13 pass, 6 warn, 2 fail.
 

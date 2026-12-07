@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useState } from 'react';
 import { DataCtx } from '../App.jsx';
 import { get, post, combatant } from '../api.js';
 
-// Wolfe's "Identifying Weaknesses in a Team" applied to the working team, plus
+// The "Identifying Weaknesses in a Team" framework applied to the working team, plus
 // the local notes and transcript. Backed by POST /api/team/weakness and
 // GET /api/notes/weaknesses.
 const ICON = { pass: '✓', warn: '⚠', fail: '✗', info: 'ⓘ' };
@@ -100,14 +100,12 @@ export default function WeaknessReview({ slots }) {
           </span>
         )}
         <span className="spacer" />
-        <button onClick={() => toggle('notes')} disabled={!notes?.notes}>{view === 'notes' ? 'Hide notes' : 'Notes'}</button>
-        <button onClick={() => toggle('transcript')} disabled={!notes?.transcript}>{view === 'transcript' ? 'Hide transcript' : 'Transcript'}</button>
+        {/* Personal notes are local files; the buttons only appear where they exist. */}
+        {notes?.notes && <button onClick={() => toggle('notes')}>{view === 'notes' ? 'Hide notes' : 'Notes'}</button>}
+        {notes?.transcript && <button onClick={() => toggle('transcript')}>{view === 'transcript' ? 'Hide transcript' : 'Transcript'}</button>}
         {result && <button onClick={copyWorksheet}>{copied ? 'Copied' : 'Copy worksheet'}</button>}
       </div>
 
-      {notes && !notes.notes && !notes.transcript && (
-        <p className="dim small">The notes aren't on this machine. Add them to <code>notes/wolfe/</code> to read them here.</p>
-      )}
       {view && notes?.[view] && <NotesView text={notes[view]} />}
 
       {filled.length < 2 && (

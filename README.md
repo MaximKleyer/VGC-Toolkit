@@ -188,12 +188,11 @@ otherwise the standard spread for the nature (`assumed`, marked `~SP` in the bui
 Once the ladder file covers the regulation, delete `meta_sets_<REG>.json` to switch to
 real spreads (`--no-meta-sets` stops the ingest writing it again).
 
-## Wolfe's playbook in the toolkit
+## The playbook in the toolkit
 
-`docs`-free version of the notes in *Wolfe's VGC Playbook* (Wolfe Glick's course,
-compiled for Champions) is wired into three places:
+`docs`-free version of the VGC playbook notes (compiled for Champions) is wired into three places:
 
-- **Team Builder → "Wolfe's playbook check"** (`POST /api/team/playbook`,
+- **Team Builder → "Playbook Check"** (`POST /api/team/playbook`,
   `vgc_toolkit/core/playbook.py`): the Appendix C worksheet as live checks with
   pass / warn / fail and the reasoning: composition (4 damage dealers, 1-2
   support, 1-2 Megas; "Blaziken @ Blazikenite" is analysed as Mega Blaziken),
@@ -214,8 +213,8 @@ compiled for Champions) is wired into three places:
   Trick Room / Fake Out / Prankster / weather awareness). "Copy worksheet"
   puts the filled-in Appendix C worksheet on the clipboard as Markdown.
 - **Team Builder → "Weakness review"** (`POST /api/team/weakness`,
-  `vgc_toolkit/core/weakness.py`): the framework from Wolfe's "Identifying
-  Weaknesses in a Team" video. It checks structural weaknesses (coverage, breaking
+  `vgc_toolkit/core/weakness.py`): the "Identifying
+  Weaknesses in a Team" framework. It checks structural weaknesses (coverage, breaking
   defensive Pokemon, damage types, speed control, offense balance, defensive tools)
   and exposure to luck (speed, status, crits, pressure). It grades the top ladder
   sets comfortable / playable / difficult / scary on one-on-one exchanges, flags
@@ -224,7 +223,7 @@ compiled for Champions) is wired into three places:
   results with questions for logging real games. Personal notes and the transcript
   go in the git-ignored `notes/wolfe/` folder (`identifying-weaknesses.md` and
   `identifying-weaknesses-transcript.md`) and appear in the panel when present.
-- **Battle tab → turn read** (`GET /sim/battle/:id/pressure`): Wolfe's three
+- **Battle tab → turn read** (`GET /sim/battle/:id/pressure`): the three
   questions for the turn from your point of view only — speed order (Trick
   Room, Tailwind, paralysis, Scarf aware), what each of yours threatens on each
   of theirs and what each of theirs threatens on yours (best move, damage

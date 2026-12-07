@@ -1337,7 +1337,7 @@ function bestHit(att, def, X) {
 }
 
 /**
- * Wolfe's three questions for the current turn, from `side`'s point of view:
+ * The three questions for the current turn, from `side`'s point of view:
  * the speed order of the active Pokémon (Trick Room / Tailwind / paralysis /
  * Scarf aware), what each of ours threatens on each of theirs, and what each of
  * theirs threatens on ours (best move, damage range, KO chance). At team preview

@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useState } from 'react';
 import { DataCtx } from '../App.jsx';
 import { post, combatant } from '../api.js';
 
-// Wolfe's VGC Playbook applied to the working team: composition, speed-control
+// The VGC playbook applied to the working team: composition, speed-control
 // plan, offensive / defensive synergy, items, role-first movesets, spreads and a
 // matchup pass against the ladder sets. Backed by POST /api/team/playbook.
 const ICON = { pass: '✓', warn: '⚠', fail: '✗', info: 'ⓘ' };
@@ -54,7 +54,7 @@ export default function PlaybookCheck({ slots }) {
   if (filled.length < 2) {
     return (
       <section className="panel playbook">
-        <h3 className="panel-title">Wolfe's playbook check</h3>
+        <h3 className="panel-title">Playbook Check</h3>
         <p className="dim small">Add at least two Pokémon with moves to run the checklist (composition, speed
           control, synergy, items, spreads and a matchup pass against the ladder).</p>
       </section>
@@ -66,7 +66,7 @@ export default function PlaybookCheck({ slots }) {
   return (
     <section className="panel playbook">
       <div className="row">
-        <h3 className="panel-title">Wolfe's playbook check</h3>
+        <h3 className="panel-title">Playbook Check</h3>
         {result && (
           <span className="small">
             <span className="ok">{ICON.pass} {s.pass}</span>{' · '}

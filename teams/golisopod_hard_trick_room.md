@@ -1,6 +1,6 @@
 # Mega Golisopod Hard Trick Room (Regulation M-C)
 
-Built with Wolfe's playbook procedure (section 2.12) and the toolkit's calcs.
+Built with the playbook procedure (section 2.12) and the toolkit's calcs.
 Paste: `golisopod_hard_trick_room.txt` (import it in the Team Builder or the Battle tab).
 
 ## The idea
@@ -29,7 +29,7 @@ Paste: `golisopod_hard_trick_room.txt` (import it in the Team Builder or the Bat
    leads; Sinistcha into physical leads). Golisopod and the second sweeper come in once the room
    is up, with Rage Powder covering the switch.
 2. Inside the room: First Impression / Close Combat / Rock Slide from Golisopod, Rock Slide from
-   Tyranitar, Hyper Voice from Primarina. Aim to decide the game in the first room (Wolfe: "the
+   Tyranitar, Hyper Voice from Primarina. Aim to decide the game in the first room (the playbook: "the
    game is usually decided by the damage dealt in the first Trick Room").
 3. Mega Charizard Y: never leave Golisopod in versus sun; bring Tyranitar (sand) and Azumarill.
    Kingambit: Close Combat / Low Kick / Hyper Voice, and keep Farigiraf on the field so Sucker
