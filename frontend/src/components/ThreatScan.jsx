@@ -3,7 +3,7 @@ import { DataCtx } from '../App.jsx';
 import { post, combatant, emptySlot, loadSets } from '../api.js';
 import {
   MoveSelect, PokemonPicker, Sprite, StatPointsEditor, TypeChip, AbilityNote, abilityTitle,
-  useFullMon, useLearnset, ItemPicker,
+  useFullMon, useLearnset, ItemPicker, ItemIcon, DamageBar, MovePill,
 } from './shared.jsx';
 
 const DEF_SPEED_LABELS = {
@@ -105,6 +105,35 @@ function BuildPanel({ build, setBuild, team, title, note }) {
         </>
       )}
     </section>
+  );
+}
+
+// Sprite, name and type chips for a table row.
+function AttackerCell({ id, name, types }) {
+  const { pokemon } = useContext(DataCtx) || {};
+  const tt = types || (pokemon || []).find((p) => p.id === id)?.types || [];
+  return (
+    <div className="mon-cell">
+      <Sprite id={id} size={40} />
+      <div>
+        <div className="mon-cell-name">{name}</div>
+        <div className="mon-cell-types">{tt.map((x) => <TypeChip key={x} t={x} />)}</div>
+      </div>
+    </div>
+  );
+}
+
+// The set a threat row uses: item icon, set name and usage, or "theoretical".
+function SetCell({ row }) {
+  if (!row.meta) return <span className="dim small">theoretical · {row.ability || '—'}</span>;
+  return (
+    <div className="set-cell">
+      {row.set?.item && <ItemIcon name={row.set.item} size={22} />}
+      <div>
+        <div className="small">{row.set_name}</div>
+        <span className="chip ok">{row.usage}% usage</span>
+      </div>
+    </div>
   );
 }
 
@@ -462,13 +491,15 @@ export default function ThreatScan({ team, sendToCalc }) {
               <span className="dim small"> · {teamScan.meta_label}</span>
             )}
           </h3>
-          <table className="threat-table">
+          <div className="table-scroll">
+          <table className="threat-table pretty">
             <thead>
               <tr>
                 <th>#</th><th>Attacker</th><th>Set</th>
                 {teamScan.members.map((m) => (
-                  <th key={m.id} className="mono small">
-                    <Sprite id={m.id} size={26} title={m.name} />
+                  <th key={m.id} className="th-mon">
+                    <Sprite id={m.id} size={40} title={m.name} />
+                    <div>{m.name}</div>
                   </th>
                 ))}
                 <th className="mono">OHKOs</th><th></th>
@@ -481,17 +512,8 @@ export default function ThreatScan({ team, sendToCalc }) {
                 return (
                   <tr key={`${r.attacker}|${r.set_name || 'theory'}|${i}`}>
                     <td className="mono dim">{i + 1}</td>
-                    <td><Sprite id={r.attacker} size={28} /> {r.attacker_name}</td>
-                    <td>
-                      {r.meta ? (
-                        <>
-                          <div className="small">{r.set_name}</div>
-                          <span className="chip ok">{r.usage}% usage</span>
-                        </>
-                      ) : (
-                        <span className="dim small">theoretical · {r.ability || '—'}</span>
-                      )}
-                    </td>
+                    <td><AttackerCell id={r.attacker} name={r.attacker_name} /></td>
+                    <td><SetCell row={r} /></td>
                     {r.per_member.map((m) => {
                       const sev = m.ohko_chance > 0
                         ? { bg: 'rgba(255,82,82,0.16)', fg: '#ff6b6b' }
@@ -501,18 +523,11 @@ export default function ThreatScan({ team, sendToCalc }) {
                       return (
                         <td key={m.id} className="mono small">
                           {m.move ? (
-                            <div style={{ background: sev.bg, color: sev.fg,
-                                borderRadius: 8, padding: '3px 7px',
-                                display: 'inline-block', textAlign: 'center' }}
+                            <div className="threat-cell" style={{ background: sev.bg, color: sev.fg }}
                               title={`${m.move}: ${m.pct_range[0]}–${m.pct_range[1]}%`
                                 + (m.ohko_chance > 0 ? ` · ${m.ohko_chance}% OHKO` : '')}>
-                              <div style={{ fontWeight: 700 }}>
-                                {Math.round(m.pct_range[1])}%
-                              </div>
-                              <div style={{ fontSize: '0.68rem', opacity: 0.85,
-                                  whiteSpace: 'nowrap' }}>
-                                {m.move}
-                              </div>
+                              <b>{Math.round(m.pct_range[1])}%</b>
+                              <span>{m.move}</span>
                             </div>
                           ) : <span className="dim">—</span>}
                         </td>
@@ -543,6 +558,7 @@ export default function ThreatScan({ team, sendToCalc }) {
               })}
             </tbody>
           </table>
+          </div>
           <p className="dim small">
             Cells show each set's best move as max % of that member's HP —
             hover for the move and roll range. Switch to "This Pokémon" for
@@ -557,7 +573,7 @@ export default function ThreatScan({ team, sendToCalc }) {
             Top threats to {scan.defender.name}
             <span className="dim small"> · scanned {scan.scanned} attackers</span>
           </h3>
-          <table className="data-table">
+          <table className="data-table pretty">
             <thead>
               <tr>
                 <th>#</th><th>Attacker</th><th>Set</th><th>Move</th>
@@ -571,19 +587,10 @@ export default function ThreatScan({ team, sendToCalc }) {
                 return (
                   <tr key={`${t.attacker}|${t.set_name || 'theory'}|${i}`}>
                     <td className="mono dim">{i + 1}</td>
-                    <td><Sprite id={t.attacker} size={28} /> {t.attacker_name}</td>
-                    <td>
-                      {t.meta ? (
-                        <>
-                          <div className="small">{t.set_name}</div>
-                          <span className="chip ok">{t.usage}% usage</span>
-                        </>
-                      ) : (
-                        <span className="dim small">theoretical · {t.ability || '—'}</span>
-                      )}
-                    </td>
-                    <td>{t.move}</td>
-                    <td className="mono">{t.pct_range[0]}–{t.pct_range[1]}</td>
+                    <td><AttackerCell id={t.attacker} name={t.attacker_name} /></td>
+                    <td><SetCell row={t} /></td>
+                    <td><MovePill name={t.move} /></td>
+                    <td><DamageBar lo={t.pct_range[0]} hi={t.pct_range[1]} tone="bad" /></td>
                     <td className={`mono ${t.ohko_chance === 100 ? 'danger' : t.ohko_chance > 0 ? 'warn' : 'dim'}`}>
                       {t.ohko_chance > 0 ? `${t.ohko_chance}%` : t.guaranteed_2hko ? '2HKO' : '—'}
                     </td>
@@ -611,7 +618,7 @@ export default function ThreatScan({ team, sendToCalc }) {
             {offense.attacker.name}'s reach
             <span className="dim small"> · {offense.scanned} targets · pool at {offense.pool.hp_sp} HP / {offense.pool.def_sp} Def SP</span>
           </h3>
-          <table className="data-table">
+          <table className="data-table pretty">
             <thead>
               <tr>
                 <th>#</th><th>Target</th><th>Best move</th>
@@ -625,10 +632,9 @@ export default function ThreatScan({ team, sendToCalc }) {
                 return (
                   <tr key={t.target}>
                     <td className="mono dim">{i + 1}</td>
-                    <td><Sprite id={t.target} size={28} /> {t.target_name}{' '}
-                      {t.types.map((x) => <TypeChip key={x} t={x} />)}</td>
-                    <td>{t.move}</td>
-                    <td className="mono">{t.pct_range[0]}–{t.pct_range[1]}</td>
+                    <td><AttackerCell id={t.target} name={t.target_name} types={t.types} /></td>
+                    <td><MovePill name={t.move} /></td>
+                    <td><DamageBar lo={t.pct_range[0]} hi={t.pct_range[1]} tone="good" /></td>
                     <td className={`mono ${t.ohko_chance === 100 ? 'ok' : t.ohko_chance > 0 ? 'warn' : 'dim'}`}>
                       {t.ohko_chance > 0 ? `${t.ohko_chance}%` : t.guaranteed_2hko ? '2HKO' : '—'}
                     </td>

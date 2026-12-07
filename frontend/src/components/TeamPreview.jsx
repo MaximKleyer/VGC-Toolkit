@@ -1,7 +1,7 @@
 import React, { useContext, useMemo, useState } from 'react';
 import { DataCtx } from '../App.jsx';
 import { post, combatant, emptySlot, padTeam } from '../api.js';
-import { PokemonPicker, Sprite, TypeChip } from './shared.jsx';
+import { PokemonPicker, Sprite, TypeChip, MiniTeamCards } from './shared.jsx';
 import SimLab from './SimLab.jsx';
 
 const FIELD_OPTIONS = [
@@ -145,15 +145,7 @@ export default function TeamPreview({ team, sendToCalc }) {
             {myFilled.length === 0 ? (
               <p className="dim small">Build a team in the Builder tab first.</p>
             ) : (
-              <div className="tp-myrow">
-                {myFilled.map((s) => (
-                  <div key={s.pokemonId} className="tp-mychip"
-                    title={s.displayName}>
-                    <Sprite id={s.pokemonId} size={40} />
-                    <span className="small">{s.displayName}</span>
-                  </div>
-                ))}
-              </div>
+              <MiniTeamCards slots={myFilled} />
             )}
           </div>
 
@@ -189,9 +181,8 @@ export default function TeamPreview({ team, sendToCalc }) {
               ))}
             </div>
             {oppFilled.length > 0 && (
-              <div className="dim small" style={{ marginTop: 6 }}>
-                {oppFilled.map((s) => `${s.nickname || s.displayName || s.pokemonId}${(s.moves || []).some(Boolean) ? '' : ' (ladder set)'}`).join(' · ')}
-              </div>
+              <MiniTeamCards slots={oppFilled}
+                note={(s) => ((s.moves || []).some(Boolean) ? 'your scouted set' : 'most likely meta set')} />
             )}
           </div>
         </div>
@@ -216,6 +207,8 @@ export default function TeamPreview({ team, sendToCalc }) {
 
       {result && (
         <>
+          <div className="tp-results">
+          <div className="tp-col">
           <section className="panel tp-summary">
             <p>{result.summary}</p>
             <div className="tp-field-chip">
@@ -239,7 +232,7 @@ export default function TeamPreview({ team, sendToCalc }) {
                 .map((m) => (
                   <div key={m.id}
                     className={`tp-lead-row ${projectedSet.has(m.id) ? 'projected' : ''}`}>
-                    <Sprite id={m.id} size={36} />
+                    <Sprite id={m.id} size={44} />
                     <div className="tp-lead-name">
                       {m.name}
                       {projectedSet.has(m.id) &&
@@ -282,7 +275,8 @@ export default function TeamPreview({ team, sendToCalc }) {
                     <th className="tp-corner">you ↓ / them →</th>
                     {result.matrix.cols.map((id, j) => (
                       <th key={id} title={result.matrix.col_names[j]}>
-                        <Sprite id={id} size={30} />
+                        <Sprite id={id} size={44} />
+                        <div className="tp-mx-name">{result.matrix.col_names[j]}</div>
                       </th>
                     ))}
                   </tr>
@@ -291,7 +285,8 @@ export default function TeamPreview({ team, sendToCalc }) {
                   {result.matrix.rows.map((rid, i) => (
                     <tr key={rid}>
                       <th className="tp-rowhead" title={result.matrix.row_names[i]}>
-                        <Sprite id={rid} size={30} />
+                        <Sprite id={rid} size={44} />
+                        <div className="tp-mx-name">{result.matrix.row_names[i]}</div>
                       </th>
                       {result.matrix.cells[i].map((c, j) => (
                         <MatrixCell key={j} c={c} />
@@ -303,6 +298,8 @@ export default function TeamPreview({ team, sendToCalc }) {
             </div>
           </section>
 
+          </div>
+          <div className="tp-col">
           <section className="panel">
             <h3 className="panel-title">Your best leads</h3>
             <div className="tp-rec-grid">
@@ -357,10 +354,11 @@ export default function TeamPreview({ team, sendToCalc }) {
                     {b.mons.map((id, k) => (
                       <div key={id} className="tp-bring-mon"
                         title={`${b.mon_names[k]}${b.lead && b.lead.includes(id) ? ' · lead' : ''}${b.mega === b.mon_names[k] ? ' · Mega Evolves' : ''}`}>
-                        <Sprite id={id} size={40} />
+                        <Sprite id={id} size={56} />
                         {b.lead && b.lead.includes(id) &&
                           <span className="tp-lead-tag">LEAD</span>}
                         {b.mega === b.mon_names[k] && <span className="tp-mega-tag">✦</span>}
+                        <div className="tp-bring-name small">{b.mon_names[k]}</div>
                       </div>
                     ))}
                   </div>
@@ -397,6 +395,8 @@ export default function TeamPreview({ team, sendToCalc }) {
             </div>
           </section>
 
+          </div>
+          </div>
           <SimLab mySlots={myFilled} oppMons={result.opponent?.mons || []} regulation={regulation} />
         </>
       )}

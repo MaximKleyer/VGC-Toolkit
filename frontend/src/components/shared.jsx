@@ -903,3 +903,62 @@ export function bpLabel(m) {
 }
 // The move picker shows the category as an icon, so its BP cell needs no word.
 const pickerBp = (m) => (m.category === 'Status' ? '—' : bpLabel(m));
+
+// ---- compact pieces shared by the Threat Scan and Team Preview tabs ----
+
+// A team as small cards: sprite, name, types and item (with its icon).
+// slots: [{pokemonId, displayName, types, item, nickname}]; `note(slot)` adds a line.
+export function MiniTeamCards({ slots, note, onPick, activeId }) {
+  const { pokemon } = useContext(DataCtx) || {};
+  return (
+    <div className="mini-team">
+      {slots.map((s, i) => {
+        const info = (pokemon || []).find((p) => p.id === s.pokemonId);
+        const types = s.types?.length ? s.types : (info?.types || []);
+        const item = s.item || info?.mega_stone || '';
+        const Tag = onPick ? 'button' : 'div';
+        return (
+          <Tag key={`${s.pokemonId}-${i}`} type={onPick ? 'button' : undefined}
+            className={`mini-card ${activeId === s.pokemonId ? 'on' : ''}`} onClick={onPick ? () => onPick(s) : undefined}
+            style={{ '--t1': TYPE_HEX[types[0]], '--t2': TYPE_HEX[types[1]] || TYPE_HEX[types[0]] }}>
+            <Sprite id={s.pokemonId} size={52} />
+            <div className="mini-name" title={s.displayName}>{s.nickname || s.displayName || info?.name || s.pokemonId}</div>
+            <div className="mini-types">{types.map((t) => <TypeChip key={t} t={t} />)}</div>
+            <div className="mini-item small" title={item || 'no item'}>
+              {item ? <><ItemIcon name={item} size={16} /> <span>{item}</span></> : <span className="dim">no item</span>}
+            </div>
+            {note && <div className="mini-note small dim">{note(s)}</div>}
+          </Tag>
+        );
+      })}
+    </div>
+  );
+}
+
+// A damage range as a bar: solid to the minimum roll, lighter up to the maximum.
+// tone: 'bad' (they hit you) or 'good' (you hit them) decides what a big number means.
+export function DamageBar({ lo, hi, tone = 'bad' }) {
+  const sev = hi >= 100 ? 'ko' : hi >= 50 ? 'mid' : 'low';
+  const w = (v) => `${Math.min(100, Math.max(0, v))}%`;
+  return (
+    <div className={`dmg-bar tone-${tone} sev-${sev}`} title={`${lo}–${hi}% of max HP`}>
+      <div className="dmg-track">
+        <span className="dmg-hi" style={{ width: w(hi) }} />
+        <span className="dmg-lo" style={{ width: w(lo) }} />
+      </div>
+      <span className="mono dmg-text">{lo}–{hi}%</span>
+    </div>
+  );
+}
+
+// A move name tinted by its type, with its category icon.
+export function MovePill({ name }) {
+  const { moves } = useContext(DataCtx) || {};
+  const m = moves?.[name];
+  if (!name) return <span className="dim">—</span>;
+  return (
+    <span className="move-pill" title={m?.short_desc} style={{ '--mt': TYPE_HEX[m?.type] || 'var(--border)' }}>
+      <CategoryIcon category={m?.category} /> {name}
+    </span>
+  );
+}

@@ -1547,3 +1547,60 @@ button.battle-preview-card:hover:not(:disabled) { transform: translateY(-2px); }
   background: var(--panel); border: 1px solid rgba(108,180,255,.35); }
 @media (min-width: 2000px) { .preview-read { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 1000px) { .preview-read { grid-template-columns: 1fr; } .preview-movelist { grid-template-columns: 1fr; } }
+
+/* ---- Threat Scan and Team Preview polish ---- */
+.mini-team { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin: 8px 0; }
+.mini-card {
+  position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: 3px;
+  padding: 12px 6px 8px; border-radius: 12px; border: 1px solid var(--border); background: var(--panel-2); color: var(--text); min-width: 0;
+}
+.mini-card::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 4px;
+  background: linear-gradient(90deg, var(--t1, var(--accent)), var(--t2, var(--t1, var(--accent)))); }
+.mini-card.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.mini-name { font-weight: 700; font-size: 13px; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mini-types { display: flex; gap: 3px; min-height: 18px; }
+.mini-item { display: flex; align-items: center; gap: 3px; max-width: 100%; min-height: 18px; }
+.mini-item span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mini-note { font-size: 10.5px; }
+@media (max-width: 1100px) { .mini-team { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.table-scroll { overflow-x: auto; }
+table.pretty { border-collapse: separate; border-spacing: 0; }
+table.pretty thead th { position: sticky; top: 64px; z-index: 2; background: var(--panel); vertical-align: bottom; }
+table.pretty td { vertical-align: middle; padding-top: 6px; padding-bottom: 6px; }
+table.pretty tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--panel-2) 45%, transparent); }
+table.pretty tbody tr:hover td { background: var(--accent-soft); }
+.th-mon { text-align: center; font-size: 11px; font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--text); }
+.mon-cell { display: flex; align-items: center; gap: 8px; }
+.mon-cell-name { font-weight: 700; }
+.mon-cell-types { display: flex; gap: 3px; margin-top: 2px; }
+.set-cell { display: flex; align-items: center; gap: 8px; }
+.threat-cell { display: inline-flex; flex-direction: column; align-items: center; min-width: 96px;
+  border-radius: 10px; padding: 4px 8px; line-height: 1.25; }
+.threat-cell b { font-size: 14px; }
+.threat-cell span { font-size: 11px; opacity: .9; white-space: nowrap; font-family: var(--sans, inherit); }
+.move-pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 8px; white-space: nowrap;
+  border-left: 3px solid var(--mt); background: color-mix(in srgb, var(--mt) 14%, transparent); }
+.dmg-bar { display: flex; align-items: center; gap: 8px; min-width: 190px; }
+.dmg-track { position: relative; flex: 1; height: 10px; border-radius: 5px; background: var(--overlay-2, var(--panel-2)); overflow: hidden; }
+.dmg-track span { position: absolute; inset: 0 auto 0 0; border-radius: 5px; }
+.dmg-hi { opacity: .45; }
+.dmg-text { min-width: 92px; text-align: right; font-weight: 600; }
+.dmg-bar.tone-bad.sev-ko span, .dmg-bar.tone-good.sev-low span { background: var(--danger); }
+.dmg-bar.sev-mid span { background: var(--warn); }
+.dmg-bar.tone-bad.sev-low span, .dmg-bar.tone-good.sev-ko span { background: var(--ok); }
+.dmg-bar.tone-bad.sev-ko .dmg-text { color: var(--danger); }
+.dmg-bar.tone-good.sev-ko .dmg-text { color: var(--ok); }
+
+.tp-results { display: flex; flex-direction: column; gap: 16px; }
+.tp-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+@media (min-width: 1700px) { .tp-results { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; } }
+.tp-opp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tp-mx-name { font-size: 10.5px; font-weight: 600; max-width: 84px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0 auto; }
+.tp-matrix thead th, .tp-rowhead { padding: 4px 6px; text-align: center; }
+.tp-cell { width: 86px; height: 56px; }
+.tp-bring-mons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.tp-bring-mon { display: flex; flex-direction: column; align-items: center; padding: 6px 8px 4px; border-radius: 10px; background: var(--panel-2); min-width: 0; }
+.tp-bring-name { margin-top: 6px; font-weight: 600; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tp-lead-tag { bottom: 20px; }
+.tp-rec-card { border-radius: 14px; }
