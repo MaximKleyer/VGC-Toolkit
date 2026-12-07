@@ -1586,9 +1586,10 @@ table.pretty tbody tr:hover td { background: var(--accent-soft); }
 .dmg-track span { position: absolute; inset: 0 auto 0 0; border-radius: 5px; }
 .dmg-hi { opacity: .45; }
 .dmg-text { min-width: 92px; text-align: right; font-weight: 600; }
-.dmg-bar.tone-bad.sev-ko span, .dmg-bar.tone-good.sev-low span { background: var(--danger); }
-.dmg-bar.sev-mid span { background: var(--warn); }
-.dmg-bar.tone-bad.sev-low span, .dmg-bar.tone-good.sev-ko span { background: var(--ok); }
+/* Colour only the bar's fill (the text is a span too and must stay text). */
+.dmg-bar.tone-bad.sev-ko .dmg-track span, .dmg-bar.tone-good.sev-low .dmg-track span { background: var(--danger); }
+.dmg-bar.sev-mid .dmg-track span { background: var(--warn); }
+.dmg-bar.tone-bad.sev-low .dmg-track span, .dmg-bar.tone-good.sev-ko .dmg-track span { background: var(--ok); }
 .dmg-bar.tone-bad.sev-ko .dmg-text { color: var(--danger); }
 .dmg-bar.tone-good.sev-ko .dmg-text { color: var(--ok); }
 
@@ -1646,3 +1647,17 @@ table.pretty tbody tr:hover td { background: var(--accent-soft); }
   .movelists { grid-template-columns: 1fr; } .calc-vs { justify-self: center; }
   .movelist-pct .dmg-bar { min-width: 150px; }
 }
+
+/* Damage Calc move rows: plain damage numbers, coloured when the hit KOs. */
+.dmg-num { font-weight: 600; min-width: 120px; text-align: right; }
+.dmg-num.kills, .ko-tag.kills { color: var(--ok); }
+.dmg-num.kills-me, .ko-tag.kills-me { color: var(--danger); }
+.dmg-num.may-kill, .ko-tag.may-kill { color: var(--warn); }
+.dmg-num.kills, .dmg-num.kills-me { font-weight: 800; }
+.ko-tag { font-size: 11px; font-weight: 700; letter-spacing: .4px; white-space: nowrap; }
+.hp-after-move { justify-content: space-between; }
+.hp-after-text { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.hp-after-legend { display: inline-flex; align-items: center; gap: 6px; font-family: var(--sans, inherit); font-size: 11px; }
+.hp-after-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-left: 6px; }
+.lg-min { background: var(--ok); } .lg-max { background: color-mix(in srgb, var(--ok) 45%, transparent); }
+.lg-gone { background: color-mix(in srgb, var(--danger) 35%, transparent); }

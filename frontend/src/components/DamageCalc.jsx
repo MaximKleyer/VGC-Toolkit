@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useRef, useState } from 'react';
 import { DataCtx } from '../App.jsx';
 import { post, combatant, emptySlot, SETS_KEY, loadSets } from '../api.js';
 import {
-  TYPE_HEX, MoveSelect, PokemonPicker, ItemIcon, DamageBar, MovePill, Sprite, StatPointsEditor, TypeChip, AbilityNote, abilityTitle,
+  TYPE_HEX, MoveSelect, PokemonPicker, ItemIcon, MovePill, Sprite, StatPointsEditor, TypeChip, AbilityNote, abilityTitle,
   useFullMon, useLearnset, HpBarFull, ItemPicker, CategoryIcon, MoveTags, FieldEffects
 } from './shared.jsx';
 
@@ -647,8 +647,15 @@ function MoveList({ sideKey, side, results, selected, setSelected }) {
             <span className="movelist-pct">
               {!r ? <span className="dim">…</span> : status ? <span className="dim">status</span> : (
                 <>
-                  <DamageBar lo={r.pct_range[0]} hi={r.pct_range[1]} tone={sideNo === 1 ? 'good' : 'bad'} />
-                  {r.ko_chances?.['1hko'] > 0 && <span className={`chip ${r.ko_chances['1hko'] === 100 ? 'ko' : ''}`}>OHKO{r.ko_chances['1hko'] < 100 ? ` ${r.ko_chances['1hko']}%` : ''}</span>}
+                  {/* Plain numbers: green when your move always KOs (red when theirs does), amber when it might. */}
+                  <span className={`mono dmg-num ${r.ko_chances?.['1hko'] === 100 ? (sideNo === 1 ? 'kills' : 'kills-me') : r.ko_chances?.['1hko'] > 0 ? 'may-kill' : ''}`}>
+                    {r.pct_range[0]} – {r.pct_range[1]}%
+                  </span>
+                  {r.ko_chances?.['1hko'] > 0 && (
+                    <span className={`ko-tag ${r.ko_chances['1hko'] === 100 ? (sideNo === 1 ? 'kills' : 'kills-me') : 'may-kill'}`}>
+                      {r.ko_chances['1hko'] === 100 ? 'OHKO' : `${r.ko_chances['1hko']}% to OHKO`}
+                    </span>
+                  )}
                 </>
               )}
               {r?.recoil && (
@@ -681,14 +688,22 @@ function HpAfter({ result, attacker, defender }) {
     <div className="hp-after">
       <div className="hp-after-mon"><Sprite id={attacker.pokemonId} size={56} /><span className="small">{attacker.displayName}</span></div>
       <div className="hp-after-mid">
-        <div className="hp-after-move"><MovePill name={result.move} /> <span className="dim small">into</span></div>
+        <div className="hp-after-move">
+          <MovePill name={result.move} />
+          <span className="dim small">{defender.displayName}'s HP after this hit</span>
+        </div>
         <div className={`hp-after-track tone-${tone}`} title={`${defender.displayName}: ${leftMin}–${leftMax} of ${max} HP left`}>
           <span className="hp-after-cur" style={{ width: pct(cur) }} />
           <span className="hp-after-max" style={{ width: pct(leftMax) }} />
           <span className="hp-after-min" style={{ width: pct(leftMin) }} />
         </div>
         <div className="small mono hp-after-text">
-          {leftMax === 0 ? 'Always knocked out' : `${leftMin}–${leftMax} / ${max} HP left (${Math.round((leftMin / max) * 100)}–${Math.round((leftMax / max) * 100)}%)`}
+          {leftMax === 0 ? 'Always knocked out'
+            : leftMin === 0 ? `Knocked out on a high roll, otherwise up to ${leftMax} / ${max} HP left (${Math.round((leftMax / max) * 100)}%)`
+              : `${leftMin}–${leftMax} / ${max} HP left (${Math.round((leftMin / max) * 100)}–${Math.round((leftMax / max) * 100)}%)`}
+          <span className="hp-after-legend">
+            <i className="lg-min" /> always left <i className="lg-max" /> left on a low roll <i className="lg-gone" /> removed
+          </span>
         </div>
       </div>
       <div className="hp-after-mon"><Sprite id={defender.pokemonId} size={56} /><span className="small">{defender.displayName}</span></div>
