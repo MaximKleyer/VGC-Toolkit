@@ -37,7 +37,8 @@ export function speciesFromDetails(details) {
 export function newSide(name, id) {
   // preview: species seen at team preview (|poke|); sheet: full sets from Open
   // Team Sheets (|showteam|, parsed by the server since it needs the engine).
-  return { id, name, active: [null, null], pokemon: [], conditions: [], preview: [], sheet: [], known: {} };
+  // seen: every Pokémon this side has had on the field, by name, with its last HP (the party bar).
+  return { id, name, active: [null, null], pokemon: [], conditions: [], preview: [], sheet: [], known: {}, seen: {} };
 }
 
 export function newState({ id, format, bot, p1Name, p2Name }) {
@@ -59,6 +60,11 @@ export function applyLine(state, line) {
   const cmd = parts[1];
   const sideOf = (pos) => (pos ? state.sides[pos.side] : null);
   const activeOf = (pos) => { const s = sideOf(pos); return s ? s.active[pos.slot] : null; };
+  const remember = (pos) => {
+    const s = sideOf(pos), mon = activeOf(pos);
+    if (!s || !mon) return;
+    (s.seen ||= {})[pos.name || mon.species] = { species: mon.species, hp: mon.hp, maxhp: mon.maxhp, status: mon.status || null, fainted: !!mon.fainted };
+  };
   // A held item changes ('' = consumed or removed). itemLost marks a loss since the
   // Pokémon switched in: Unburden doubles Speed until it switches out or gains an item.
   const setItem = (pos, item) => {
@@ -100,11 +106,12 @@ export function applyLine(state, line) {
                     moveActions: 0, protectStreak: 0, protectedTurn: -1, lastMove: null };
       Object.assign(mon, sideOf(pos).known[mon.species] || {});   // remembered item/ability
       sideOf(pos).active[pos.slot] = mon;
+      remember(pos);
       break;
     }
     case 'detailschange': case '-formechange': {
       const mon = activeOf(parsePos(parts[2]));
-      if (mon) { mon.species = speciesFromDetails(parts[3]); mon.details = parts[3]; }
+      if (mon) { mon.species = speciesFromDetails(parts[3]); mon.details = parts[3]; remember(parsePos(parts[2])); }
       break;
     }
     case '-mega': {
@@ -118,11 +125,12 @@ export function applyLine(state, line) {
       const hp = parseHP(parts[3]);
       if (hp.fainted) { mon.hp = 0; mon.fainted = true; mon.status = 'fnt'; }   // keep maxhp
       else Object.assign(mon, hp);
+      remember(parsePos(parts[2]));
       break;
     }
     case 'faint': {
       const mon = activeOf(parsePos(parts[2]));
-      if (mon) { mon.hp = 0; mon.fainted = true; mon.status = 'fnt'; }
+      if (mon) { mon.hp = 0; mon.fainted = true; mon.status = 'fnt'; remember(parsePos(parts[2])); }
       break;
     }
     case 'move': {

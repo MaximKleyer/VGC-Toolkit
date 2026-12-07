@@ -199,3 +199,22 @@ test('syncOwnSide follows the request side id', () => {
   assert.equal(st.sides.p2.pokemon[0].stats.atk, 205);
   assert.equal(st.sides.p1.pokemon.length, 0);
 });
+
+test('seen remembers every Pokemon a side has shown, with its last HP (party bar)', () => {
+  const s = newState({ id: 't', format: 'f', bot: 'smart', p1Name: 'A', p2Name: 'B' });
+  for (const line of [
+    '|switch|p2a: Heatran|Heatran, L50, M|100/100',
+    '|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100',
+    '|-damage|p2a: Heatran|42/100',
+    '|-damage|p2b: Rillaboom|0 fnt',
+    '|faint|p2b: Rillaboom',
+    '|switch|p2b: Regidrago|Regidrago, L50|100/100',
+    '|detailschange|p2a: Heatran|Heatran-Mega, L50, M',
+  ]) applyLine(s, line);
+  const seen = s.sides.p2.seen;
+  assert.deepEqual(Object.keys(seen).sort(), ['Heatran', 'Regidrago', 'Rillaboom']);
+  assert.equal(seen.Heatran.hp, 42);
+  assert.equal(seen.Heatran.species, 'Heatran-Mega');
+  assert.equal(seen.Rillaboom.fainted, true);
+  assert.equal(seen.Regidrago.hp, 100);
+});

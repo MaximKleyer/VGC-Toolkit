@@ -52,10 +52,10 @@ export default function PasteTeamCards({ paste, empty }) {
               <div className="ptc-id">
                 <div className="ptc-name" title={s.species}>{s.nickname ? `${s.nickname} (${mon?.name || s.species})` : (mon?.name || s.species)}</div>
                 <div className="ptc-types">{types.map((t) => <TypeChip key={t} t={t} />)}</div>
-                <div className="ptc-item" title={s.item || 'no item'}>
-                  {s.item ? <><ItemIcon name={s.item} size={20} /> <span>{s.item}</span></> : <span className="dim">no item</span>}
-                </div>
               </div>
+            </div>
+            <div className="ptc-item" title={s.item || 'no item'}>
+              {s.item ? <><ItemIcon name={s.item} size={20} /> <span>{s.item}</span></> : <span className="dim">no item</span>}
             </div>
             <div className="ptc-meta small">
               {s.ability && <span title="Ability">{s.ability}</span>}
@@ -65,16 +65,16 @@ export default function PasteTeamCards({ paste, empty }) {
                 </span>
               )}
             </div>
-            {s.spread && (
-              <div className="ptc-spread mono small" title="Stat Points">
-                {s.spread.split('/').map((part) => {
-                  const [n, stat] = part.trim().split(/\s+/);
-                  return <span key={stat}><b>{n}</b> {STAT[stat] || stat}</span>;
-                })}
-              </div>
-            )}
+            {/* All six stats in fixed cells, so every card has the same rows. */}
+            <div className="ptc-spread mono small" title="Stat Points">
+              {Object.keys(STAT).map((stat) => {
+                const n = Number((s.spread.split('/').map((x) => x.trim().split(/\s+/)).find(([, k]) => k === stat) || [0])[0]) || 0;
+                return <span key={stat} className={n ? '' : 'zero'}><b>{n}</b> {stat}</span>;
+              })}
+            </div>
             <ul className="ptc-moves small">
-              {s.moves.map((mv) => {
+              {[...s.moves, '', '', '', ''].slice(0, 4).map((mv, mi) => {
+                if (!mv) return <li key={`empty-${mi}`} className="empty">&nbsp;</li>;
                 const info = moveDb?.[mv];
                 return (
                   <li key={mv} title={info?.short_desc} style={{ '--mt': TYPE_HEX[info?.type] || 'var(--border)' }}>

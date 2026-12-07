@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { TypeChip, FieldEffects } from './shared.jsx';
+import { TypeChip, FieldEffects, ItemIcon } from './shared.jsx';
 
 // Presentational pieces for the Battle tab: sprites, coloured names (you =
 // blue, opponent = red), HP, the field strip (weather / terrain / room / side
@@ -83,7 +83,7 @@ const STAT_SHORT = { atk: 'Atk', def: 'Def', spa: 'SpA', spd: 'SpD', spe: 'Spe',
 // ability) above its sprite. `targetable` makes it a click target while a move
 // is being aimed; `marks` are the actions already aimed at it; `badge` is the
 // action chosen for one of your own. anim: 'attack' | 'hit' | null.
-export function Battler({ mon, side, back, exact, anim, targetable, marks = [], onClick, badge }) {
+export function Battler({ mon, side, back, exact, anim, targetable, marks = [], onClick, badge, types = [], itemLabel }) {
   const cls = ['battler', side, mon?.fainted && 'fainted', anim && `anim-${anim}`, targetable && 'targetable',
     marks.length && 'targeted', !mon && 'empty'].filter(Boolean).join(' ');
   if (!mon) return <div className={cls}><div className="battler-sprite"><span className="dim small">empty</span></div></div>;
@@ -101,14 +101,23 @@ export function Battler({ mon, side, back, exact, anim, targetable, marks = [], 
           )}
         </div>
         <HpBar mon={mon} exact={exact} />
-        {(boosts.length > 0 || mon.item || mon.ability) && (
+        {(types.length > 0 || mon.item || itemLabel || mon.ability) && (
+          <div className="plate-info">
+            {types.map((t) => <TypeChip key={t} t={t} />)}
+            {(itemLabel || mon.item) && (
+              <span className="plate-item" title={`Item: ${itemLabel || mon.item}`}>
+                <ItemIcon name={itemLabel || mon.item} size={18} /> <span>{itemLabel || mon.item}</span>
+              </span>
+            )}
+            {mon.itemLost && !mon.item && <span className="dim small" title="Its item was used or removed">no item</span>}
+          </div>
+        )}
+        {mon.ability && <div className="plate-ability dim small" title="Ability">{mon.ability}</div>}
+        {boosts.length > 0 && (
           <div className="plate-meta">
             {boosts.map(([k, v]) => (
               <span key={k} className={`stage ${v > 0 ? 'up' : 'down'}`}>{STAT_SHORT[k] || k} {v > 0 ? '+' : '−'}{Math.abs(v)}</span>
             ))}
-            {(mon.item || mon.ability) && (
-              <span className="dim small">{mon.item ? `@ ${mon.item}` : ''}{mon.item && mon.ability ? ' · ' : ''}{mon.ability || ''}</span>
-            )}
           </div>
         )}
       </div>
@@ -119,6 +128,32 @@ export function Battler({ mon, side, back, exact, anim, targetable, marks = [], 
         {marks.length > 0 && <div className="target-mark">◎ {marks.join(' · ')}</div>}
       </div>
       {badge && <div className="battler-badge"><LogLine tokens={badge} inline /></div>}
+    </div>
+  );
+}
+
+// A side's Pokémon as a row of chips: icon, HP bar, item. `mons` are
+// {key, species, pct, fainted, active, status, item, unknown}; unknown ones (an
+// opponent's Pokémon not yet seen) show as a silhouette.
+export function PartyBar({ side, label, mons }) {
+  return (
+    <div className={`party-bar ${side}`}>
+      <span className="party-label">{label}</span>
+      {mons.map((m) => {
+        const cls = m.pct > 50 ? 'ok' : m.pct > 20 ? 'warn' : 'bad';
+        return (
+          <div key={m.key} className={`party-mon ${m.active ? 'active' : ''} ${m.fainted ? 'fainted' : ''} ${m.unknown ? 'unknown' : ''}`}
+            title={`${m.species}${m.item ? ` @ ${m.item}` : ''}${m.unknown ? ' (not seen yet)' : m.fainted ? ' (fainted)' : ` · ${m.pct}%`}`}>
+            <BattleSprite species={m.species} size={40} />
+            <div className="party-meta">
+              <span className="party-name">{m.species}</span>
+              <div className="battle-hp-bar"><div className={`battle-hp-fill ${cls}`} style={{ width: `${m.unknown ? 100 : m.pct}%` }} /></div>
+            </div>
+            {m.item && <ItemIcon name={m.item} size={18} />}
+            {m.status && m.status !== 'fnt' && <span className={`chip status-${m.status}`}>{m.status.toUpperCase()}</span>}
+          </div>
+        );
+      })}
     </div>
   );
 }
@@ -445,18 +480,37 @@ export function PressurePanel({ data }) {
     return (
       <section className="panel pressure">
         <div className="panel-title">Team preview read</div>
-        {data.preview.slice(0, 4).map((p) => (
-          <div key={p.species} className="small row-line">
-            <Name side="p2" name={p.species} />
-            {p.worst?.move ? <> threatens <Name side="p1" name={p.worst.target} /> with {p.worst.move} ({p.worst.min}–{p.worst.max}%)</> : ' threatens little'}.
-            {' '}Your answers:{' '}
-            {p.answers.length
-              ? p.answers.slice(0, 3).map((a, i) => (
-                <span key={a.answer}>{i ? ', ' : ''}<Name side="p1" name={a.answer} /> <span className="dim">({a.move} {a.max}%)</span></span>
-              ))
-              : <span className="danger">none</span>}
-          </div>
-        ))}
+        <div className="preview-read">
+          {data.preview.slice(0, 4).map((p) => (
+            <div key={p.species} className="preview-threat">
+              <div className="preview-threat-head">
+                <BattleSprite species={p.species} size={48} />
+                <div>
+                  <Name side="p2" name={p.species} />
+                  {p.worst?.move ? (
+                    <div className="small">
+                      threatens <Name side="p1" name={p.worst.target} /> with <b>{p.worst.move}</b>{' '}
+                      <span className={`mono ${p.worst.max >= 100 ? 'danger' : 'warn'}`}>{p.worst.min}–{p.worst.max}%</span>
+                    </div>
+                  ) : <div className="small dim">threatens little</div>}
+                </div>
+              </div>
+              <div className="preview-answers">
+                <span className="dim small">Your answers</span>
+                {p.answers.length
+                  ? p.answers.slice(0, 3).map((a) => (
+                    <span key={a.answer} className="preview-answer" title={`${a.answer}: ${a.move} does up to ${a.max}%`}>
+                      <BattleSprite species={a.answer} size={28} />
+                      <Name side="p1" name={a.answer} />
+                      <span className="small dim">{a.move}</span>
+                      <span className={`mono small ${a.max >= 100 ? 'ok' : ''}`}>{a.max}%</span>
+                    </span>
+                  ))
+                  : <span className="danger small">none</span>}
+              </div>
+            </div>
+          ))}
+        </div>
         <div className="dim small">Bring at least two answers to their scariest Pokémon; rule out what you will not bring, from both sides.</div>
       </section>
     );

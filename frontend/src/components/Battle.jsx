@@ -1,13 +1,13 @@
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { DataCtx } from '../App.jsx';
 import { get, post, slotsFromImport, teamMembers } from '../api.js';
-import { TypeChip, CategoryIcon, MoveTags, Toggle } from './shared.jsx';
+import { TYPE_HEX, TypeChip, CategoryIcon, MoveTags, Toggle, ItemIcon } from './shared.jsx';
 import PasteTeamCards from './PasteTeamCards.jsx';
 // The sidecar's own protocol reducer: replaying a turn client-side with it
 // guarantees the animation ends in exactly the server's state.
 import { applyLine, STALL_MOVES } from '../../../sim/protocol.mjs';
 import {
-  BattleSprite, Battler, Name, FieldStrip, PressurePanel, LogView, LogLine, StepBanner, formatLine, hpText, who,
+  BattleSprite, Battler, PartyBar, Name, FieldStrip, PressurePanel, LogView, LogLine, StepBanner, formatLine, hpText, who,
   posKey, effectiveMoveType, weatherInfo, terrainInfo, toID,
 } from './BattleView.jsx';
 
@@ -62,7 +62,7 @@ export function groupSteps(lines) {
 
 // ---------------------------------------------------------------- the tab
 export default function Battle({ team }) {
-  const { moves: moveDb, regulation, items, pokemon, teamLibrary, saveTeamEntry, oppTeam } = useContext(DataCtx);
+  const { moves: moveDb, regulation, items, pokemon, abilities: abilityList, teamLibrary, saveTeamEntry, oppTeam } = useContext(DataCtx);
   const mine = (teamLibrary || []).filter((t) => (t.kind || 'mine') !== 'opponent');
   const opps = (teamLibrary || []).filter((t) => t.kind === 'opponent');
   const oppImported = (oppTeam || []).filter((s) => s.pokemonId);
@@ -468,6 +468,76 @@ export default function Battle({ team }) {
     else { setChoices((prev) => ({ ...prev, [slot]: base(prev) })); setPicking(slot); }
   };
 
+  const pickN = battle?.teamPreview?.pick || 4;
+  // The request names moves and abilities by id ("closecombat"); show their names.
+  const moveName = (id) => Object.keys(moveDb || {}).find((n) => toID(n) === toID(id)) || id;
+  const abilityName = (id) => {
+    const want = toID(id);
+    return (abilityList || []).find((a) => toID(a) === want) || id || '';
+  };
+  // One Pokémon at team preview: sprite, types, item, ability and its four moves.
+  // (A plain function, not a component: defining a component in here would remount every render.)
+  const previewCard = ({ key, side, species, item, ability, moves, order = -1, dimmed, onClick }) => {
+    const types = typesOf(species);
+    const Tag = onClick ? 'button' : 'div';
+    return (
+      <Tag key={key} type={onClick ? 'button' : undefined} onClick={onClick}
+        className={`battle-preview-card ${side} ${order >= 0 ? 'on' : ''} ${dimmed ? 'dimmed' : ''}`}
+        style={{ '--t1': TYPE_HEX[types[0]], '--t2': TYPE_HEX[types[1]] || TYPE_HEX[types[0]] }}>
+        {order >= 0 && <span className="preview-order">{order < 2 ? `Lead ${order + 1}` : `Back ${order - 1}`}</span>}
+        <div className="preview-top">
+          <BattleSprite species={species} size={72} />
+          <div className="preview-id">
+            <Name side={side} name={monInfo(species)?.name || species} />
+            <div className="preview-types">{types.map((t) => <TypeChip key={t} t={t} />)}</div>
+            <div className="preview-item small">{item && item !== 'no item' ? <><ItemIcon name={item} size={18} /> <span>{item}</span></> : <span className="dim">no item</span>}</div>
+            {ability && <div className="small dim preview-ability">{ability}</div>}
+          </div>
+        </div>
+        <ul className="ptc-moves preview-movelist small">
+          {[...moves, '', '', '', ''].slice(0, 4).map((mv, mi) => (mv
+            ? <li key={mv} title={moveDb?.[mv]?.short_desc} style={{ '--mt': TYPE_HEX[moveDb?.[mv]?.type] || 'var(--border)' }}>
+                <CategoryIcon category={moveDb?.[mv]?.category} /> {mv}
+              </li>
+            : <li key={`e${mi}`} className="empty">&nbsp;</li>))}
+        </ul>
+      </Tag>
+    );
+  };
+
+  // Looks for the field and party bars: types by species, item names, each side's roster.
+  const monInfo = (species) => {
+    const id = String(species || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    return (pokemon || []).find((p) => p.id === id) || (pokemon || []).find((p) => p.id === `${id}-m`) || null;
+  };
+  const typesOf = (species) => monInfo(species)?.types || [];
+  const baseOf = (species) => String(species || '').split('-')[0];
+  const myItem = (species) => {
+    const own = (view.sides.p1.pokemon || []).find((p) => baseOf(p.species) === baseOf(species));
+    return own?.item ? itemName(own.item) : '';
+  };
+  const foeItem = (mon) => {
+    if (!mon || mon.itemLost) return '';
+    if (mon.item) return mon.item;
+    return (view.sides.p2.sheet || []).find((p) => baseOf(p.species) === baseOf(mon.species))?.item || '';
+  };
+  const pctOf = (m) => (m.maxhp ? Math.max(0, Math.round((m.hp / m.maxhp) * 100)) : 0);
+  const myParty = (view.sides.p1.pokemon || []).map((p) => ({
+    key: p.ident, species: p.species, pct: pctOf(p), fainted: !!p.fainted, active: p.active && !p.fainted,
+    status: p.status, item: p.item ? itemName(p.item) : '',
+  }));
+  const foeSeen = Object.values(view.sides.p2.seen || {});
+  const foeRoster = view.sides.p2.sheet?.length ? view.sides.p2.sheet : (view.sides.p2.preview || []);
+  const foeParty = foeRoster.length
+    ? foeRoster.map((p, i) => {
+      const seen = foeSeen.find((s) => baseOf(s.species) === baseOf(p.species));
+      const active = view.sides.p2.active.some((a) => a && !a.fainted && baseOf(a.species) === baseOf(p.species));
+      return { key: `${p.species}-${i}`, species: seen?.species || p.species, pct: seen ? pctOf(seen) : 100,
+               fainted: !!seen?.fainted, active, status: seen?.status, item: p.item || '', unknown: !seen };
+    })
+    : foeSeen.map((s, i) => ({ key: `${s.species}-${i}`, species: s.species, pct: pctOf(s), fainted: s.fainted,
+                               active: view.sides.p2.active.some((a) => a && !a.fainted && a.species === s.species), status: s.status, item: '' }));
+
   const bench = req?.side?.pokemon
     ? req.side.pokemon.map((p, idx) => ({ p, idx })).filter(({ p }) => !p.active && !p.condition.endsWith(' fnt'))
     : [];
@@ -598,43 +668,46 @@ export default function Battle({ team }) {
       {req?.teamPreview && (
         <section className="panel">
           <h3 className="panel-title">Team preview — bring {battle.teamPreview?.pick || 4}</h3>
-          <div className="small dim">
-            <Name side="p2" name="Opponent" />'s team{foe.sheet?.length ? ' (open team sheet: hover for sets)' : ''}
+          <div className="preview-head">
+            <Name side="p2" name="Opponent" />'s team
+            {foe.sheet?.length ? <span className="dim small"> · open team sheet</span> : null}
           </div>
           <div className="battle-preview foe-preview">
             {(foe.sheet?.length ? foe.sheet : (foe.preview || [])).map((p, i) => (
-              <div key={i} className="battle-preview-card p2"
-                title={p.moves?.length ? `${p.ability || ''}\n${p.moves.join(' / ')}` : undefined}>
-                <BattleSprite species={p.species} size={56} />
-                <Name side="p2" name={p.species} />
-                {p.item && <div className="small dim">{p.item}</div>}
-              </div>
+              previewCard({ key: i, side: 'p2', species: p.species, item: p.item, ability: p.ability, moves: p.moves || [] })
             ))}
             {!(foe.sheet?.length || foe.preview?.length) && (
               <span className="dim small">waiting for the opponent's team…</span>
             )}
           </div>
-          <div className="small dim"><Name side="p1" name="Your" /> team: click {battle.teamPreview?.pick || 4} in lead order</div>
+          <div className="preview-head">
+            <Name side="p1" name="Your" /> team
+            <span className="dim small"> · click {pickN} in order: the first two lead</span>
+          </div>
           <div className="battle-preview">
             {req.side.pokemon.map((p, i) => {
               const k = preview.indexOf(i);
-              const species = p.details.split(',')[0];
-              return (
-                <button key={p.ident} className={`battle-preview-card p1 ${k >= 0 ? 'on' : ''}`}
-                  onClick={() => setPreview(k >= 0 ? preview.filter((x) => x !== i)
-                    : preview.length < (battle.teamPreview?.pick || 4) ? [...preview, i] : preview)}>
-                  <BattleSprite species={species} size={56} />
-                  <Name side="p1" name={`${k >= 0 ? `#${k + 1} ` : ''}${species}`} />
-                  <div className="small dim">{itemName(p.item)}</div>
-                </button>
-              );
+              return previewCard({
+                key: p.ident, side: 'p1', species: p.details.split(',')[0], item: itemName(p.item),
+                ability: abilityName(p.baseAbility || p.ability), moves: (p.moves || []).map(moveName),
+                order: k, dimmed: k < 0 && preview.length >= pickN,
+                onClick: () => setPreview(k >= 0 ? preview.filter((x) => x !== i)
+                  : preview.length < pickN ? [...preview, i] : preview),
+              });
             })}
           </div>
-          <button className="primary" disabled={!ready || busy} onClick={() => submit(ready)}>Bring these</button>
+          <div className="preview-actions">
+            <span className="dim small">{preview.length} of {pickN} picked</span>
+            {preview.length > 0 && <button onClick={() => setPreview([])} disabled={busy}>Clear</button>}
+            <button className="primary" disabled={!ready || busy} onClick={() => submit(ready)}>Bring these {pickN}</button>
+          </div>
         </section>
       )}
 
+      <div className={`battle-cols ${view.started ? 'started' : ''}`}>
+      <div className="battle-main">
       {/* field + conditions */}
+      {view.started && <PartyBar side="p2" label="Opponent" mons={foeParty} />}
       {view.started && (
         <div className="battle-arena">
           <section className={`panel battle-field ${conditionsClass} ${picking !== null ? 'picking' : ''}`}>
@@ -642,6 +715,7 @@ export default function Battle({ team }) {
               {[0, 1].map((s) => {
                 const pk = `p2${'ab'[s]}`;
                 return <Battler key={pk} mon={foe.active[s]} side="p2" anim={animFor(pk)}
+                  types={typesOf(foe.active[s]?.species)} itemLabel={foeItem(foe.active[s])}
                   targetable={!!targets[pk]} onClick={() => chooseTarget(pk)} marks={marksFor(pk)} />;
               })}
             </div>
@@ -649,6 +723,8 @@ export default function Battle({ team }) {
               {[0, 1].map((s) => {
                 const pk = `p1${'ab'[s]}`;
                 return <Battler key={pk} mon={me.active[s]} side="p1" back exact anim={animFor(pk)}
+                  types={typesOf(me.active[s]?.species)}
+                  itemLabel={me.active[s] && !me.active[s].itemLost ? (me.active[s].item || myItem(me.active[s].species)) : ''}
                   targetable={!!targets[pk]} onClick={() => chooseTarget(pk)} marks={marksFor(pk)} badge={badgeFor(s)} />;
               })}
             </div>
@@ -662,7 +738,7 @@ export default function Battle({ team }) {
           <FieldStrip timers={view.fieldTimers} field={view.field} sides={view.sides} />
         </div>
       )}
-      {showReads && pressure && !playing && <PressurePanel data={pressure} />}
+      {view.started && <PartyBar side="p1" label="You" mons={myParty} />}
 
       {/* playback banner */}
       <StepBanner step={step} onSkip={() => { skipRef.current = true; }} />
@@ -683,7 +759,7 @@ export default function Battle({ team }) {
                       {benchFor(i).map(({ p, idx }) => (
                         <button key={p.ident} className={c.switch === idx + 1 ? 'on' : ''}
                           onClick={() => setChoices((prev) => ({ ...prev, [i]: { switch: idx + 1 } }))}>
-                          <Name side="p1" name={who(p.ident)} /> <span className="dim small">{hpText(p.condition)}</span>
+                          <BattleSprite species={p.details.split(',')[0]} size={32} /> <Name side="p1" name={who(p.ident)} /> <span className="dim small">{hpText(p.condition)}</span>
                         </button>
                       ))}
                       {!benchFor(i).length && !c.switch && (
@@ -697,8 +773,10 @@ export default function Battle({ team }) {
               return (
                 <div key={i} className={`battle-slot ${c.move !== undefined || c.switch ? 'chosen' : ''}`}>
                   <div className="row" style={{ alignItems: 'center' }}>
+                    <BattleSprite species={mon.details.split(',')[0]} size={40} />
                     <Name side="p1" name={who(mon.ident)} />
                     <b className="dim small">{hpText(mon.condition)}</b>
+                    {mon.item && <span className="plate-item small" title="Held item"><ItemIcon name={itemName(mon.item)} size={18} /> {itemName(mon.item)}</span>}
                     <span className="spacer" />
                     {slotReq.canMegaEvo && (
                       <button type="button" className={`mega-toggle ${c.mega ? 'on' : ''}`} disabled={busy}
@@ -760,7 +838,7 @@ export default function Battle({ team }) {
                       {benchFor(i).map(({ p, idx }) => (
                         <button key={p.ident} className={c.switch === idx + 1 ? 'on' : ''}
                           onClick={() => { setChoices((prev) => ({ ...prev, [i]: { switch: idx + 1 } })); setPicking(null); }}>
-                          <Name side="p1" name={who(p.ident)} /> <span className="dim small">{hpText(p.condition)}</span>
+                          <BattleSprite species={p.details.split(',')[0]} size={32} /> <Name side="p1" name={who(p.ident)} /> <span className="dim small">{hpText(p.condition)}</span>
                         </button>
                       ))}
                     </div>
@@ -790,6 +868,9 @@ export default function Battle({ team }) {
         </section>
       )}
       {!req && !view.ended && view.started && !playing && <p className="dim small">Waiting for the bot…</p>}
+      </div>
+      <div className="battle-aside">
+      {showReads && pressure && !playing && <PressurePanel data={pressure} />}
 
       {/* log */}
       <section className="panel">
@@ -799,6 +880,8 @@ export default function Battle({ team }) {
         </div>
         <LogView log={view.log} />
       </section>
+      </div>
+      </div>
     </div>
   );
 }
