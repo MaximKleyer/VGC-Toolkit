@@ -19,6 +19,7 @@
 import ps from 'pokemon-showdown';
 import { newState, applyLine, syncOwnSide, parsePos, parseHP, speciesFromDetails } from './protocol.mjs';
 import { decide } from './bot.mjs';
+import { decideWithSearch } from './search.mjs';
 
 const { BattleStream, getPlayerStreams, Teams } = ps;
 
@@ -142,7 +143,7 @@ const sideStats = (n) => ({
  * Play one game. `formatid` is the engine's format id (resolveFormat() applied);
  * p1Choice / p2Choice are team-preview strings ("team 1234"), null lets the bot pick. Resolves to {winner:'p1'|'p2'|null, turns, sides, errors}.
  */
-export function playGame({ formatid, dex, p1, p2, p1Choice = null, p2Choice = null, seed = null, timeoutMs = 60000 }) {
+export function playGame({ formatid, dex, p1, p2, p1Choice = null, p2Choice = null, seed = null, timeoutMs = 60000, bots = null, searchOpts = null }) {
   return new Promise((resolve) => {
     const stream = new BattleStream();
     const streams = getPlayerStreams(stream);
@@ -250,7 +251,13 @@ export function playGame({ formatid, dex, p1, p2, p1Choice = null, p2Choice = nu
           for (const i of G.sides[side].four) G.sides[side].mons[i].brought = true;
         }
         if (!choice) {
-          try { choice = decide(req, views[side], dex) || 'default'; } catch (e) { G.errors.push(`${side} bot: ${e.message}`); choice = 'default'; }
+          // bots: {p1, p2} of 'smart' (the evaluator) or 'search' (evaluator + engine lookahead).
+          const searching = bots?.[side] === 'search';
+          try {
+            choice = (searching
+              ? decideWithSearch(req, views[side], dex, { battle: stream.battle, side, foeView: views[side === 'p1' ? 'p2' : 'p1'], opts: searchOpts })
+              : decide(req, views[side], dex)) || 'default';
+          } catch (e) { G.errors.push(`${side} bot: ${e.message}`); choice = 'default'; }
         }
         write(`>${side} ${choice}`);
         return;

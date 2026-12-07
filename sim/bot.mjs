@@ -1105,7 +1105,7 @@ function legalFallback(a, slot) {
   return `move ${idx + 1}${target}`;
 }
 
-const pairText = (pair, nActive) => pair.filter((a, i) => i < nActive).map((a) => (a ? a.text : 'pass')).join(', ');
+export const pairText = (pair, nActive) => pair.filter((a, i) => i < nActive).map((a) => (a ? a.text : 'pass')).join(', ');
 
 function moveTurn(req, view, dex) {
   const { pairs, nActive } = evaluateTurn(req, view, dex);
@@ -1126,7 +1126,7 @@ export function explain(req, view, dex, n = 8) {
   }));
 }
 
-function evaluateTurn(req, view, dex) {
+export function evaluateTurn(req, view, dex) {
   const side = req.side.id || 'p2';
   const foeSide = other(side);
   const ctx = buildCtx(view, dex);

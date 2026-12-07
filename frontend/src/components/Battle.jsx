@@ -78,7 +78,7 @@ export default function Battle({ team }) {
   const [health, setHealth] = useState(null);        // null = checking, false = sidecar down
   const [formats, setFormats] = useState([]);
   const [format, setFormat] = useState(DEFAULT_FORMAT);
-  const [bot, setBot] = useState(() => (SETUP.bot === 'greedy' ? 'smart' : SETUP.bot) || 'smart');
+  const [bot, setBot] = useState(() => (SETUP.bot === 'greedy' ? 'smart' : SETUP.bot) || 'search');
   const [myPaste, setMyPaste] = useState(() => SETUP.myPaste || '');
   const [myMode, setMyMode] = useState(() => SETUP.myMode || 'builder');   // builder | paste | library
   const [myLib, setMyLib] = useState(() => SETUP.myLib || '');             // library entry id for myMode 'library'
@@ -362,6 +362,7 @@ export default function Battle({ team }) {
             </label>
             <label>Bot
               <select value={bot} onChange={(e) => setBot(e.target.value)}>
+                <option value="search">Search (plays each turn out on the engine; strongest)</option>
                 <option value="smart">Smart (damage calc + threat model)</option>
                 <option value="random">Random legal moves</option>
                 <option value="default">Showdown default choice</option>

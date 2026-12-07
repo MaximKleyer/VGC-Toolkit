@@ -305,6 +305,19 @@ npm install      # first time only (pokemon-showdown, ~140 MB unpacked)
 npm start        # http://127.0.0.1:8001 — the Vite dev server proxies /sim to it
 ```
 
+**The search bot (default opponent).** Pick **Search** in the bot list. It takes the
+smart evaluator's best six plans for itself and best four replies for you, copies the
+live battle for every pairing, plays the turn out on the real engine (twice, with
+different random seeds), scores the resulting position and picks the plan that holds
+up best (`sim/search.mjs`, about 50 simulations and 0.2 s a turn). The idea comes from
+the open-source ladder bots, which pair a policy with exact search on the simulator;
+here the policy is the existing evaluator, so there is nothing to train. In mirror
+matches it beat the smart bot 148-32 (82%) over 180 games; reproduce with
+`node sim/duel.mjs 20`. Fairness: the copies are the true battle, so it sees your
+actual SP spreads (the smart bot only sees the open team sheet), but never your choice
+for the turn, and each copy is reseeded so it cannot foresee rolls, crits or misses.
+Team preview and forced switches still use the evaluator.
+
 Flow: your team comes from the Team Builder, a saved team or a paste; the opponent is a
 **coherent ladder team** from `meta_sets.json` (`GET /api/meta/random-team`:
 a usage-weighted seed, then partners chosen by how often they actually appear
