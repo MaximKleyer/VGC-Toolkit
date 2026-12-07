@@ -174,6 +174,20 @@ script waits out the limit and caches finished events in `.cache/limitless/`
 (git-ignored, since the raw data has player names), so later runs only fetch new
 events. Only aggregates are written to the data file.
 
+**Meta sets for a new regulation.** Showdown's ladder stats for a regulation only
+appear the month after it starts, so the ingest also writes
+`vgc_toolkit/data/meta_sets_<REG>.json` for any regulation the ladder file
+(`meta_sets.json`) doesn't cover, built from the past 30 days of team sheets: up to
+three sets per Pokémon (item, nature, ability, the most common four moves). Every tool
+that uses meta sets (Threat Scan, Weakness review, playbook matchups, Team Preview,
+the practice bot, the calc's set loader and the Team Builder's **Common sets**
+buttons) picks the file for the regulation in the header and falls back to the ladder
+file. Team sheets don't show SP spreads, so each set's `spread_source` says where its
+spread came from: the ladder file when the same Pokémon runs the same nature there,
+otherwise the standard spread for the nature (`assumed`, marked `~SP` in the builder).
+Once the ladder file covers the regulation, delete `meta_sets_<REG>.json` to switch to
+real spreads (`--no-meta-sets` stops the ingest writing it again).
+
 ## Wolfe's playbook in the toolkit
 
 `docs`-free version of the notes in *Wolfe's VGC Playbook* (Wolfe Glick's course,

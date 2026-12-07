@@ -253,11 +253,128 @@ def aggregate(teams: list[dict], matches: list[tuple], start: date, end: date, e
             "pokemon": ranked, "pairs": cores(pairs, 250), "trios": cores(trios, 200)}
 
 
+# ---------- meta sets from team sheets ----------
+# Open team sheets show item, ability, nature and moves but not SP spreads. A
+# spread comes from the ladder file when the same Pokemon runs the same nature
+# there; otherwise it is the standard one for the nature.
+NATURES = {  # nature -> (boosted, lowered)
+    "Adamant": ("atk", "spa"), "Brave": ("atk", "spe"), "Lonely": ("atk", "def"), "Naughty": ("atk", "spd"),
+    "Modest": ("spa", "atk"), "Quiet": ("spa", "spe"), "Mild": ("spa", "def"), "Rash": ("spa", "spd"),
+    "Timid": ("spe", "atk"), "Jolly": ("spe", "spa"), "Hasty": ("spe", "def"), "Naive": ("spe", "spd"),
+    "Bold": ("def", "atk"), "Impish": ("def", "spa"), "Relaxed": ("def", "spe"), "Lax": ("def", "spd"),
+    "Calm": ("spd", "atk"), "Careful": ("spd", "spa"), "Sassy": ("spd", "spe"), "Gentle": ("spd", "def"),
+}
+
+
+def assumed_spread(nature: str, moves: list[str], base: dict, move_db: dict) -> dict:
+    """The textbook spread for a nature: fast attackers 2/32/32, slow or Trick
+    Room attackers 32 HP / 32 attack, defensive natures 32 HP / 32 in the boosted stat."""
+    up, down = NATURES.get(nature, (None, None))
+    cats = [move_db[m]["category"] for m in moves if m in move_db]
+    phys = cats.count("Physical") > cats.count("Special") or (
+        cats.count("Physical") == cats.count("Special") and base["atk"] >= base["spa"])
+    attack = "atk" if phys else "spa"
+    if down in ("atk", "spa") and up not in ("atk", "spa"):
+        attack = "spa" if down == "atk" else "atk"
+    spread = {"hp": 0, "atk": 0, "def": 0, "spa": 0, "spd": 0, "spe": 0}
+    offensive = bool(cats) and (cats.count("Physical") + cats.count("Special")) >= 2
+    if up == "spe":
+        spread.update({"hp": 2, attack: 32, "spe": 32})
+    elif up in ("atk", "spa"):
+        if down == "spe" or "Trick Room" in moves or base["spe"] < 75:
+            spread.update({"hp": 32, up: 32, "spd": 2})
+        else:
+            spread.update({"hp": 2, up: 32, "spe": 32})
+    elif up in ("def", "spd"):
+        spread.update({"hp": 32, up: 32, ("spd" if up == "def" else "def"): 2})
+    else:
+        spread.update({"hp": 32, attack: 32, "def": 2} if offensive else {"hp": 32, "def": 17, "spd": 17})
+    return spread
+
+
+def build_meta_sets(teams: list[dict], reg: str, resolver: Resolver, label: str, max_sets: int = 3,
+                    min_usage: float = 1.0) -> dict:
+    """meta_sets.json-shaped data from tournament team sheets (see dataio.meta_sets)."""
+    sys.path.insert(0, str(ROOT))
+    from vgc_toolkit.core import teams as team_rules
+    from vgc_toolkit.core.damage import Combatant
+    from vgc_toolkit.core.stats import SPSpread
+
+    move_db = json.loads((DATA / "moves.json").read_text(encoding="utf-8"))
+    ladder_path = DATA / "meta_sets.json"
+    ladder = json.loads(ladder_path.read_text(encoding="utf-8")) if ladder_path.exists() else {"info": {}, "pokemon": {}}
+    n_teams = len(teams)
+    seen = defaultdict(lambda: {"teams": 0, "groups": defaultdict(lambda: {"n": 0, "abilities": Counter(),
+                                                                        "movesets": Counter()}),
+                                "mates": Counter()})
+    for t in teams:
+        for pid in t["mons"]:
+            s, e = t["sets"][pid], seen[pid]
+            e["teams"] += 1
+            g = e["groups"][(s["item"] or "", s["nature"] or "Serious")]
+            g["n"] += 1
+            g["abilities"][s["ability"] or ""] += 1
+            g["movesets"][tuple(sorted(s["moves"]))] += 1
+            for other in t["mons"]:
+                if other != pid:
+                    e["mates"][other] += 1
+
+    out, dropped, assumed, borrowed = {}, 0, 0, 0
+    for pid, e in sorted(seen.items(), key=lambda kv: -kv[1]["teams"]):
+        usage = e["teams"] / n_teams * 100
+        if usage < min_usage:
+            continue
+        mon = resolver.dex[pid]
+        sets = []
+        groups = sorted(e["groups"].items(), key=lambda kv: -kv[1]["n"])[:max_sets]
+        shown = sum(g["n"] for _, g in groups) or 1
+        for (item, nature), g in groups:
+            if g["n"] < max(2, e["teams"] * 0.04):
+                continue
+            moves = list(g["movesets"].most_common(1)[0][0])
+            ability = g["abilities"].most_common(1)[0][0] or None
+            if ability not in mon["abilities"]:
+                ability = mon["abilities"][0] if mon["abilities"] else None
+            same = [s for s in ladder["pokemon"].get(pid, {}).get("sets", []) if s["alignment"] == nature]
+            if same:
+                spread, source = same[0]["spread"], f"ladder ({ladder['info'].get('label', 'ladder')})"
+                borrowed += 1
+            else:
+                spread, source = assumed_spread(nature, moves, mon["base"], move_db), "assumed"
+                assumed += 1
+            member = team_rules.TeamMember(
+                combatant=Combatant(pid, spread=SPSpread.from_dict(spread), alignment=nature,
+                                    ability=ability, item=item or None), moves=moves)
+            if team_rules.validate_member(member, reg):
+                dropped += 1
+                continue
+            sets.append({"name": f"{item or 'No item'} {nature}", "alignment": nature, "spread": spread,
+                         "item": item or None, "ability": ability, "moves": moves,
+                         "weight": round(g["n"] / shown, 3), "spread_source": source})
+        if sets:
+            out[pid] = {"name": mon["name"], "usage": round(usage, 2), "sets": sets, "_mates": e["mates"],
+                        "_teams": e["teams"]}
+    for pid, entry in out.items():
+        mates, total = entry.pop("_mates"), entry.pop("_teams")
+        entry["teammates"] = [{"pokemon_id": o, "share": round(n / total, 4)}
+                              for o, n in mates.most_common(30) if o in out][:12]
+    print(f"{reg} meta sets: {len(out)} Pokemon, {sum(len(v['sets']) for v in out.values())} sets "
+          f"({borrowed} with ladder spreads, {assumed} with assumed spreads, {dropped} dropped as not legal)")
+    return {"info": {"label": label, "regulation": reg, "source": "tournaments",
+                     "note": "Sets from Limitless open team sheets. Team sheets don't show SP spreads: each "
+                             "set's spread_source says whether its spread comes from the ladder file "
+                             "(same Pokemon and nature) or is the standard spread for its nature.",
+                     "sources": [{"metagame": "Limitless online tournaments", "teams": n_teams}]},
+            "pokemon": out}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--min-players", type=int, default=16)
     ap.add_argument("--regulations", nargs="+", default=list(REG_START))
     ap.add_argument("--delay", type=float, default=0.35, help="seconds between API requests")
+    ap.add_argument("--no-meta-sets", action="store_true",
+                    help="don't write meta_sets_<REG>.json for regulations the ladder file doesn't cover")
     ap.add_argument("--offline", action="store_true",
                     help="rebuild from cached events only (one request, for the event list)")
     args = ap.parse_args()
@@ -339,6 +456,17 @@ def main() -> None:
             ev = sum(1 for d in b["events"] if d > lo)
             windows[key] = aggregate(ts, ms, max(start, lo + timedelta(days=1)), end, ev, resolver)
         out["regulations"][reg] = windows
+        # A regulation the ladder file doesn't cover yet gets tournament-built meta sets,
+        # so the Threat Scan, Weakness review and Team Preview know its metagame.
+        ladder_reg = None
+        if (DATA / "meta_sets.json").exists():
+            ladder_reg = json.loads((DATA / "meta_sets.json").read_text(encoding="utf-8")).get("info", {}).get("regulation")
+        if reg != ladder_reg and not args.no_meta_sets:
+            recent = [t for t in b["teams"] if t["day"] > cut]
+            label = f"tournaments {max(start, cut + timedelta(days=1)).isoformat()} to {end.isoformat()}"
+            meta = build_meta_sets(recent, reg, resolver, label)
+            if meta["pokemon"]:
+                (DATA / f"meta_sets_{reg}.json").write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")
         w = windows["all"]
         print(f"{reg}: {w['events']} events, {w['teams']} teams, {w['matches']} matches, "
               f"{len(w['pokemon'])} Pokemon ({w['from']} to {w['to']}); "

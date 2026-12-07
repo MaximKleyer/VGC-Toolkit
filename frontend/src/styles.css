@@ -544,7 +544,18 @@ button.big { padding: 12px; font-size: 15px; }
 
 .editor .editor-head { display: flex; align-items: center; gap: 12px; }
 .editor-pick { flex: 1; max-width: 320px; }
-.editor-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+/* Moves | ability, item, alignment | stat points; the last pair stacks on mid widths. */
+.editor-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr); gap: 20px; align-items: start; }
+@media (max-width: 1500px) {
+  .editor-grid { grid-template-columns: 1fr 1fr; }
+  .editor-grid > .editor-col:last-child { grid-column: 1 / -1; }
+}
+.common-sets { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.common-sets-label { font-size: 11px; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-right: 4px; }
+.common-sets-label .dim { text-transform: none; letter-spacing: 0; font-weight: 400; }
+.set-btn { display: inline-flex; gap: 6px; align-items: baseline; padding: 4px 10px; border-radius: 999px; font-size: 12px; }
+.set-btn b { font-weight: 600; }
+.set-btn.on { border-color: var(--ok); color: var(--ok); }
 .editor-col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .editor-col h4 {
   margin: 8px 0 0; font-size: 11px; text-transform: uppercase;

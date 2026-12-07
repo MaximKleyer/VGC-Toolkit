@@ -20,7 +20,7 @@ from vgc_toolkit.core import damage, dataio, stats, teams
 
 def _pool(regulation: str, top_n: int) -> list[tuple[str, dict]]:
     dex = dataio.pokedex()
-    meta = dataio.meta_sets().get("pokemon", {})
+    meta = dataio.meta_sets(regulation).get("pokemon", {})
     pool = [(pid, m) for pid, m in meta.items()
             if pid in dex and regulation in dex[pid].get("regulations", []) and m.get("sets")]
     pool.sort(key=lambda kv: -kv[1].get("usage", 0))

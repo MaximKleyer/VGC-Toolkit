@@ -505,8 +505,10 @@ def meta_random_team(regulation: str = dataio.DEFAULT_REGULATION,
 
 
 @router.get("/meta/sets")
-def get_meta_sets():
-    return dataio.meta_sets()
+def get_meta_sets(regulation: str | None = None):
+    """Meta sets for a regulation (default: the current one). A regulation
+    without its own file falls back to the ladder file."""
+    return dataio.meta_sets(regulation)
 
 
 @router.post("/matchup/suggest")

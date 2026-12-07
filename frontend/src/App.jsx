@@ -58,6 +58,7 @@ const TAB_KEY = 'vgc-toolkit-tab-v1';
 
 export default function App() {
   const [staticData, setStaticData] = useState(null);
+  const [metaSets, setMetaSets] = useState(null);   // for the selected regulation
   const [pokemon, setPokemon] = useState(null);
   const [abilities, setAbilities] = useState([]);
   const [abilityInfo, setAbilityInfo] = useState({});   // what each ability does (tooltips)
@@ -154,6 +155,10 @@ export default function App() {
     ])
       .then(([list, abilityNames, abilityText, itemList]) => {
         if (!live) return;
+        // Meta sets follow the regulation: a new one uses tournament-built sets
+        // until its ladder stats exist (scripts/ingest_limitless.py).
+        get(`/meta/sets?regulation=${encodeURIComponent(regulation)}`)
+          .then((m) => live && setMetaSets(m)).catch(() => {});
         list.sort((a, b) => a.name.localeCompare(b.name));
         setPokemon(list);
         setAbilities(abilityNames);
@@ -166,10 +171,10 @@ export default function App() {
 
   // Memoised so context consumers don't re-render on unrelated App state.
   const data = React.useMemo(
-    () => ({ ...staticData, items, pokemon, abilities, abilityInfo, regulation, regulations: regs,
+    () => ({ ...staticData, ...(metaSets ? { metaSets } : {}), items, pokemon, abilities, abilityInfo, regulation, regulations: regs,
              setRegulation, dataVersion, refreshData,
              oppTeam, setOppTeam, teamLibrary, saveTeamEntry, deleteTeamEntry }),
-    [staticData, items, pokemon, abilities, abilityInfo, regulation, regs, dataVersion, refreshData,
+    [staticData, metaSets, items, pokemon, abilities, abilityInfo, regulation, regs, dataVersion, refreshData,
      oppTeam, teamLibrary, saveTeamEntry, deleteTeamEntry]);
 
   if (error)

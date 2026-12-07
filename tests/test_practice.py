@@ -30,7 +30,7 @@ class TestRandomMetaTeam:
         for s in range(60):
             for m in practice.random_meta_team("M-B", seed=s):
                 counts[m.combatant.pokemon_id] = counts.get(m.combatant.pokemon_id, 0) + 1
-        top = max(dataio.meta_sets()["pokemon"].items(), key=lambda kv: kv[1]["usage"])[0]
+        top = max(dataio.meta_sets("M-B")["pokemon"].items(), key=lambda kv: kv[1]["usage"])[0]
         assert counts.get(top, 0) >= 20
 
     def test_paste_round_trips_through_the_importer(self):

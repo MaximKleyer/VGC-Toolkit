@@ -60,3 +60,33 @@ def test_endpoint_shapes():
         assert {"usage", "win_rate", "teammates", "matchups", "trend"} <= set(top)
     assert c.get("/api/tournament-stats", params={"regulation": "M-A"}).json()["available"] is False
     assert c.get("/api/tournament-stats", params={"window": "7d"}).status_code == 422
+
+
+def test_meta_sets_follow_the_regulation():
+    """A regulation with its own tournament-built file uses it; others use the ladder file."""
+    from vgc_toolkit.core import dataio
+    assert dataio.meta_sets_path("M-B").name == "meta_sets.json"
+    own = dataio.meta_sets_path("M-D")
+    if own.name == "meta_sets_M-D.json":
+        md = dataio.meta_sets("M-D")
+        assert md["info"]["regulation"] == "M-D" and md["info"]["source"] == "tournaments"
+        entry = next(iter(md["pokemon"].values()))
+        assert {"name", "alignment", "spread", "item", "ability", "moves", "weight", "spread_source"} <= set(entry["sets"][0])
+        assert sum(entry["sets"][0]["spread"].values()) <= 66
+        r = TestClient(app).get("/api/meta/sets", params={"regulation": "M-D"}).json()
+        assert r["info"]["regulation"] == "M-D"
+    assert TestClient(app).get("/api/meta/sets", params={"regulation": "M-C"}).json()["info"].get("regulation") != "M-D"
+
+
+def test_assumed_spreads_fit_the_nature():
+    base = {"hp": 91, "atk": 90, "def": 106, "spa": 130, "spd": 106, "spe": 77}
+    moves = {m: {"category": c} for m, c in [("Heat Wave", "Special"), ("Earth Power", "Special"),
+                                             ("Protect", "Status"), ("Trick Room", "Status"), ("Iron Head", "Physical")]}
+    fast = ingest.assumed_spread("Timid", ["Heat Wave", "Earth Power", "Protect"], base, moves)
+    assert fast == {"hp": 2, "atk": 0, "def": 0, "spa": 32, "spd": 0, "spe": 32}
+    slow = ingest.assumed_spread("Quiet", ["Heat Wave", "Earth Power", "Trick Room"], base, moves)
+    assert slow["hp"] == 32 and slow["spa"] == 32 and slow["spe"] == 0
+    wall = ingest.assumed_spread("Bold", ["Heat Wave", "Protect"], base, moves)
+    assert wall["hp"] == 32 and wall["def"] == 32
+    for s in (fast, slow, wall):
+        assert sum(s.values()) <= 66

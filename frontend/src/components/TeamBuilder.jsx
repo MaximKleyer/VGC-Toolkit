@@ -106,6 +106,42 @@ function MegaSwitch({ slot, mon, onChange, compact }) {
   );
 }
 
+// One-click sets for this Pokémon from the regulation's meta data (tournament
+// team sheets, or the ladder for older regulations).
+function CommonSets({ slot, mon, onChange }) {
+  const { metaSets } = useContext(DataCtx) || {};
+  const entry = metaSets?.pokemon?.[slot.pokemonId];
+  if (!entry?.sets?.length) return null;
+  const apply = (s) => onChange({
+    ...slot, alignment: s.alignment, spread: { ...s.spread },
+    ability: s.ability || '', item: mon.mega_stone || s.item || '', itemUserSet: !!s.item,
+    moves: [...s.moves, '', '', '', ''].slice(0, 4),
+  });
+  const same = (s) => s.alignment === slot.alignment && (mon.mega_stone || (s.item || '') === (slot.item || ''))
+    && s.moves.every((m) => slot.moves.includes(m))
+    && Object.keys(s.spread).every((k) => s.spread[k] === slot.spread[k]);
+  return (
+    <div className="common-sets">
+      <span className="common-sets-label" title={metaSets.info?.note || ''}>
+        Common sets <span className="dim">· {metaSets.info?.label || 'meta'} · {entry.usage}% usage</span>
+      </span>
+      {entry.sets.map((s) => (
+        <button key={s.name} type="button" className={`set-btn ${same(s) ? 'on' : ''}`}
+          title={[s.moves.join(' / '),
+            Object.entries(s.spread).filter(([, v]) => v).map(([k, v]) => `${v} ${k}`).join(' / '),
+            s.spread_source === 'assumed' ? 'Spread assumed: team sheets do not show SP, so this is the standard spread for the nature'
+              : s.spread_source ? `Spread from the ${s.spread_source}` : '',
+          ].filter(Boolean).join('\n')}
+          onClick={() => apply(s)}>
+          <b>{s.name}</b>
+          <span className="mono dim">{Math.round(s.weight * 100)}%</span>
+          {s.spread_source === 'assumed' && <span className="dim" aria-label="spread assumed">~SP</span>}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 function SlotEditor({ slot, onChange, onClose, errors }) {
   const { abilityInfo } = useContext(DataCtx) || {};
   const { mon, error: monError } = useFullMon(slot.pokemonId);
@@ -146,6 +182,7 @@ function SlotEditor({ slot, onChange, onClose, errors }) {
         <button onClick={onClose}>Close ×</button>
       </div>
 
+      {mon && <CommonSets slot={slot} mon={mon} onChange={onChange} />}
       {mon && (
         <div className="editor-grid">
           <div className="editor-col">
@@ -155,6 +192,8 @@ function SlotEditor({ slot, onChange, onClose, errors }) {
               <MoveSelect key={i} moves={learnset} value={m} onChange={(v) => setMove(i, v)}
                 autoFocus={i === 0 && slot.moves.every((x) => !x)} />
             ))}
+          </div>
+          <div className="editor-col">
             <h4>Ability</h4>
             <div className="ability-list">
               {mon.abilities.map((a) => (

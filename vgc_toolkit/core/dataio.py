@@ -77,7 +77,7 @@ def clear_cache() -> None:
     """Invalidate loaded data (call after re-running ingestion scripts)."""
     _load.cache_clear()
     pokedex.cache_clear()
-    meta_sets.cache_clear()
+    _meta_cache.clear()
 
 
 # ---------- user ability overrides ----------
@@ -160,13 +160,28 @@ def get_learnset(pokemon_id: str) -> dict:
     return ls
 
 
-@lru_cache(maxsize=1)
-def meta_sets() -> dict:
-    """Ladder meta sets (optional data file; empty dict when absent)."""
-    path = DATA_DIR / "meta_sets.json"
+_meta_cache: dict = {}
+
+
+def meta_sets_path(regulation: str | None = None) -> Path:
+    """The meta-sets file for a regulation: meta_sets_<REG>.json when one exists
+    (built from tournaments by scripts/ingest_limitless.py while a new
+    regulation has no ladder stats yet), else the ladder file meta_sets.json."""
+    own = DATA_DIR / f"meta_sets_{regulation or DEFAULT_REGULATION}.json"
+    return own if own.exists() else DATA_DIR / "meta_sets.json"
+
+
+def meta_sets(regulation: str | None = None) -> dict:
+    """Meta sets for a regulation (default: the current one). Optional data;
+    an empty shell when no file exists."""
+    path = meta_sets_path(regulation)
     if not path.exists():
         return {"info": {}, "pokemon": {}}
-    return json.loads(path.read_text())
+    mtime = path.stat().st_mtime
+    hit = _meta_cache.get(path)
+    if not hit or hit[0] != mtime:
+        hit = _meta_cache[path] = (mtime, json.loads(path.read_text(encoding="utf-8")))
+    return hit[1]
 
 
 TOURNAMENT_STATS_PATH = DATA_DIR / "tournament_stats.json"

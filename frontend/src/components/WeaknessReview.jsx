@@ -119,7 +119,7 @@ export default function WeaknessReview({ slots }) {
         <>
           <p className="small dim">
             Theory finds candidates; only games against capable players confirm them. Grades are one-on-one estimates against
-            the top ladder sets, using {result.data.label} ({result.data.regulation})
+            the top meta sets, using {result.data.label} ({result.data.regulation})
             {result.terrain !== 'none' ? `, with ${result.terrain} terrain up` : ''}.
           </p>
           {result.data.stale && (

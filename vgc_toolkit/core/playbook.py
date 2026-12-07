@@ -514,7 +514,7 @@ def _offense(ms: list[Member], regulation: str) -> list[Check]:
     atk_types = sorted({d["type"] for m in ms for d in m.damaging})
     if atk_types:
         walls = []
-        usage = {pid: v["usage"] for pid, v in dataio.meta_sets()["pokemon"].items()}
+        usage = {pid: v["usage"] for pid, v in dataio.meta_sets(regulation)["pokemon"].items()}
         for pid, mon in dataio.pokedex().items():
             if regulation not in mon.get("regulations", []):
                 continue
@@ -699,7 +699,7 @@ def _spreads(ms: list[Member]) -> list[Check]:
 
 # ---------------------------------------------------------------- matchups
 def _threat_sets(regulation: str, top_n: int) -> list[dict]:
-    meta = dataio.meta_sets()["pokemon"]
+    meta = dataio.meta_sets(regulation)["pokemon"]
     dex = dataio.pokedex()
     out = []
     for pid, entry in sorted(meta.items(), key=lambda kv: -kv[1]["usage"]):

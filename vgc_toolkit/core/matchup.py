@@ -306,7 +306,7 @@ def threat_scan(defender: Combatant, regulation: str = dataio.DEFAULT_REGULATION
         pid for pid, m in dataio.pokedex().items()
         if regulation in m.get("regulations", [])
     ]
-    meta = dataio.meta_sets()["pokemon"] if use_meta_sets else {}
+    meta = dataio.meta_sets(regulation)["pokemon"] if use_meta_sets else {}
     if use_meta_sets and meta_only:
         pool = [pid for pid in pool if pid in meta]
     threats = []
@@ -346,7 +346,7 @@ def threat_scan(defender: Combatant, regulation: str = dataio.DEFAULT_REGULATION
                        "best listed ability per move"
                        + ("; recharge and <70% accuracy moves excluded"
                           if practical else ""),
-        "meta_label": dataio.meta_sets()["info"].get("label")
+        "meta_label": dataio.meta_sets(regulation)["info"].get("label")
                       if use_meta_sets else None,
         "scanned": len(pool),
         "ohko_threats": [t for t in threats if t["ohko_chance"] > 0][:top_n],
@@ -698,7 +698,7 @@ def team_threat_scan(team: list[Combatant], regulation: str = dataio.DEFAULT_REG
                     "ohko_count": ohkos,
                     "avg_max_pct": round(avg_max, 1)})
     out.sort(key=lambda r: (r["ohko_count"], r["avg_max_pct"]), reverse=True)
-    d = dataio.meta_sets()["info"] if use_meta_sets else {}
+    d = dataio.meta_sets(regulation)["info"] if use_meta_sets else {}
     return {
         "members": [{"id": pid,
                      "name": dataio.get_pokemon(pid)["name"]}

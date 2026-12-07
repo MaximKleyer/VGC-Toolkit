@@ -280,8 +280,8 @@ def _metagame(ms: list[Member], rows: list[dict]) -> list[Check]:
     return checks
 
 
-def _strength(ms: list[Member], rows: list[dict]) -> tuple[dict, list[Check]]:
-    meta = dataio.meta_sets()["pokemon"]
+def _strength(ms: list[Member], rows: list[dict], regulation: str | None = None) -> tuple[dict, list[Check]]:
+    meta = dataio.meta_sets(regulation)["pokemon"]
     strong = [m for m in ms if meta.get(m.id, {}).get("usage", 0.0) >= 3.0]
     fund_share = len(strong) / len(ms) if ms else 0.0
     fund = "high" if fund_share >= 2 / 3 else "medium" if fund_share >= 1 / 3 else "low"
@@ -325,11 +325,11 @@ def analyze(team: list[TeamMember], regulation: str = dataio.DEFAULT_REGULATION,
     terrains = playbook._terrain_sources(ms)
     terrain = next((t for t, (m, src) in terrains.items() if src == m.ability), "none")
     rows = _threat_rows(ms, plan, terrain, regulation, top_n)
-    info = dataio.meta_sets().get("info", {})
+    info = dataio.meta_sets(regulation).get("info", {})
     data = {"label": info.get("label", "unknown"), "regulation": info.get("regulation", "unknown"),
             "stale": info.get("regulation") != regulation}
     checks = _structural(ms, plan, rows) + _luck(ms, plan, rows) + _metagame(ms, rows)
-    strength, strength_checks = _strength(ms, rows)
+    strength, strength_checks = _strength(ms, rows, regulation)
     checks += strength_checks
     return {"regulation": regulation, "data": data, "terrain": terrain, "checks": [asdict(c) for c in checks],
             "summary": {s: sum(1 for c in checks if c.status == s) for s in ("pass", "warn", "fail", "info")},

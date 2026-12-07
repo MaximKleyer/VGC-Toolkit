@@ -116,8 +116,8 @@ def _top_moves(pid: str, phys: bool) -> list[str]:
 # ----------------------------------------------------------------------------
 # opponent set resolution + field
 
-def _resolve_opp(species: str) -> dict:
-    meta = dataio.meta_sets()["pokemon"]
+def _resolve_opp(species: str, regulation: str | None = None) -> dict:
+    meta = dataio.meta_sets(regulation)["pokemon"]
     if species in meta and meta[species]["sets"]:
         s = meta[species]["sets"][0]
         return {"spread": s["spread"], "alignment": s["alignment"],
@@ -278,7 +278,7 @@ def team_preview(my_team: list[dict], opp_team: list[dict],
                         "moves": o["moves"], "usage": None, "meta": False,
                         "set_name": "your scouted set"}
         else:
-            resolved = _resolve_opp(sp)
+            resolved = _resolve_opp(sp, regulation)
         c = _opp_combatant(sp, resolved)
         opp_sides.append(_Side(c, resolved["moves"], _spe(c)))
         opp_meta.append(resolved)
