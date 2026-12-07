@@ -18,7 +18,7 @@
 
 import ps from 'pokemon-showdown';
 import { newState, applyLine, syncOwnSide, parsePos, parseHP, speciesFromDetails } from './protocol.mjs';
-import { decide } from './bot.mjs';
+import { decide, PROTECT_MOVES } from './bot.mjs';
 import { decideWithSearch } from './search.mjs';
 
 const { BattleStream, getPlayerStreams, Teams } = ps;
@@ -158,7 +158,11 @@ export function playGame({ formatid, dex, p1, p2, p1Choice = null, p2Choice = nu
     const key = (name) => { const sp = dex.species.get(name); return (sp.exists ? sp.baseSpecies : String(name)).toLowerCase(); };
     const roster = { p1: new Map(), p2: new Map() };
     for (const side of ['p1', 'p2']) teams[side].forEach((s, i) => roster[side].set(key(s.species), i));
-    const G = { winner: null, turns: 0, sides: { p1: sideStats(p1.team.length), p2: sideStats(p2.team.length) }, errors: [], choices: { ...dictated } };
+    const G = { winner: null, turns: 0, sides: { p1: sideStats(p1.team.length), p2: sideStats(p2.team.length) }, errors: [], choices: { ...dictated },
+                // Protect use per side: first-in-a-row tries, repeat tries (1/3 odds or worse), and repeats that worked.
+                protects: { p1: { first: 0, repeat: 0, repeatOk: 0 }, p2: { first: 0, repeat: 0, repeatOk: 0 } } };
+    const protAt = {};                // 'p1:0' -> { turn of its last successful Protect, team index }
+    let protTry = null;               // the repeat try waiting on its result line
     const pos = { p1: [], p2: [] };   // field slot -> team index
     const hp = { p1: [], p2: [] };    // field slot -> {hp, maxhp}
     let lastMove = null;
@@ -193,6 +197,13 @@ export function playGame({ formatid, dex, p1, p2, p1Choice = null, p2Choice = nu
           const p = parsePos(parts[2]);
           lastMove = p ? { side: p.side, idx: pos[p.side][p.slot] ?? null } : null;
           const m = p && monAt(p); if (m) m.moves += 1;
+          protTry = null;
+          if (p && PROTECT_MOVES.has(String(parts[3]).toLowerCase().replace(/[^a-z0-9]/g, ''))) {
+            const k = `${p.side}:${p.slot}`, was = protAt[k];
+            const repeat = !!was && was.turn === G.turns - 1 && was.idx === pos[p.side][p.slot];
+            G.protects[p.side][repeat ? 'repeat' : 'first'] += 1;
+            protTry = { k, side: p.side, repeat, idx: pos[p.side][p.slot] };
+          }
           break;
         }
         case '-damage': case '-heal': case '-sethp': {
@@ -222,6 +233,13 @@ export function playGame({ formatid, dex, p1, p2, p1Choice = null, p2Choice = nu
             a.dealt[victimIdx] = (a.dealt[victimIdx] || 0) + dealt;
             if (after.hp === 0 && !victim.fainted) { a.kos.push(victimIdx); victim.koedBy = attacker.idx; victim.fainted = true; }
           }
+          break;
+        }
+        case '-singleturn': {
+          if (!protTry) break;
+          protAt[protTry.k] = { turn: G.turns, idx: protTry.idx };
+          if (protTry.repeat) G.protects[protTry.side].repeatOk += 1;
+          protTry = null;
           break;
         }
         case 'faint': { const p = parsePos(parts[2]); const m = p && monAt(p); if (m) m.fainted = true; break; }

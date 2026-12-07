@@ -52,6 +52,9 @@ test('a doubles turn reduces into UI state', () => {
 
   assert.equal(st.started, true);
   assert.equal(st.turn, 2);
+  // The turn each room and Tailwind went up (the bot works out how long they have left).
+  assert.equal(st.field.since.trickroom, 1);
+  assert.equal(st.sides.p1.since.tailwind, 1);
   assert.deepEqual(st.teamPreview, { pick: 4 });
   assert.deepEqual(st.sides.p2.preview.map((p) => p.species), ['Kingambit', 'Incineroar']);
 

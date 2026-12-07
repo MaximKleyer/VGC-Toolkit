@@ -23,6 +23,8 @@ const KO_BONUS = 0.45;        // premium for removing a foe, on top of the HP fr
 const OWN_KO_COST = 0.5;      // extra cost of losing one of ours
 const INCOMING_WEIGHT = 0.85; // how much expected damage taken counts against a plan
 const TEMPO_PROTECT = 0.08;   // a protecting Pokémon does nothing else this turn
+const DELAY_FIRST = 0.65;    // a blocked hit that will come again next turn: what a first Protect still gains
+const DELAY_REPEAT = 0.12;   // the same for a second Protect in a row, with nothing to wait out
 const TEMPO_SWITCH = 0.25;
 // A Mega Evolution's stat gain lasts the whole battle; a one-turn evaluator only
 // sees this turn's damage. 0.3 is the smallest value at which Mega Staraptor still
@@ -214,8 +216,14 @@ export function buildCtx(view, dex) {
     trickroom: pseudo.includes('trickroom'), gravity: pseudo.includes('gravity'),
     conds: { p1: (view.sides.p1.conditions || []).map(toID), p2: (view.sides.p2.conditions || []).map(toID) },
     turn: view.turn || 0,
+    // Turns left (this one included) on Trick Room and each side's Tailwind; null when unknown.
+    left: {
+      trickroom: left(view.field?.since?.trickroom, 5, view.turn),
+      tailwind: { p1: left(view.sides.p1.since?.tailwind, 4, view.turn), p2: left(view.sides.p2.since?.tailwind, 4, view.turn) },
+    },
   };
 }
+const left = (since, duration, turn) => (since == null || !turn ? null : Math.max(0, duration - (turn - since)));
 
 function isGrounded(f, ctx) {
   if (ctx.gravity || f.item === 'ironball') return true;
@@ -974,11 +982,30 @@ function incomingSummary(threatsByFoe) {
 }
 
 // ---------------------------------------------------------------- joint evaluation
+/**
+ * Is there something to wait out? A second Protect in a row works one time in three, so it is
+ * only a real play when a turn gained matters: the foe's Tailwind, or a Trick Room that has
+ * them moving first, is in its last two turns. (A partner removing the threat is handled in scorePair.)
+ */
+function stallReason(X) {
+  const L = X.ctx.left;
+  if (!L) return false;
+  const wind = L.tailwind[X.foeSide];
+  if ((X.ctx.conds[X.foeSide] || []).includes('tailwind') && wind != null && wind <= 2) return true;
+  if (X.ctx.trickroom && L.trickroom != null && L.trickroom <= 2) {
+    let first = 0, n = 0;
+    for (const f of X.foes) for (const me of X.ours) { first += movesFirst(f, me, X.ctx); n += 1; }
+    return n > 0 && first / n > 0.6;
+  }
+  return false;
+}
+
 function scorePair(actions, X, threatsFor) {
   const { foes } = X;
   let score = 0;
   const denied = foes.map(() => 0);
   const block = actions.map(() => 0);
+  const delay = actions.map(() => DELAY_FIRST);
   const occupant = actions.map((a) => (a && a.kind !== 'pass' ? a.fighter : null));
   let wide = false, quick = false, redirect = -1, hhSlot = -1, protects = 0;
 
@@ -1003,7 +1030,10 @@ function scorePair(actions, X, threatsFor) {
         if (t < 0) continue;
         denied[t] = 1 - (1 - denied[t]) * (1 - pAct * h.first * (h.pKO + (1 - h.pKO) * h.flinch));
       }
-    } else if (a.kind === 'protect') { block[s] = a.pSuccess * pAct; protects++; }
+    } else if (a.kind === 'protect') {
+      block[s] = a.pSuccess * pAct; protects++;
+      if (a.fighter.protectStreak > 0 && !(X.stall ??= stallReason(X))) delay[s] = DELAY_REPEAT;
+    }
     else if (a.kind === 'wideguard') wide = true;
     else if (a.kind === 'quickguard') quick = true;
     else if (a.kind === 'redirect') redirect = s;
@@ -1040,7 +1070,7 @@ function scorePair(actions, X, threatsFor) {
   foes.forEach((f, t) => {
     const pAct = 1 - denied[t];
     if (pAct <= 0.001) return;
-    const blockEff = (s) => block[s] * (denied[t] + 0.65 * (1 - denied[t]));   // protecting only delays unless the threat dies
+    const blockEff = (s) => block[s] * (denied[t] + delay[s] * (1 - denied[t]));   // protecting only delays unless the threat dies
     const moveIds = new Set();
     occupant.forEach((me) => { if (me) for (const id of threatsFor(me)[t].keys()) moveIds.add(id); });
     let worst = 0;

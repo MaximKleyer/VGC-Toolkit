@@ -50,6 +50,8 @@ test('protects when a KO is coming and it cannot act first; not once the odds ar
   assert.equal(fresh, 'move 4', `20% Kingambit facing two faster KOs should Protect: ${fresh}`);
   const [stale] = choose(setup(2));
   assert.ok(stale.startsWith('move 2'), `with 1/9 Protect odds Sucker Punch is the play: ${stale}`);
+  const [again] = choose(setup(1));
+  assert.notEqual(again, 'move 4', `a second Protect in a row (1 in 3) with nothing to wait out is not the play: ${again}`);
 });
 
 test('Fake Out only on the first turn out', () => {

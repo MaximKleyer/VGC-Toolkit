@@ -38,7 +38,7 @@ export function newSide(name, id) {
   // preview: species seen at team preview (|poke|); sheet: full sets from Open
   // Team Sheets (|showteam|, parsed by the server since it needs the engine).
   // seen: every Pokémon this side has had on the field, by name, with its last HP (the party bar).
-  return { id, name, active: [null, null], pokemon: [], conditions: [], preview: [], sheet: [], known: {}, seen: {} };
+  return { id, name, active: [null, null], pokemon: [], conditions: [], preview: [], sheet: [], known: {}, seen: {}, since: {} };
 }
 
 export function newState({ id, format, bot, p1Name, p2Name }) {
@@ -229,6 +229,8 @@ export function applyLine(state, line) {
       if (cmd === '-fieldstart') {
         if (/Terrain$/.test(name)) state.field.terrain = name;
         else if (!state.field.pseudo.includes(name)) state.field.pseudo.push(name);
+        // The turn it went up, so the bot can tell how long a room has left.
+        (state.field.since ||= {})[name.toLowerCase().replace(/[^a-z0-9]/g, '')] = state.turn;
       } else {
         if (state.field.terrain === name) state.field.terrain = null;
         state.field.pseudo = state.field.pseudo.filter((x) => x !== name);
@@ -239,7 +241,10 @@ export function applyLine(state, line) {
       const side = sideOf(parsePos(parts[2]));
       const name = clean(parts[3]);
       if (!side) break;
-      if (cmd === '-sidestart') { if (!side.conditions.includes(name)) side.conditions.push(name); }
+      if (cmd === '-sidestart') {
+        if (!side.conditions.includes(name)) side.conditions.push(name);
+        (side.since ||= {})[name.toLowerCase().replace(/[^a-z0-9]/g, '')] = state.turn;
+      }
       else side.conditions = side.conditions.filter((x) => x !== name);
       break;
     }

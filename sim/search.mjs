@@ -24,6 +24,8 @@ export const SEARCH_DEFAULTS = {
   worst: 0.35,    // weight on the worst-case reply vs the expected one
   prior: 0.12,    // how much the evaluator's own score still counts
   flat: false,    // true: treat every tried reply as equally likely (don't trust the prediction)
+  repeat: 0.1,    // what a second Protect in a row must gain over the next plan to be picked
+  delay: 0.5,     // share of a repeat Protect's gain that counts when there is nothing to wait out
 };
 
 const other = (side) => (side === 'p1' ? 'p2' : 'p1');
@@ -78,10 +80,17 @@ function evaluate(battle, side) {
   return sideScore(battle.getSide(side)) - sideScore(battle.getSide(other(side)));
 }
 
-/** Play one turn on a copy. Forced replacements use the engine's default pick. */
-function playTurn(json, side, mine, theirs) {
+/**
+ * Play one turn on a copy. Forced replacements use the engine's default pick.
+ * `fixed` decides repeat Protects instead of rolling them: [{slot, works}].
+ */
+function playTurn(json, side, mine, theirs, fixed = []) {
   const b = cloneBattle(json);
   const foe = other(side);
+  for (const { slot, works } of fixed) {
+    const stall = b.getSide(side).active[slot]?.volatiles.stall;
+    if (stall) stall.counter = works ? 1 : 1e9;      // the engine rolls 1 in `counter`
+  }
   try {
     if (!b.choose(side, mine)) return null;                       // the plan is not legal here
     if (!b.getSide(foe).isChoiceDone() && !b.choose(foe, theirs)) b.choose(foe, 'default');
@@ -92,6 +101,27 @@ function playTurn(json, side, mine, theirs) {
     return null;
   }
   return evaluate(b, side);
+}
+
+/**
+ * A second Protect in a row is one roll that swings the whole turn, and a couple of samples
+ * of it say little: a lucky pair makes the plan look best. So both outcomes are played and
+ * weighted by the real odds. Returns [{p, fixed}] covering the plan's repeat Protects.
+ */
+function protectOutcomes(battle, side, req, planText) {
+  let outcomes = [{ p: 1, fixed: [] }];
+  planText.split(',').forEach((part, slot) => {
+    const m = /^\s*move (\d+)/.exec(part);
+    const move = m && req.active?.[slot]?.moves?.[Number(m[1]) - 1];
+    const stall = battle.getSide(side).active[slot]?.volatiles.stall;
+    if (!move || !stall || !battle.dex.moves.get(move.id).stallingMove) return;
+    const p = 1 / (stall.counter || 1);
+    outcomes = outcomes.flatMap((o) => [
+      { p: o.p * p, fixed: [...o.fixed, { slot, works: true }] },
+      { p: o.p * (1 - p), fixed: [...o.fixed, { slot, works: false }] },
+    ]);
+  });
+  return outcomes;
 }
 
 function topPlans(req, view, dex, n) {
@@ -132,19 +162,32 @@ export function searchTurn({ battle, side, req, view, foeView, dex, opts = {} })
   const wSum = weights.reduce((a, c) => a + c, 0);
 
   const json = JSON.stringify(battle.toJSON());
+  // Something worth stalling for: the foe's Tailwind or a Trick Room in its last two turns.
+  const ending = (c) => !!c && c.duration <= 2;
+  const waiting = ending(battle.getSide(foeSide).sideConditions.tailwind) || ending(battle.field.pseudoWeather.trickroom);
   let searched = 0;
   const topScore = mine[0].score;
   for (const plan of mine) {
     let expected = 0, worst = Infinity, usable = 0;
+    const outcomes = protectOutcomes(battle, side, req, plan.text);
     theirs.forEach((reply, j) => {
-      let sum = 0, n = 0;
-      for (let s = 0; s < o.samples; s++) {
-        const v = playTurn(json, side, plan.text, reply.text);
-        if (v == null) continue;
-        sum += v; n += 1; searched += 1;
+      let mean = 0, weight = 0, failed = null;
+      // Last outcome first: it is the one where every repeat Protect fails, the baseline.
+      for (const out of [...outcomes].reverse()) {
+        let sum = 0, n = 0;
+        for (let s = 0; s < o.samples; s++) {
+          const v = playTurn(json, side, plan.text, reply.text, out.fixed);
+          if (v == null) continue;
+          sum += v; n += 1; searched += 1;
+        }
+        if (!n) continue;
+        let v = sum / n;
+        // A Protect that works with nothing to wait out mostly moves the same hit to next turn.
+        if (outcomes.length > 1) { if (failed == null) failed = v; else if (!waiting) v = failed + o.delay * (v - failed); }
+        mean += out.p * v; weight += out.p;
       }
-      if (!n) return;
-      const mean = sum / n;
+      if (!weight) return;
+      mean /= weight;
       expected += (weights[j] / wSum) * mean;
       worst = Math.min(worst, mean);
       usable += weights[j] / wSum;
@@ -153,7 +196,8 @@ export function searchTurn({ battle, side, req, view, foeView, dex, opts = {} })
     expected /= usable;
     plan.expected = expected;
     plan.worst = worst;
-    plan.value = (1 - o.worst) * expected + o.worst * worst + o.prior * (plan.score - topScore);
+    plan.value = (1 - o.worst) * expected + o.worst * worst + o.prior * (plan.score - topScore)
+      - o.repeat * Math.log2(outcomes.length);
   }
   const ranked = [...mine].sort((a, b) => b.value - a.value);
   if (ranked[0].value === -Infinity) return { choice: mine[0].text, plans: mine, searched };
