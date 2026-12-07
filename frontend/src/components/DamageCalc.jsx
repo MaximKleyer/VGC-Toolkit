@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useRef, useState } from 'react';
 import { DataCtx } from '../App.jsx';
 import { post, combatant, emptySlot, SETS_KEY, loadSets } from '../api.js';
 import {
-  TYPE_HEX, MoveSelect, PokemonPicker, Sprite, StatPointsEditor, TypeChip, AbilityNote, abilityTitle,
+  TYPE_HEX, MoveSelect, PokemonPicker, ItemIcon, DamageBar, MovePill, Sprite, StatPointsEditor, TypeChip, AbilityNote, abilityTitle,
   useFullMon, useLearnset, HpBarFull, ItemPicker, CategoryIcon, MoveTags, FieldEffects
 } from './shared.jsx';
 
@@ -601,39 +601,97 @@ function CustomSets({ sets, onSave, onDelete }) {
 }
 
 /* ---------------- move list (top of page, per side) ---------------- */
-function MoveList({ sideKey, side, title, results, selected, setSelected }) {
-  const { moves: moveDb } = useContext(DataCtx) || {};
+// Who is attacking: sprite, name, types, item and ability above its move list.
+function Identity({ side, sideNo, fallback }) {
+  const { pokemon } = useContext(DataCtx) || {};
+  if (!side.pokemonId) return <div className={`calc-id side-${sideNo} empty`}><span className="dim">{fallback}</span></div>;
+  const info = (pokemon || []).find((p) => p.id === side.pokemonId);
+  const types = side.types?.length ? side.types : (info?.types || []);
+  const item = side.item || info?.mega_stone || '';
   return (
-    <div className="movelist">
-      <div className="dim small">{title}</div>
+    <div className={`calc-id side-${sideNo}`}>
+      <Sprite id={side.pokemonId} size={72} />
+      <div className="calc-id-text">
+        <div className="calc-id-name">{side.displayName || info?.name || side.pokemonId}</div>
+        <div className="calc-id-types">{types.map((t) => <TypeChip key={t} t={t} />)}</div>
+        <div className="calc-id-meta small">
+          {item ? <span className="calc-id-item"><ItemIcon name={item} size={18} /> {item}</span> : <span className="dim">no item</span>}
+          <span className="dim">{side.ability || info?.abilities?.[0] || ''}</span>
+          <span className="dim">{side.alignment}</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function MoveList({ sideKey, side, results, selected, setSelected }) {
+  const { moves: moveDb } = useContext(DataCtx) || {};
+  const sideNo = sideKey === 'p1' ? 1 : 2;
+  return (
+    <div className={`movelist side-${sideNo}`}>
+      <Identity side={side} sideNo={sideNo} fallback={`Pokémon ${sideNo}`} />
       {side.moves.map((m, i) => {
         const r = results[`${sideKey}-${i}`];
-        if (!m) return <div key={i} className="movelist-row dim">(no move)</div>;
+        if (!m) return <div key={i} className="movelist-row empty dim">(no move)</div>;
+        const info = moveDb?.[m];
+        const status = r?.category === 'Status' || info?.category === 'Status';
         return (
           <button key={i}
             className={`movelist-row ${selected === `${sideKey}-${i}` ? 'on' : ''}`}
+            style={{ '--mt': TYPE_HEX[r?.type || info?.type] || 'var(--border)' }}
             onClick={() => setSelected(`${sideKey}-${i}`)}>
             <span className="movelist-name">
-              <CategoryIcon category={moveDb?.[m]?.category} /> {m}
-              <MoveTags m={moveDb?.[m]} compact showCategory={false} showAccuracy />
+              <CategoryIcon category={info?.category} /> <b>{m}</b>
+              <MoveTags m={info} compact showCategory={false} showAccuracy />
             </span>
-            <span className="mono movelist-pct">
-              {r ? (r.category === 'Status' ? '—'
-                : `${r.pct_range[0]} – ${r.pct_range[1]}%`) : '…'}
+            <span className="movelist-pct">
+              {!r ? <span className="dim">…</span> : status ? <span className="dim">status</span> : (
+                <>
+                  <DamageBar lo={r.pct_range[0]} hi={r.pct_range[1]} tone={sideNo === 1 ? 'good' : 'bad'} />
+                  {r.ko_chances?.['1hko'] > 0 && <span className={`chip ${r.ko_chances['1hko'] === 100 ? 'ko' : ''}`}>OHKO{r.ko_chances['1hko'] < 100 ? ` ${r.ko_chances['1hko']}%` : ''}</span>}
+                </>
+              )}
               {r?.recoil && (
-                <span className="recoil" title="HP the attacker loses (recoil, Steel Beam, Life Orb)">
-                  {' '}({r.recoil.pct[0]} – {r.recoil.pct[1]}% recoil)
+                <span className="recoil mono" title="HP the attacker loses (recoil, Steel Beam, Life Orb)">
+                  {r.recoil.pct[0]}–{r.recoil.pct[1]}% recoil
                 </span>
               )}
               {r?.drain && (
-                <span className="drain" title="HP the attacker recovers">
-                  {' '}(+{r.drain.pct[0]} – {r.drain.pct[1]}%)
+                <span className="drain mono" title="HP the attacker recovers">
+                  +{r.drain.pct[0]}–{r.drain.pct[1]}%
                 </span>
               )}
             </span>
           </button>
         );
       })}
+    </div>
+  );
+}
+
+// The defender's HP after the selected hit: what is certainly left, and what might be.
+function HpAfter({ result, attacker, defender }) {
+  const max = result.defender_hp || 1;
+  const cur = result.defender_current_hp ?? max;
+  const [lo, hi] = result.damage_range;
+  const leftMin = Math.max(0, cur - hi), leftMax = Math.max(0, cur - lo);
+  const pct = (v) => `${Math.max(0, Math.min(100, (v / max) * 100))}%`;
+  const tone = leftMax === 0 ? 'ko' : leftMin === 0 ? 'maybe' : leftMax / max <= 0.5 ? 'mid' : 'ok';
+  return (
+    <div className="hp-after">
+      <div className="hp-after-mon"><Sprite id={attacker.pokemonId} size={56} /><span className="small">{attacker.displayName}</span></div>
+      <div className="hp-after-mid">
+        <div className="hp-after-move"><MovePill name={result.move} /> <span className="dim small">into</span></div>
+        <div className={`hp-after-track tone-${tone}`} title={`${defender.displayName}: ${leftMin}–${leftMax} of ${max} HP left`}>
+          <span className="hp-after-cur" style={{ width: pct(cur) }} />
+          <span className="hp-after-max" style={{ width: pct(leftMax) }} />
+          <span className="hp-after-min" style={{ width: pct(leftMin) }} />
+        </div>
+        <div className="small mono hp-after-text">
+          {leftMax === 0 ? 'Always knocked out' : `${leftMin}–${leftMax} / ${max} HP left (${Math.round((leftMin / max) * 100)}–${Math.round((leftMax / max) * 100)}%)`}
+        </div>
+      </div>
+      <div className="hp-after-mon"><Sprite id={defender.pokemonId} size={56} /><span className="small">{defender.displayName}</span></div>
     </div>
   );
 }
@@ -787,15 +845,15 @@ export default function DamageCalc({ team, preset, onPresetConsumed }) {
     <div className="page calc-page">
       <section className="panel results-top">
         <div className="movelists">
-          <MoveList sideKey="p1" side={p1} results={results}
-            selected={selected} setSelected={setSelected}
-            title={`${p1.displayName || 'POKÉMON 1'}'S MOVES`} />
-          <MoveList sideKey="p2" side={p2} results={results}
-            selected={selected} setSelected={setSelected}
-            title={`${p2.displayName || 'POKÉMON 2'}'S MOVES`} />
+          <MoveList sideKey="p1" side={p1} results={results} selected={selected} setSelected={setSelected} />
+          <div className="calc-vs" aria-hidden="true">VS</div>
+          <MoveList sideKey="p2" side={p2} results={results} selected={selected} setSelected={setSelected} />
         </div>
         {sel ? (
           <div className="sel-result">
+            {sel.category !== 'Status' && p1.pokemonId && p2.pokemonId && (
+              <HpAfter result={sel} attacker={selected.startsWith('p1') ? p1 : p2} defender={selected.startsWith('p1') ? p2 : p1} />
+            )}
             <p className="description mono copyable" role="button" tabIndex={0}
               title="Click to copy the result"
               onClick={() => copyText(sel.description)}
