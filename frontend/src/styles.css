@@ -1387,3 +1387,31 @@ input.hp-bar::-moz-range-thumb {
 @media (max-width: 1250px) {
   .calc-move-row { grid-template-columns: 1fr; }
 }
+
+/* ---- Team Builder: tournament data panel ---- */
+.tstats { display: flex; flex-direction: column; gap: 10px; grid-column: 1 / -1; }
+.ts-top { justify-content: space-between; align-items: center; }
+.ts-top .panel-title { margin: 0; }
+.ts-info { margin: 0; }
+.ts-focus { display: flex; flex-direction: column; gap: 10px; padding: 10px; border: 1px solid var(--border); border-radius: 12px; background: var(--panel-2); }
+.ts-focus-head { display: flex; gap: 12px; align-items: center; }
+.ts-focus-name { font-weight: 700; font-size: 16px; }
+.ts-stats { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; }
+.ts-stats b { font-size: 15px; }
+.ts-sets { margin-top: 2px; }
+.ts-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.ts-meta { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+.ts-col { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ts-col-head { font-size: 10.5px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); font-weight: 700; min-height: 16px; }
+.ts-seg { justify-content: flex-start; margin-bottom: 2px; }
+.ts-row { display: flex; align-items: center; gap: 8px; padding: 2px 0; border-top: 1px solid var(--overlay, var(--border)); font-size: 13px; }
+.ts-row > .ts-mon, .ts-row > .ts-core-mons { flex: 1; min-width: 0; }
+.ts-row .mono { min-width: 46px; text-align: right; }
+.ts-mon { display: inline-flex; align-items: center; gap: 6px; background: none; border: none; padding: 1px 2px; color: var(--text); text-align: left; cursor: pointer; border-radius: 6px; }
+.ts-mon:hover:not(:disabled) { background: var(--accent-soft); }
+.ts-mon span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ts-mon img, .ts-mon .sprite-fallback { flex: none; object-fit: contain; }
+.ts-core-mons { display: flex; flex-wrap: wrap; gap: 2px 8px; }
+.ts-core-ctl { gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+.tstats .ok { color: var(--ok); } .tstats .danger { color: var(--danger); }
+@media (max-width: 1000px) { .ts-cols, .ts-meta { grid-template-columns: 1fr; } }

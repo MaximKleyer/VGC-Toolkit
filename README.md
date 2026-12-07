@@ -144,6 +144,36 @@ Current snapshot: 2026-10 M-C (regmc + regmcbo3, 1760 cutoff, 1.91M battles),
 59 Pokemon / 177 sets. Powers the Threat Scan "Meta sets"
 mode, the Damage Calc meta-set dropdown, and Team Preview set resolution.
 
+## Tournament data (Limitless)
+
+The Team Builder's **Tournament data** panel shows how Pokémon actually perform in
+online tournaments, for the regulation picked in the header, with a
+**Past 30 days / Whole regulation** switch:
+
+- the selected Pokémon's usage, win rate, top-8 rate, trend, common items and moves,
+  best and most common teammates, and what it is weak or strong against
+  (head-to-head: how its teams did against teams carrying the other Pokémon);
+- for your team: suggested Pokémon for the open slots (best win rate alongside your
+  picks, with an add button) and the opposing Pokémon your picks lose to or beat;
+- a meta overview: most-used Pokémon and the best pairs and trios.
+
+Refresh it with:
+
+```
+python scripts/ingest_limitless.py            # every regulation
+python scripts/ingest_limitless.py --regulations M-D
+python scripts/ingest_limitless.py --offline  # rebuild from the local cache
+```
+
+It reads Limitless's public API (events with 16+ players) and writes
+`vgc_toolkit/data/tournament_stats.json`. The regulation comes from the event date
+(the start dates are in `REG_START` at the top of the script; add a line when a new
+regulation starts), and a team only counts if all six are legal there. The API allows
+50 requests per 5 minutes, so the first pull of a long regulation takes a while; the
+script waits out the limit and caches finished events in `.cache/limitless/`
+(git-ignored, since the raw data has player names), so later runs only fetch new
+events. Only aggregates are written to the data file.
+
 ## Wolfe's playbook in the toolkit
 
 `docs`-free version of the notes in *Wolfe's VGC Playbook* (Wolfe Glick's course,

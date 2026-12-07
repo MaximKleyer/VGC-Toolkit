@@ -169,6 +169,22 @@ def meta_sets() -> dict:
     return json.loads(path.read_text())
 
 
+TOURNAMENT_STATS_PATH = DATA_DIR / "tournament_stats.json"
+_tournament_cache: dict = {"mtime": None, "data": None}
+
+
+def tournament_stats() -> dict:
+    """Limitless tournament stats by regulation (scripts/ingest_limitless.py);
+    optional file, re-read when the ingest rewrites it."""
+    if not TOURNAMENT_STATS_PATH.exists():
+        return {"info": {}, "regulations": {}}
+    mtime = TOURNAMENT_STATS_PATH.stat().st_mtime
+    if _tournament_cache["mtime"] != mtime:
+        _tournament_cache["data"] = json.loads(TOURNAMENT_STATS_PATH.read_text(encoding="utf-8"))
+        _tournament_cache["mtime"] = mtime
+    return _tournament_cache["data"]
+
+
 # ---------- regulations ----------
 
 def regulation_meta() -> dict[str, dict]:

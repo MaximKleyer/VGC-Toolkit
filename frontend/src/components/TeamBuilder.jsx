@@ -9,6 +9,7 @@ import {
 import LiveAnalysis from './LiveAnalysis.jsx';
 import PlaybookCheck from './PlaybookCheck.jsx';
 import WeaknessReview from './WeaknessReview.jsx';
+import TournamentStats from './TournamentStats.jsx';
 import SpeedTiers from './SpeedTiers.jsx';
 import AbilityOverride from './AbilityOverride.jsx';
 
@@ -261,7 +262,7 @@ export default function TeamBuilder({ team, setTeam }) {
     setOppName('');
   };
   const [validation, setValidation] = useState(null);
-  const { regulation } = useContext(DataCtx);  // selected in the header
+  const { regulation, pokemon: allPokemon } = useContext(DataCtx);  // selected in the header
   const [paste, setPaste] = useState('');
   const [showPaste, setShowPaste] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -484,6 +485,15 @@ export default function TeamBuilder({ team, setTeam }) {
         )}
       </div>
       <PlaybookCheck slots={team} />
+      <TournamentStats slots={team}
+        activeId={active !== null ? team[active]?.pokemonId : null}
+        onAdd={(pid) => {
+          const i = team.findIndex((s) => !s.pokemonId);
+          const p = allPokemon.find((x) => x.id === pid);
+          if (i === -1 || !p) return;
+          setSlot(i, { ...emptySlot(), pokemonId: p.id, displayName: p.name, types: p.types });
+          setActive(i); setShowSpeed(false);
+        }} />
       <WeaknessReview slots={team} />
       <LiveAnalysis slots={team} />
     </div>

@@ -76,6 +76,22 @@ def list_regulations():
             "default": dataio.DEFAULT_REGULATION}
 
 
+@router.get("/tournament-stats")
+def tournament_stats(regulation: str = dataio.DEFAULT_REGULATION, window: str = "30d"):
+    """Limitless tournament stats for one regulation: window 'all' (the whole
+    regulation) or '30d' (its past 30 days). Powers the Team Builder's
+    tournament panel. `available` is False when nothing was ingested for it."""
+    if window not in ("all", "30d"):
+        raise HTTPException(status_code=422, detail="window must be 'all' or '30d'")
+    data = dataio.tournament_stats()
+    reg = data.get("regulations", {}).get(regulation)
+    base = {"regulation": regulation, "window": window, "info": data.get("info", {}),
+            "regulations": sorted(data.get("regulations", {}))}
+    if not reg or window not in reg:
+        return {**base, "available": False}
+    return {**base, "available": True, **reg[window]}
+
+
 # ---------- provisional abilities ----------
 
 class AbilitiesIn(BaseModel):

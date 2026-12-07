@@ -28,3 +28,6 @@ Thumbs.db
 
 # --- Personal course notes (paid Patreon material): stay on this machine, never pushed
 notes/
+
+# --- Local API caches (scripts/ingest_limitless.py); contain player names, never pushed
+.cache/
