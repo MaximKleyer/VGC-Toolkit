@@ -483,19 +483,23 @@ export default function TeamBuilder({ team, setTeam }) {
               : null}
           />
         )}
+        <TournamentStats slots={team}
+          activeId={active !== null ? team[active]?.pokemonId : null}
+          onAdd={(pid) => {
+            const i = team.findIndex((s) => !s.pokemonId);
+            const p = allPokemon.find((x) => x.id === pid);
+            if (i === -1 || !p) return;
+            setSlot(i, { ...emptySlot(), pokemonId: p.id, displayName: p.name, types: p.types });
+            setActive(i); setShowSpeed(false);
+          }} />
       </div>
-      <PlaybookCheck slots={team} />
-      <TournamentStats slots={team}
-        activeId={active !== null ? team[active]?.pokemonId : null}
-        onAdd={(pid) => {
-          const i = team.findIndex((s) => !s.pokemonId);
-          const p = allPokemon.find((x) => x.id === pid);
-          if (i === -1 || !p) return;
-          setSlot(i, { ...emptySlot(), pokemonId: p.id, displayName: p.name, types: p.types });
-          setActive(i); setShowSpeed(false);
-        }} />
-      <WeaknessReview slots={team} />
-      <LiveAnalysis slots={team} />
+      <div className="builder-side">
+        <PlaybookCheck slots={team} />
+      </div>
+      <div className="builder-side builder-side-2">
+        <WeaknessReview slots={team} />
+        <LiveAnalysis slots={team} />
+      </div>
     </div>
   );
 }

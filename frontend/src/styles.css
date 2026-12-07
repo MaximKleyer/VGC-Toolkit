@@ -181,7 +181,8 @@ body {
   cursor: pointer;
 }
 
-main { max-width: 1860px; margin: 0 auto; padding: 22px 28px 80px; }
+/* Fill wide monitors; the cap only stops lines getting silly on ultrawides. */
+main { max-width: 2600px; margin: 0 auto; padding: 22px 28px 80px; }
 
 /* ---- page header: the landing-page band on every tab ---- */
 .page-hero {
@@ -480,7 +481,16 @@ button.big { padding: 12px; font-size: 15px; }
 }
 
 /* ---- builder v2 ---- */
+/* Team on the left; the review panels stack in one side column, or two on wide screens. */
 .builder-layout { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 20px; align-items: start; }
+.builder-layout > .builder-main { grid-column: 1; grid-row: 1 / span 2; }
+.builder-side { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.builder-side-2 { grid-row: 2; }
+@media (min-width: 1800px) {
+  .builder-layout { grid-template-columns: minmax(0, 1fr) 420px 420px; }
+  .builder-layout > .builder-main { grid-row: 1; }
+  .builder-side-2 { grid-column: 3; grid-row: 1; }
+}
 .builder-main { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .live-analysis { display: flex; flex-direction: column; gap: 14px; position: sticky; top: 76px; }
 
@@ -607,6 +617,7 @@ input[type='range'] { accent-color: var(--accent); padding: 0; background: trans
 
 @media (max-width: 1080px) {
   .builder-layout { grid-template-columns: 1fr; }
+  .builder-layout > .builder-main, .builder-side, .builder-side-2 { grid-column: 1; grid-row: auto; }
   .live-analysis { position: static; }
   .slot-strip { grid-template-columns: repeat(3, 1fr); }
   .editor-grid { grid-template-columns: 1fr; }
