@@ -29,6 +29,7 @@ import TeamPreview from './components/TeamPreview.jsx';
 import DamageCalc from './components/DamageCalc.jsx';
 import ThreatScan from './components/ThreatScan.jsx';
 import Battle from './components/Battle.jsx';
+import Replays from './components/Replays.jsx';
 import ErrorBoundary from './components/ErrorBoundary.jsx';
 
 export const DataCtx = createContext(null);
@@ -39,6 +40,7 @@ const TABS = [
   ['threats', 'Threat Scan'],
   ['preview', 'Team Preview'],
   ['battle', 'Battle'],
+  ['replays', 'Replays'],
 ];
 
 const REGULATION_KEY = 'vgc-toolkit-regulation-v1';
@@ -53,6 +55,7 @@ const HEROES = {
   threats: ['Scout', 'Threat Scan', 'Every popular ladder set against your team: who threatens whom, and how hard.'],
   preview: ['Plan', 'Team Preview', 'See their six, choose your four and your lead, with the reasons behind each choice.'],
   battle: ['Practice', 'Battle', 'Play your team against the bot on the real Showdown engine, with a turn read every turn.'],
+  replays: ['Review', 'Replays', 'Paste your Showdown replay links: your record, picks, leads, matchups and move usage, worked out for you.'],
 };
 const TAB_KEY = 'vgc-toolkit-tab-v1';
 
@@ -242,6 +245,7 @@ export default function App() {
             sendToCalc={(p) => { setCalcPreset(p); setTab('damage'); }} />
         )}
         {tab === 'battle' && <Battle team={team} />}
+        {tab === 'replays' && <Replays />}
         </ErrorBoundary>
       </main>
     </DataCtx.Provider>

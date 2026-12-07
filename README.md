@@ -417,6 +417,20 @@ M-C usage stats exist; ingest those with `ingest_meta_sets.py --regulation
 M-C` and the bot follows. When Showdown ships a real M-C format, drop the
 synthetic entry in `sim/server.mjs`.
 
+## Replays tab (Showdown replay scouting)
+
+Paste Pokémon Showdown replay links and the tab works out your record, what each
+side brought and led, Megas, matchups against opposing Pokémon, and which moves
+you use. It follows the PASRS spreadsheet (PALKIA Academy Showdown Reporting
+Spreadsheet, by Bauerdad and v0Lt).
+
+- The browser fetches `https://replay.pokemonshowdown.com/<id>.json` directly; the backend is not involved.
+- `frontend/src/replays.js` parses the log and computes the statistics (no React, tested with
+  `node --test frontend/src/replays.test.mjs`). `frontend/src/components/Replays.jsx` is the screen.
+- Your replay list lives in the browser's localStorage (`vgc-toolkit-replays-v1`). Export and Import
+  move it between browsers; nothing is stored on the server.
+- Only Showdown replays can be read. Games played in Champions itself have no log to import.
+
 ## Data pipeline
 
 Game data originates in the `champions-speed-calc` repo (roster, alignments,
