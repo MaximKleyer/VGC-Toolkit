@@ -1437,3 +1437,32 @@ input.hp-bar::-moz-range-thumb {
 .ts-core-ctl { gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
 .tstats .ok { color: var(--ok); } .tstats .danger { color: var(--danger); }
 @media (max-width: 1000px) { .ts-cols, .ts-meta { grid-template-columns: 1fr; } }
+
+/* ---- Battle setup: teams as cards ---- */
+/* Two rows of three; one row of six when the panel is wide enough, two columns when narrow. */
+.ptc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 10px 0; }
+@media (min-width: 2300px) { .ptc { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+@media (max-width: 1300px) { .ptc { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ptc-card {
+  position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 6px;
+  padding: 12px 10px 10px; border-radius: 14px; border: 1px solid var(--border); background: var(--panel-2);
+}
+.ptc-card::before {
+  content: ''; position: absolute; inset: 0 0 auto 0; height: 4px;
+  background: linear-gradient(90deg, var(--t1, var(--accent)), var(--t2, var(--t1, var(--accent))));
+}
+.ptc-head { display: flex; gap: 8px; align-items: center; }
+.ptc-head .battle-sprite, .ptc-head .sprite-fallback { flex: none; object-fit: contain; }
+.ptc-id { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.ptc-name { font-weight: 700; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ptc-types { display: flex; gap: 4px; }
+.ptc-item { display: flex; align-items: center; gap: 4px; font-size: 12px; min-width: 0; }
+.ptc-item span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ptc-meta { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); }
+.ptc-spread { display: flex; flex-wrap: wrap; gap: 2px 8px; color: var(--muted); }
+.ptc-spread b { color: var(--text); font-weight: 600; }
+.ptc-moves { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
+.ptc-moves li { padding: 2px 6px; border-radius: 6px; border-left: 3px solid var(--mt); background: color-mix(in srgb, var(--mt) 10%, transparent); }
+.ptc-empty { margin: 14px 0; }
+.battle-opt { display: flex; align-items: center; gap: 12px; margin: 8px 0; }
+.battle-opt .switch { flex: none; }

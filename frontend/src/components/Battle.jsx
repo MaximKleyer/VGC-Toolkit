@@ -1,7 +1,8 @@
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { DataCtx } from '../App.jsx';
 import { get, post, slotsFromImport, teamMembers } from '../api.js';
-import { TypeChip, CategoryIcon, MoveTags } from './shared.jsx';
+import { TypeChip, CategoryIcon, MoveTags, Toggle } from './shared.jsx';
+import PasteTeamCards from './PasteTeamCards.jsx';
 // The sidecar's own protocol reducer: replaying a turn client-side with it
 // guarantees the animation ends in exactly the server's state.
 import { applyLine, STALL_MOVES } from '../../../sim/protocol.mjs';
@@ -85,6 +86,7 @@ export default function Battle({ team }) {
   const [oppSaveName, setOppSaveName] = useState('');
   const [oppPaste, setOppPaste] = useState(() => SETUP.oppPaste || '');
   const [oppMembers, setOppMembers] = useState(() => SETUP.oppMembers || null);
+  const [editOpp, setEditOpp] = useState(false);   // show the opponent's raw paste
   const [battle, setBattle] = useState(null);        // authoritative server state
   const [view, setView] = useState(null);            // what is drawn (lags during playback)
   const [playing, setPlaying] = useState(false);
@@ -331,15 +333,18 @@ export default function Battle({ team }) {
               ))}
             </select>
           )}
-          <textarea className="mono" rows={12} value={myPaste} readOnly={myMode !== 'paste'}
-            onChange={(e) => setMyPaste(e.target.value)}
-            placeholder={myMode === 'builder' ? 'Add Pokémon (with moves) in the Team Builder…'
-              : myMode === 'library' ? 'Pick a saved team above…' : 'Showdown paste (SP on the EVs line)…'} />
+          <PasteTeamCards paste={myPaste}
+            empty={myMode === 'builder' ? 'Add Pokémon (with moves) in the Team Builder…'
+              : myMode === 'library' ? 'Pick a saved team above…' : 'Paste a Showdown team below (SP on the EVs line).'} />
+          {myMode === 'paste' && (
+            <textarea className="mono" rows={8} value={myPaste} onChange={(e) => setMyPaste(e.target.value)}
+              placeholder="Showdown paste (SP on the EVs line)…" />
+          )}
         </section>
         <section className="panel">
           <h3 className="panel-title">Opponent (bot)</h3>
           <div className="row">
-            <button onClick={rollOpponent} disabled={busy}>🎲 Random ladder team</button>
+            <button onClick={rollOpponent} disabled={busy} title="A usage-weighted team from this regulation's meta sets">🎲 Random meta team</button>
             <label>Load a team
               <select value="" onChange={(e) => loadOpp(e.target.value)} disabled={busy}>
                 <option value="">(choose…)</option>
@@ -376,11 +381,13 @@ export default function Battle({ team }) {
               </select>
             </label>
           </div>
-          <label className="small dim" style={{ display: 'block', margin: '6px 0' }}>
-            <input type="checkbox" checked={showReads} onChange={(e) => setShowReads(e.target.checked)} />
-            {' '}Show the turn read during battles (speed order, what each side threatens, damage ranges, KO odds).
-            Off = practise reading the turn yourself; you can toggle it mid-battle too.
-          </label>
+          <div className="battle-opt">
+            <Toggle checked={showReads} onChange={(e) => setShowReads(e.target.checked)} label="Show the turn read" />
+            <span className="small dim">
+              Speed order, what each side threatens, damage ranges and KO odds. Turn it off to practise
+              reading the turn yourself; you can switch it mid-battle too.
+            </span>
+          </div>
           {health && !(health.bots || []).includes(bot) && (
             <p className="small" style={{ color: 'var(--warn)' }}>
               ⚠ The simulator sidecar on port 8001 is running older code that does not know the
@@ -392,20 +399,21 @@ export default function Battle({ team }) {
             <p className="small dim">
               {formats.find((f) => f.id === format)?.experimental
                 ? 'Reg M-C Experimental: the provisional M-C format (Reg M-B with species/learnset legality checks off), which also lets the predicted Pokémon and items in. Nothing here is a confirmed Champions addition.'
-                : 'Provisional M-C: Showdown has no M-C format yet, so this is Reg M-B with its species/learnset legality checks off (clauses, Level 50 and pick-4 still apply) and the confirmed M-C mega abilities patched in.'}
+                : 'Provisional format: Showdown has no format for this regulation yet, so this is Reg M-B with its species and learnset legality checks off (clauses, Level 50 and pick-4 still apply) and the new abilities patched in.'}
             </p>
           )}
-          {oppMembers && (
-            <p className="small dim">
-              {oppMembers.map((m) => `${m.name}${m.item ? ` @ ${m.item}` : ''}`).join(' · ')}
-            </p>
-          )}
-          <textarea className="mono" rows={10} value={oppPaste} onChange={(e) => setOppPaste(e.target.value)}
-            placeholder="Roll a random ladder team, load one above, or paste one…" />
+          <PasteTeamCards paste={oppPaste} empty="Roll a random meta team, load one above, or paste one below." />
+          {(editOpp || !oppPaste.trim()) ? (
+            <textarea className="mono" rows={10} value={oppPaste} onChange={(e) => setOppPaste(e.target.value)}
+              placeholder="Showdown paste (SP on the EVs line)…" />
+          ) : null}
           <div className="row" style={{ alignItems: 'center' }}>
             <button className="primary" onClick={start} disabled={busy || !myPaste.trim() || !oppPaste.trim()}>
               Start battle
             </button>
+            {oppPaste.trim() && (
+              <button onClick={() => setEditOpp((v) => !v)}>{editOpp ? 'Hide paste' : 'Edit paste'}</button>
+            )}
             <span className="spacer" />
             <input placeholder="Save this opponent as…" value={oppSaveName} onChange={(e) => setOppSaveName(e.target.value)}
               style={{ minWidth: 200 }} />
