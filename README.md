@@ -221,7 +221,7 @@ real spreads (`--no-meta-sets` stops the ingest writing it again).
   threats resting on one answer and two Megas pulled in opposite directions, and
   estimates fundamental against matchup strength. "Copy worksheet" exports the
   results with questions for logging real games. Personal notes and the transcript
-  go in the git-ignored `notes/wolfe/` folder (`identifying-weaknesses.md` and
+  go in the git-ignored `notes/playbook/` folder (`identifying-weaknesses.md` and
   `identifying-weaknesses-transcript.md`) and appear in the panel when present.
 - **Battle tab → turn read** (`GET /sim/battle/:id/pressure`): the three
   questions for the turn from your point of view only — speed order (Trick

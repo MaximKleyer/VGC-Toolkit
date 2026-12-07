@@ -1,7 +1,7 @@
 """Finding a team's weaknesses.
 
 The checks follow the "Identifying Weaknesses in a Team" framework (personal notes and transcript live in the
-git-ignored notes/wolfe/ folder and are served by load_notes):
+git-ignored notes/playbook/ folder and are served by load_notes):
 
 * structural weaknesses: how the Pokemon fit together, whatever the opponent is
 * exposure to luck: speed, status, critical hits, offensive pressure
@@ -47,7 +47,7 @@ DAMAGE_REDUCTION_MOVES = SCREEN_MOVES | {"Parting Shot", "Snarl"}
 WEATHER_BALL_TYPES = {"sun": "Fire", "rain": "Water", "sand": "Rock", "snow": "Ice"}
 GRADES = ("comfortable", "playable", "difficult", "scary")
 
-NOTES_DIR = Path(__file__).resolve().parents[2] / "notes" / "wolfe"
+NOTES_DIR = Path(__file__).resolve().parents[2] / "notes" / "playbook"
 NOTE_FILES = {"notes": "identifying-weaknesses.md", "transcript": "identifying-weaknesses-transcript.md"}
 
 
