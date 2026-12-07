@@ -45,6 +45,30 @@ function Rows({ title, hint, rows, mons, onFocus, cols }) {
   );
 }
 
+// One of the focus panel's three tables: the same header row and column widths in each, so they line up.
+// cols: [[heading, value(row), class or class(row), hint]].
+function FocusTable({ title, hint, extra, rows, mons, onFocus, cols }) {
+  return (
+    <div className="ts-col">
+      <div className="ts-col-top"><span className="ts-col-head" title={hint}>{title}</span>{extra}</div>
+      <table className="ts-table">
+        <thead>
+          <tr><th>Pokémon</th>{cols.map(([h, , , tip]) => <th key={h} className="num" title={tip}>{h}</th>)}</tr>
+        </thead>
+        <tbody>
+          {rows.length === 0 && <tr><td colSpan={cols.length + 1} className="dim small">Not enough games yet.</td></tr>}
+          {rows.map((r) => (
+            <tr key={r.id}>
+              <td><Mon id={r.id} mons={mons} onFocus={onFocus} size={28} /></td>
+              {cols.map(([h, value, cls]) => <td key={h} className={`num mono ${typeof cls === 'function' ? cls(r) : cls || ''}`}>{value(r)}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 function Focus({ id, data, onFocus, mateSort, setMateSort }) {
   const mons = data.pokemon;
   const m = mons[id];
@@ -60,52 +84,52 @@ function Focus({ id, data, onFocus, mateSort, setMateSort }) {
   const weak = ms.filter((r) => r.wr < 50).slice(0, 8);
   const strong = [...ms].reverse().filter((r) => r.wr > 50).slice(0, 8);
   const cut = m.top_cut - data.top_cut_base;
+  const Stat = ({ label, title, children }) => (
+    <div className="ts-stat" title={title}><div className="ts-stat-label">{label}</div><div className="ts-stat-num">{children}</div></div>
+  );
+  const Chips = ({ label, list }) => (list.length > 0 && (
+    <div className="ts-chipline">
+      <span className="ts-chip-label">{label}</span>
+      {list.map(([n, share]) => <span key={n} className="ts-chip">{n} <b className="mono">{share}%</b></span>)}
+    </div>
+  ));
+  const matchCols = [['Matches', (r) => r.games, 'dim'], ['Win rate', (r) => pct(r.wr), (r) => wrClass(r.wr)]];
   return (
     <div className="ts-focus">
       <div className="ts-focus-head">
-        <Sprite id={id} size={56} />
-        <div>
+        <div className="ts-focus-id">
+          <Sprite id={id} size={64} />
           <div className="ts-focus-name">{m.name}</div>
-          <div className="ts-stats">
-            <span title={`${m.teams} of ${data.teams} teams`}><b>{pct(m.usage)}</b> usage · #{m.rank}</span>
-            <span title={`${m.games} matches; a tie counts half`}><b className={wrClass(m.win_rate)}>{pct(m.win_rate)}</b> win rate</span>
-            <span title={`Share of its teams that finished top 8 (all teams: ${data.top_cut_base}%)`}>
-              <b className={cut >= 2 ? 'ok' : cut <= -2 ? 'danger' : ''}>{pct(m.top_cut)}</b> top 8
-            </span>
-            <span>trend <Trend v={m.trend} /></span>
-          </div>
-          <div className="ts-sets small dim">
-            {m.items.slice(0, 3).map(([n, s]) => `${n} ${s}%`).join(' · ')}
-            {m.natures[0] && ` · ${m.natures[0][0]} ${m.natures[0][1]}%`}
-          </div>
-          <div className="ts-sets small dim">{m.moves.slice(0, 6).map(([n, s]) => `${n} ${s}%`).join(' · ')}</div>
+        </div>
+        <div className="ts-stat-row">
+          <Stat label="Usage" title={`${m.teams} of ${data.teams} teams`}>{pct(m.usage)} <span className="dim small">#{m.rank}</span></Stat>
+          <Stat label="Win rate" title={`${m.games} matches; a tie counts half`}><span className={wrClass(m.win_rate)}>{pct(m.win_rate)}</span></Stat>
+          <Stat label="Top 8" title={`Share of its teams that finished top 8 (all teams: ${data.top_cut_base}%)`}>
+            <span className={cut >= 2 ? 'ok' : cut <= -2 ? 'danger' : ''}>{pct(m.top_cut)}</span>
+          </Stat>
+          <Stat label="Trend"><Trend v={m.trend} /></Stat>
+        </div>
+        <div className="ts-chips">
+          <Chips label="Items" list={m.items.slice(0, 4)} />
+          <Chips label="Nature" list={m.natures.slice(0, 2)} />
+          <Chips label="Moves" list={m.moves.slice(0, 6)} />
         </div>
       </div>
       <div className="ts-cols">
-        <div>
-          <div className="fbtn-seg ts-seg">
-            {[['best', 'Best teammates'], ['common', 'Most common']].map(([k, label]) => (
-              <button key={k} type="button" className={`fbtn ${mateSort === k ? 'on' : ''}`} onClick={() => setMateSort(k)}>{label}</button>
-            ))}
-          </div>
-          <Rows title="" rows={mateRows} mons={mons} onFocus={onFocus}
-            cols={(r) => (<>
-              <span className="mono dim" title="Share of its teams with this partner">{r.share}%</span>
-              <span className={`mono ${wrClass(r.wr)}`} title={`Win rate together · ${r.games} matches`}>{pct(r.wr)}</span>
-            </>)} />
-        </div>
-        <Rows title="Weak against" hint="Lowest win rate when its team faces a team with this Pokémon"
-          rows={weak} mons={mons} onFocus={onFocus}
-          cols={(r) => (<>
-            <span className="mono dim" title="Matches">{r.games}</span>
-            <span className={`mono ${wrClass(r.wr)}`}>{pct(r.wr)}</span>
-          </>)} />
-        <Rows title="Strong against" hint="Highest win rate when its team faces a team with this Pokémon"
-          rows={strong} mons={mons} onFocus={onFocus}
-          cols={(r) => (<>
-            <span className="mono dim" title="Matches">{r.games}</span>
-            <span className={`mono ${wrClass(r.wr)}`}>{pct(r.wr)}</span>
-          </>)} />
+        <FocusTable title="Teammates" rows={mateRows} mons={mons} onFocus={onFocus}
+          extra={(
+            <div className="fbtn-seg ts-seg">
+              {[['best', 'Best'], ['common', 'Most common']].map(([k, label]) => (
+                <button key={k} type="button" className={`fbtn ${mateSort === k ? 'on' : ''}`} onClick={() => setMateSort(k)}>{label}</button>
+              ))}
+            </div>
+          )}
+          cols={[['On its teams', (r) => `${r.share}%`, 'dim', 'Share of its teams with this partner'],
+                 ['Win rate', (r) => pct(r.wr), (r) => wrClass(r.wr), 'Win rate together']]} />
+        <FocusTable title="Weak against" hint="Lowest win rate when its team faces a team with this Pokémon"
+          rows={weak} mons={mons} onFocus={onFocus} cols={matchCols} />
+        <FocusTable title="Strong against" hint="Highest win rate when its team faces a team with this Pokémon"
+          rows={strong} mons={mons} onFocus={onFocus} cols={matchCols} />
       </div>
     </div>
   );
