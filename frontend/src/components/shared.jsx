@@ -808,7 +808,7 @@ export function HpBarFull({ baseStats, spread, alignment, pct, onChange }) {
 }
 
 export function StatPointsEditor({ baseStats, spread, alignment, onChange,
-                                  stages, onStage }) {
+                                  stages, onStage, speedMod }) {
   const { alignments } = useContext(DataCtx);
   const total = Object.values(spread).reduce((a, b) => a + b, 0);
   const finals = calcStats(baseStats, spread, alignment, alignments);
@@ -864,6 +864,11 @@ export function StatPointsEditor({ baseStats, spread, alignment, onChange,
           )}
           <span className={`mono stat-total ${totalClass}`}>
             {shown}
+            {k === 'spe' && speedMod && speedMod.mult !== 1 && (
+              <span className="spe-final" title={`In-battle Speed: ${speedMod.why}`}>
+                {' → '}{Math.floor(shown * speedMod.mult)}
+              </span>
+            )}
           </span>
         </div>
         );

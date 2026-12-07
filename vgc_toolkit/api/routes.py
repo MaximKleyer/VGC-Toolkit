@@ -217,6 +217,7 @@ class CombatantIn(BaseModel):
     current_hp_fraction: float = Field(1.0, gt=0, le=1.0)
     # Prior consecutive uses of the move (Metronome item: x1.2 each, max x2).
     move_streak: int = Field(0, ge=0, le=10)
+    weight_kg: float | None = Field(None, gt=0, le=10000)
 
     def to_combatant(self) -> damage.Combatant:
         return damage.Combatant(
@@ -225,7 +226,7 @@ class CombatantIn(BaseModel):
             alignment=self.alignment, ability=self.ability, item=self.item,
             stages=self.stages, status=self.status,
             current_hp_fraction=self.current_hp_fraction,
-            move_streak=self.move_streak,
+            move_streak=self.move_streak, weight_kg=self.weight_kg,
         )
 
 
@@ -250,6 +251,23 @@ class DamageFieldIn(BaseModel):
     steely_spirit: bool = False
     charge: bool = False
     flash_fire: bool = False
+    flower_gift_attacker: bool = False
+    flower_gift_defender: bool = False
+    tablets_of_ruin: bool = False
+    vessel_of_ruin: bool = False
+    sword_of_ruin: bool = False
+    beads_of_ruin: bool = False
+    neutralizing_gas: bool = False
+    aura_break: bool = False
+    stealth_rock: bool = False
+    spikes: int = Field(0, ge=0, le=3)
+    leech_seed: bool = False
+    salt_cure: bool = False
+    curse: bool = False
+    binding: bool = False
+    sea_of_fire: bool = False
+    aqua_ring: bool = False
+    ingrain: bool = False
 
     def to_field(self) -> damage.Field:
         return damage.Field(**self.model_dump())
@@ -260,8 +278,11 @@ class DamageRequest(BaseModel):
     defender: CombatantIn
     move: str
     field: DamageFieldIn = DamageFieldIn()
-    bp_override: int | None = None
+    bp_override: int | None = Field(None, ge=1, le=999)
     hits: int = Field(1, ge=1, le=10)
+    type_override: str | None = None
+    category_override: str | None = None
+    double_bp: bool = False
 
 
 @router.post("/damage")
@@ -273,6 +294,8 @@ def calculate_damage(req: DamageRequest):
             atk, dfn, req.move,
             damage.Field(**req.field.model_dump()),
             bp_override=req.bp_override, hits=req.hits,
+            type_override=req.type_override, category_override=req.category_override,
+            double_bp=req.double_bp,
         )
         result["description"] = damage.describe(atk, dfn, result)
         return result

@@ -52,6 +52,7 @@ export function combatant(slot) {
     status: slot.status || null,
     current_hp_fraction: (slot.hpPct ?? 100) / 100,
     move_streak: slot.moveStreak || 0,   // Metronome item: prior consecutive uses
+    weight_kg: slot.weightKg || null,    // Damage Calc weight override (Low Kick, Heavy Slam)
   };
 }
 

@@ -1348,3 +1348,32 @@ input.hp-bar::-moz-range-thumb {
 .movelist-pct .drain { color: var(--ok, #3fb950); font-size: 11px; }
 .sp-meter { height: 6px; border-radius: 3px; background: var(--panel-2); overflow: hidden; pointer-events: none; }
 .sp-meter > span { display: block; height: 100%; background: var(--accent); transition: width 0.15s; }
+
+/* ---- Damage Calc: per-move controls, hazards, copy, Speed ---- */
+.calc-moves { display: flex; flex-direction: column; gap: 6px; }
+.calc-move-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; align-items: center; }
+.move-opts { display: flex; gap: 4px; align-items: center; }
+.move-opts input, .move-opts select { padding: 3px 4px; font-size: 12px; }
+.mo-bp { width: 48px; text-align: center; }
+.mo-type { width: 84px; }
+.mo-cat { width: 78px; }
+.mo-btn { flex: none; padding: 3px 8px; }
+.field-side-sub {
+  font-size: 9.5px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted);
+  text-align: center; margin-top: 4px; padding-top: 4px; border-top: 1px dashed var(--border);
+}
+.fbtn-seg-row .fbtn { padding: 4px 2px; }
+.spikes-label { font-size: 11px; color: var(--muted); align-self: center; padding: 0 2px; }
+.description.copyable { cursor: pointer; position: relative; border-radius: 6px; padding: 2px 4px; margin: -2px -4px; }
+.description.copyable:hover { background: var(--accent-soft); }
+.description .copied { margin-left: 10px; font-size: 11px; color: var(--muted); opacity: 0; transition: opacity .15s; font-family: var(--sans, inherit); }
+.description.copyable:hover .copied, .description .copied.show { opacity: 1; }
+.description .copied.show { color: var(--ok); }
+.spe-final { color: var(--side1); font-size: 11px; white-space: nowrap; }
+.side-2 .spe-final { color: var(--side2); }
+/* Fixed total column, wide enough for "100 → 200", so the Speed note never shifts the row. */
+.statpoints-calc .stat-row { grid-template-columns: 34px 32px 1fr 48px 64px 84px; }
+.statpoints-calc .stat-total { white-space: nowrap; }
+@media (max-width: 1250px) {
+  .calc-move-row { grid-template-columns: 1fr; }
+}

@@ -90,6 +90,7 @@ class Combatant:
     current_hp_fraction: float = 1.0
     ability_active: bool = True     # e.g. pinch abilities, Flash Fire boost
     move_streak: int = 0            # prior consecutive uses of this move (Metronome item)
+    weight_kg: float | None = None  # overrides the dex weight (Low Kick, Heavy Slam ...)
 
     def resolve(self):
         mon = dataio.get_pokemon(self.pokemon_id)
@@ -120,6 +121,25 @@ class Field:
     steely_spirit: bool = False  # ally Steely Spirit: Steel moves x1.5
     charge: bool = False         # user used Charge: next Electric move x2
     flash_fire: bool = False     # Flash Fire activated: Fire moves x1.5 (attack stat)
+    flower_gift_attacker: bool = False  # ally Flower Gift in sun: Atk x1.5
+    flower_gift_defender: bool = False  # ally Flower Gift in sun: Sp. Def x1.5
+    # Whole-field effects
+    tablets_of_ruin: bool = False   # Atk x0.75 for everyone but the holder
+    vessel_of_ruin: bool = False    # Sp. Atk x0.75
+    sword_of_ruin: bool = False     # Def x0.75
+    beads_of_ruin: bool = False     # Sp. Def x0.75
+    neutralizing_gas: bool = False  # every ability is suppressed
+    aura_break: bool = False        # Fairy / Dark Aura weaken instead (x0.75)
+    # Defender-side residual damage / healing, folded into the KO chances
+    stealth_rock: bool = False
+    spikes: int = 0                 # layers, 0-3
+    leech_seed: bool = False
+    salt_cure: bool = False
+    curse: bool = False
+    binding: bool = False
+    sea_of_fire: bool = False
+    aqua_ring: bool = False
+    ingrain: bool = False
 
 
 # ---------- mechanics tables (Champions pool) ----------
@@ -208,25 +228,26 @@ WEIGHT_MOVES = WEIGHT_TARGET_MOVES | WEIGHT_RATIO_MOVES
 WEIGHT_ABILITY_MULT = {"Heavy Metal": 2.0, "Light Metal": 0.5}
 
 
-def effective_weight(mon: dict, ability: str | None) -> float | None:
+def effective_weight(mon: dict, ability: str | None, override: float | None = None) -> float | None:
     """A Pokemon's weight in kg after Heavy Metal / Light Metal, or None if unknown."""
-    kg = mon.get("weight_kg")
+    kg = override or mon.get("weight_kg")
     if not kg:
         return None
     return kg * WEIGHT_ABILITY_MULT.get(ability or "", 1.0)
 
 
 def weight_base_power(move_name: str, atk_mon: dict, atk_ability: str | None,
-                      def_mon: dict, def_ability: str | None) -> tuple[int | None, str]:
+                      def_mon: dict, def_ability: str | None,
+                      atk_kg: float | None = None, def_kg: float | None = None) -> tuple[int | None, str]:
     """(base power, note) for a weight-based move; (None, why) without weight data."""
-    dw = effective_weight(def_mon, def_ability)
+    dw = effective_weight(def_mon, def_ability, def_kg)
     if dw is None:
         return None, f"{move_name}: no weight on record for {def_mon['name']}"
     if move_name in WEIGHT_TARGET_MOVES:
         bp = (120 if dw >= 200 else 100 if dw >= 100 else 80 if dw >= 50
               else 60 if dw >= 25 else 40 if dw >= 10 else 20)
         return bp, f"{move_name}: {bp} BP ({def_mon['name']} {dw:g} kg)"
-    aw = effective_weight(atk_mon, atk_ability)
+    aw = effective_weight(atk_mon, atk_ability, atk_kg)
     if aw is None:
         return None, f"{move_name}: no weight on record for {atk_mon['name']}"
     ratio = aw / dw
@@ -256,13 +277,30 @@ def staged(stat: int, stage: int) -> int:
 
 def calculate(attacker: Combatant, defender: Combatant, move_name: str,
               field: Field | None = None, bp_override: int | None = None,
-              hits: int = 1, max_ko_hits: int = 4) -> dict:
+              hits: int = 1, max_ko_hits: int = 4, type_override: str | None = None,
+              category_override: str | None = None, double_bp: bool = False) -> dict:
     field = field or Field()
     notes: list[str] = []
 
     atk_mon, atk_ability, atk_stats = attacker.resolve()
     def_mon, def_ability, def_stats = defender.resolve()
     move = dict(dataio.get_move(move_name))
+    # Per-move overrides from the Damage Calc (BP is bp_override).
+    if type_override and type_override not in dataio.type_chart():
+        raise ValueError(f"unknown type {type_override!r}")
+    if category_override and category_override not in ("Physical", "Special"):
+        raise ValueError("category_override must be Physical or Special")
+    if type_override and type_override != move["type"]:
+        move["type"] = type_override
+        notes.append(f"{move_name}: treated as {type_override}-type")
+    if category_override and category_override != move["category"]:
+        move["category"] = category_override
+        notes.append(f"{move_name}: treated as a {category_override} move")
+    if field.neutralizing_gas:
+        if "Neutralizing Gas" not in (atk_ability, def_ability):
+            notes.append("Neutralizing Gas: abilities suppressed")
+        atk_ability = atk_ability if atk_ability == "Neutralizing Gas" else None
+        def_ability = def_ability if def_ability == "Neutralizing Gas" else None
 
     for who, ab in (("attacker", atk_ability), ("defender", def_ability)):
         if ab in UNKNOWN_ABILITIES:
@@ -390,7 +428,8 @@ def calculate(attacker: Combatant, defender: Combatant, move_name: str,
     # --- base power ---
     bp = bp_override or (100 if (weather_ball or terrain_pulse) else move["base_power"])
     if move_name in WEIGHT_MOVES and bp_override is None:
-        weight_bp, why = weight_base_power(move_name, atk_mon, atk_ability, def_mon, def_ability)
+        weight_bp, why = weight_base_power(move_name, atk_mon, atk_ability, def_mon, def_ability,
+                                           attacker.weight_kg, defender.weight_kg)
         notes.append(why)
         if weight_bp is not None:
             bp = weight_bp
@@ -411,6 +450,9 @@ def calculate(attacker: Combatant, defender: Combatant, move_name: str,
         bp *= 2
     if move_name == "Knock Off" and defender.item is not None:
         bp = math.floor(bp * 1.5)
+    if double_bp:
+        bp *= 2
+        notes.append(f"{move_name}: base power doubled")
     move["base_power_used"] = bp          # what the result reports (weight moves, Facade, Knock Off ...)
 
     bp_mods = []
@@ -453,10 +495,11 @@ def calculate(attacker: Combatant, defender: Combatant, move_name: str,
         bp_mods.append(6144)
     if field.charge and move_type == "Electric":
         bp_mods.append(8192)
+    aura = 3072 if field.aura_break else 5448
     if field.fairy_aura and move_type == "Fairy":
-        bp_mods.append(5448)
+        bp_mods.append(aura)
     if field.dark_aura and move_type == "Dark":
-        bp_mods.append(5448)
+        bp_mods.append(aura)
     # --- terrain (Gen 8+ values: x1.3 for a grounded user's matching type) ---
     terrain_boost = {"electric": "Electric", "grassy": "Grass", "psychic": "Psychic"}
     if grounded_atk and terrain_boost.get(field.terrain) == move_type:
@@ -516,6 +559,15 @@ def calculate(attacker: Combatant, defender: Combatant, move_name: str,
         atk_mods.append(6144)
     if field.flash_fire and move_type == "Fire":
         atk_mods.append(6144)
+    if field.flower_gift_attacker and effective_weather == "sun" and atk_key == "atk":
+        atk_mods.append(6144)
+    # Ruin abilities lower everyone's stat but the holder's.
+    if atk_key == "atk" and (field.tablets_of_ruin or def_ability == "Tablets of Ruin") \
+            and atk_ability != "Tablets of Ruin":
+        atk_mods.append(3072)
+    if atk_key == "spa" and (field.vessel_of_ruin or def_ability == "Vessel of Ruin") \
+            and atk_ability != "Vessel of Ruin":
+        atk_mods.append(3072)
     if atk_ability == "Transistor" and move_type == "Electric":      # Gen 9: x1.3
         atk_mods.append(5325)
     if atk_ability == "Dragon's Maw" and move_type == "Dragon":
@@ -564,6 +616,14 @@ def calculate(attacker: Combatant, defender: Combatant, move_name: str,
         defense = apply_mod(defense, 6144)
 
     def_mods = []
+    if def_key == "def" and (field.sword_of_ruin or atk_ability == "Sword of Ruin") \
+            and def_ability != "Sword of Ruin":
+        def_mods.append(3072)
+    if def_key == "spd" and (field.beads_of_ruin or atk_ability == "Beads of Ruin") \
+            and def_ability != "Beads of Ruin":
+        def_mods.append(3072)
+    if field.flower_gift_defender and field.weather == "sun" and def_key == "spd":
+        def_mods.append(6144)
     if def_ability == "Fur Coat" and def_key == "def":
         def_mods.append(8192)
     if def_ability == "Marvel Scale" and defender.status and def_key == "def":
@@ -662,6 +722,107 @@ def calculate(attacker: Combatant, defender: Combatant, move_name: str,
     out = _result(move, rolls, def_stats, defender, hits, notes, eff, max_ko_hits,
                   move_type=move_type)
     _add_recoil(out, move["name"], atk_stats["hp"], atk_ability, a_item)
+    hazard, per_turn, labels = _residual(defender, def_mon, def_ability, d_item, def_stats["hp"],
+                                         field, grounded_def)
+    if hazard or per_turn:
+        sash = bool(d_item and d_item.get("focus_sash") and hits == 1)
+        out["ko_chances"] = _ko_chance_residual(out["rolls"], out["defender_current_hp"], def_stats["hp"],
+                                                hazard, per_turn, max_ko_hits, sash)
+        out["residual"] = {"hazard": hazard, "per_turn": per_turn, "labels": labels}
+    return out
+
+
+SAND_IMMUNE_ABILITIES = {"Sand Veil", "Sand Rush", "Sand Force", "Overcoat", "Magic Guard"}
+
+
+def _residual(defender, def_mon, def_ability, d_item, max_hp, field, grounded) -> tuple[int, int, list[str]]:
+    """(entry hazard HP, net HP lost each end of turn, labels) for the defender.
+    Negative per-turn values are net healing."""
+    labels: list[str] = []
+    types = def_mon["types"]
+    magic_guard = def_ability == "Magic Guard"
+    frac = lambda n: max(1, math.floor(max_hp / n))
+    hazard = 0
+    boots = bool(d_item and d_item.get("name") == "Heavy-Duty Boots")
+    if not magic_guard and not boots:
+        if field.stealth_rock:
+            eff = dataio.type_effectiveness("Rock", types)
+            hazard += max(1, math.floor(max_hp * eff / 8))
+            labels.append("Stealth Rock")
+        if field.spikes and grounded:
+            layers = min(3, field.spikes)
+            hazard += frac({1: 8, 2: 6, 3: 4}[layers])
+            labels.append(f"{layers} layer{'s' if layers > 1 else ''} of Spikes")
+    dmg = heal = 0
+    if not magic_guard:
+        if field.leech_seed and "Grass" not in types:
+            dmg += frac(8); labels.append("Leech Seed damage")
+        if field.salt_cure:
+            dmg += frac(4 if ("Water" in types or "Steel" in types) else 8); labels.append("Salt Cure")
+        if field.curse:
+            dmg += frac(4); labels.append("Curse damage")
+        if field.binding:
+            dmg += frac(8); labels.append("trapping damage")
+        if field.sea_of_fire and "Fire" not in types:
+            dmg += frac(8); labels.append("Sea of Fire damage")
+        if defender.status == "burn":
+            dmg += frac(16); labels.append("burn damage")
+        if defender.status == "poison" and def_ability != "Poison Heal":
+            dmg += frac(8); labels.append("poison damage")
+        if (field.weather == "sand" and not set(types) & {"Rock", "Ground", "Steel"}
+                and def_ability not in SAND_IMMUNE_ABILITIES
+                and not (d_item and d_item.get("name") == "Safety Goggles")):
+            dmg += frac(16); labels.append("sandstorm damage")
+    item_name = d_item.get("name") if d_item else None
+    if item_name == "Leftovers":
+        heal += frac(16); labels.append("Leftovers recovery")
+    if item_name == "Black Sludge":
+        if "Poison" in types:
+            heal += frac(16); labels.append("Black Sludge recovery")
+        elif not magic_guard:
+            dmg += frac(8); labels.append("Black Sludge damage")
+    if field.terrain == "grassy" and grounded:
+        heal += frac(16); labels.append("Grassy Terrain recovery")
+    if field.aqua_ring:
+        heal += frac(16); labels.append("Aqua Ring recovery")
+    if field.ingrain:
+        heal += frac(16); labels.append("Ingrain recovery")
+    if def_ability == "Rain Dish" and field.weather == "rain":
+        heal += frac(16); labels.append("Rain Dish recovery")
+    if def_ability == "Ice Body" and field.weather == "snow":
+        heal += frac(16); labels.append("Ice Body recovery")
+    return hazard, dmg - heal, labels
+
+
+def _ko_chance_residual(rolls: list[int], cur_hp: int, max_hp: int, hazard: int, per_turn: int,
+                        max_hits: int = 4, sash: bool = False) -> dict:
+    """n-turn KO chances with entry hazards taken first and end-of-turn damage
+    or healing after each hit (a hit that KOs ends it before any healing)."""
+    out = {}
+    start = cur_hp - hazard
+    if start <= 0:
+        return {"1hko": 100.0}
+    dist = {start: 1.0}
+    ko = 0.0
+    n_rolls = len(rolls)
+    for n in range(1, max_hits + 1):
+        new: dict[int, float] = {}
+        for hp, p in dist.items():
+            for r in rolls:
+                d = min(r, hp - 1) if (sash and n == 1 and hp == max_hp) else r
+                h = hp - d
+                if h <= 0:
+                    ko += p / n_rolls
+                    continue
+                h = min(max_hp, h - per_turn)
+                if h <= 0:
+                    ko += p / n_rolls
+                    continue
+                new[h] = new.get(h, 0.0) + p / n_rolls
+        dist = new
+        out[f"{n}hko"] = round(min(ko, 1.0) * 100, 1)
+        if out[f"{n}hko"] >= 100.0 or not dist:
+            break
     return out
 
 
@@ -772,7 +933,15 @@ def describe(attacker: Combatant, defender: Combatant, result: dict) -> str:
     return (f"{a_sp[atk_key]} SP {atk_label} {a_mon['name']} {result['move']} vs "
             f"{d_sp['hp']} HP / {d_sp[def_key]} SP {def_label} {d_mon['name']}: "
             f"{result['damage_range'][0]}-{result['damage_range'][1]} "
-            f"({lo} - {hi}%){ko}{_hp_change_text(result)}")
+            f"({lo} - {hi}%){ko}{_residual_text(result) if ko else ''}{_hp_change_text(result)}")
+
+
+def _residual_text(result: dict) -> str:
+    labels = (result.get("residual") or {}).get("labels") or []
+    if not labels:
+        return ""
+    joined = labels[0] if len(labels) == 1 else ", ".join(labels[:-1]) + " and " + labels[-1]
+    return f" after {joined}"
 
 
 def _hp_change_text(result: dict) -> str:

@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useRef, useState } from 'react';
 import { DataCtx } from '../App.jsx';
 import { post, combatant, emptySlot, SETS_KEY, loadSets } from '../api.js';
 import {
-  MoveSelect, PokemonPicker, Sprite, StatPointsEditor, TypeChip, AbilityNote, abilityTitle,
+  TYPE_HEX, MoveSelect, PokemonPicker, Sprite, StatPointsEditor, TypeChip, AbilityNote, abilityTitle,
   useFullMon, useLearnset, HpBarFull, ItemPicker, CategoryIcon, MoveTags, FieldEffects
 } from './shared.jsx';
 
@@ -18,8 +18,14 @@ const SIDE_FIELD = () => ({
   protect: false, helpingHand: false, reflect: false,
   lightScreen: false, auroraVeil: false, friendGuard: false, crit: false,
   singleTarget: false, battery: false, powerSpot: false, steelySpirit: false,
-  charge: false, flashFire: false,
+  charge: false, flashFire: false, flowerGift: false, commander: false, weaknessPolicy: false,
+  tailwind: false, stealthRock: false, spikes: 0, leechSeed: false, saltCure: false,
+  curse: false, binding: false, seaOfFire: false, aquaRing: false, ingrain: false,
 });
+const KIND_NOTE = {
+  def: 'affects damage it takes', atk: 'affects damage it deals', both: 'affects damage it deals and takes',
+  stat: 'changes its stat stages', speed: 'changes its Speed', eot: 'counted in the KO chances',
+};
 // Per-side field buttons. 'def' ones protect the side they're on (they change the
 // damage that side takes); 'atk' ones boost that side's own attacks. Rows of two
 // sit side by side, like the Nimbasa calc.
@@ -37,8 +43,81 @@ const SIDE_ROWS = [
   [['steelySpirit', 'Steely Spirit', 'atk', "Ally's Steely Spirit: Steel moves x1.5"]],
   [['flashFire', 'Flash Fire Boost', 'atk', 'Flash Fire activated: Fire moves x1.5']],
   [['charge', 'Charge', 'atk', 'Used Charge: next Electric move x2']],
+  [['flowerGift', 'Flower Gift', 'both', "Ally's Flower Gift in sun: Atk and Sp. Def x1.5"]],
+  [['commander', 'Commander', 'stat', 'Commander: +2 to every stat (Dondozo with Tatsugiri inside)']],
+  [['weaknessPolicy', 'Weakness Policy', 'stat', 'Weakness Policy activated: +2 Atk and Sp. Atk']],
+  [['tailwind', 'Tailwind', 'speed', 'Tailwind: Speed x2 (shown next to its Speed stat)']],
 ];
-const SIDE_LABEL = Object.fromEntries(SIDE_ROWS.flat().map(([k, label]) => [k, label]));
+// Damage over time / entry hazards on this side's Pokémon (Spikes has its own 0-3 row).
+const RESIDUAL_ROWS = [
+  [['stealthRock', 'Stealth Rock', 'eot', 'Takes Stealth Rock damage on entry (by Rock effectiveness)']],
+  [['leechSeed', 'Leech Seed', 'eot', 'Loses 1/8 HP each turn'], ['saltCure', 'Salt Cure', 'eot', 'Loses 1/8 HP each turn (1/4 if Water or Steel)']],
+  [['curse', 'Curse', 'eot', 'Loses 1/4 HP each turn'], ['binding', 'Binding', 'eot', 'Trapped: loses 1/8 HP each turn']],
+  [['seaOfFire', 'Sea of Fire', 'eot', 'Loses 1/8 HP each turn (not Fire types)']],
+  [['aquaRing', 'Aqua Ring', 'eot', 'Recovers 1/16 HP each turn'], ['ingrain', 'Ingrain', 'eot', 'Recovers 1/16 HP each turn']],
+];
+const SIDE_LABEL = Object.fromEntries([...SIDE_ROWS, ...RESIDUAL_ROWS].flat().map(([k, label]) => [k, label]));
+const STAGE_KEYS = ['atk', 'def', 'spa', 'spd', 'spe'];
+
+// The combatant the calc sends: Commander / Weakness Policy add their stages.
+function combatantFor(side, sideField) {
+  const c = combatant(side);
+  const bonus = {};
+  if (sideField?.commander) STAGE_KEYS.forEach((k) => { bonus[k] = (bonus[k] || 0) + 2; });
+  if (sideField?.weaknessPolicy) ['atk', 'spa'].forEach((k) => { bonus[k] = (bonus[k] || 0) + 2; });
+  if (!Object.keys(bonus).length) return c;
+  const stages = { ...c.stages };
+  for (const [k, v] of Object.entries(bonus)) stages[k] = Math.max(-6, Math.min(6, (stages[k] || 0) + v));
+  return { ...c, stages };
+}
+
+const SPEED_ABILITIES = { 'Swift Swim': 'rain', Chlorophyll: 'sun', 'Sand Rush': 'sand', 'Slush Rush': 'snow' };
+// In-battle Speed multiplier for the stat editor (Tailwind, Scarf, paralysis, weather abilities).
+function speedModFor(side, sideField, field, ability) {
+  let mult = 1;
+  const why = [];
+  const stage = (side.stages?.spe || 0) + (sideField?.commander ? 2 : 0);
+  if (sideField?.commander && stage !== (side.stages?.spe || 0)) {
+    const s = Math.max(-6, Math.min(6, stage));
+    const base = Math.max(-6, Math.min(6, side.stages?.spe || 0));
+    const f = (x) => (x >= 0 ? (2 + x) / 2 : 2 / (2 - x));
+    mult *= f(s) / f(base); why.push('Commander +2');
+  }
+  if (sideField?.tailwind) { mult *= 2; why.push('Tailwind x2'); }
+  if (side.item === 'Choice Scarf') { mult *= 1.5; why.push('Choice Scarf x1.5'); }
+  if (SPEED_ABILITIES[ability] && SPEED_ABILITIES[ability] === field.weather) { mult *= 2; why.push(`${ability} x2`); }
+  if (side.status === 'paralysis') { mult *= 0.5; why.push('paralysis x0.5'); }
+  return { mult, why: why.join(', ') };
+}
+
+const TYPES = Object.keys(TYPE_HEX);
+// Per-move controls under each move (Nimbasa style): BP, type, category, Crit, 2x BP.
+function MoveOptions({ move, opts, onChange }) {
+  const { moves: moveDb } = useContext(DataCtx) || {};
+  const m = moveDb?.[move];
+  if (!m || m.category === 'Status') return null;
+  const set = (patch) => onChange({ ...opts, ...patch });
+  return (
+    <div className="move-opts">
+      <input type="number" min={1} max={999} className="mono mo-bp" title="Base power (blank = the move's own)"
+        placeholder={m.base_power || '?'} value={opts.bp || ''}
+        onChange={(e) => set({ bp: Math.max(0, Math.min(999, Number(e.target.value) || 0)) || null })} />
+      <select className="mo-type" title="Move type" value={opts.type || m.type}
+        onChange={(e) => set({ type: e.target.value === m.type ? null : e.target.value })}>
+        {TYPES.map((t) => <option key={t}>{t}</option>)}
+      </select>
+      <select className="mo-cat" title="Physical or special" value={opts.category || m.category}
+        onChange={(e) => set({ category: e.target.value === m.category ? null : e.target.value })}>
+        <option>Physical</option><option>Special</option>
+      </select>
+      <button type="button" className={`fbtn mo-btn ${opts.crit ? 'on' : ''}`} aria-pressed={!!opts.crit}
+        title="This move lands a critical hit" onClick={() => set({ crit: !opts.crit })}>Crit</button>
+      <button type="button" className={`fbtn mo-btn ${opts.double ? 'on' : ''}`} aria-pressed={!!opts.double}
+        title="Double this move's base power (Stomping Tantrum after a miss, Payback, Avalanche ...)"
+        onClick={() => set({ double: !opts.double })}>2x</button>
+    </div>
+  );
+}
 
 /* ---------------- roll readout: 16 numbers, KO-coded ---------------- */
 function RollNumbers({ result }) {
@@ -67,7 +146,7 @@ function RollNumbers({ result }) {
 
 /* ---------------- side panel ---------------- */
 function SidePanel({ label, side, setSide, sets, onSaveSet, onDeleteSet, teamStrip,
-  onAbility, opponent, attackField, sideNo, sideField }) {
+  onAbility, opponent, attackField, sideNo, sideField, myCombatant, oppCombatant, speedModFn }) {
   const { mon, error: monError } = useFullMon(side.pokemonId);
   const learnset = useLearnset(side.pokemonId);
   const { alignments, metaSets, abilityInfo } = useContext(DataCtx);
@@ -95,14 +174,14 @@ function SidePanel({ label, side, setSide, sets, onSaveSet, onDeleteSet, teamStr
   // Best moves vs the opposing Pokémon (opt-in; refreshes like the calc does).
   const oppId = opponent && opponent.pokemonId;
   const bestKey = JSON.stringify([
-    side.pokemonId ? combatant(side) : null,
-    oppId ? combatant(opponent) : null, attackField]);
+    side.pokemonId ? myCombatant : null,
+    oppId ? oppCombatant : null, attackField]);
   useEffect(() => {
     if (!bestOpen || !side.pokemonId || !oppId) { setBest(null); return; }
     let live = true;
     const t = setTimeout(() => {
       post('/damage/best-moves', {
-        attacker: combatant(side), defender: combatant(opponent),
+        attacker: myCombatant, defender: oppCombatant,
         field: attackField, top_n: 6,
       }).then((r) => { if (live) { setBest(r.moves); setBestErr(null); } })
         .catch((e) => { if (live) setBestErr(e.message); });
@@ -153,7 +232,12 @@ function SidePanel({ label, side, setSide, sets, onSaveSet, onDeleteSet, teamStr
   };
 
   const setMove = (i, name) => {
-    const next = [...side.moves]; next[i] = name; upd({ moves: next });
+    const next = [...side.moves]; next[i] = name;
+    const opts = [...(side.moveOpts || [{}, {}, {}, {}])]; opts[i] = {};   // a new move starts clean
+    upd({ moves: next, moveOpts: opts });
+  };
+  const setMoveOpts = (i, o) => {
+    const opts = [...(side.moveOpts || [{}, {}, {}, {}])]; opts[i] = o; upd({ moveOpts: opts });
   };
 
   // Fill a suggested move into the first empty slot (or replace the last).
@@ -236,7 +320,7 @@ function SidePanel({ label, side, setSide, sets, onSaveSet, onDeleteSet, teamStr
             onChange={(v) => upd({ hpPct: v })} />
           <StatPointsEditor baseStats={mon.base} spread={side.spread}
             alignment={side.alignment} onChange={(spread) => upd({ spread })}
-            stages={side.stages}
+            stages={side.stages} speedMod={speedModFn && speedModFn(resolvedAbility)}
             onStage={(k, v) => upd({ stages: { ...side.stages, [k]: v } })} />
           <div className="row battle-state">
             <label>
@@ -247,6 +331,12 @@ function SidePanel({ label, side, setSide, sets, onSaveSet, onDeleteSet, teamStr
                 <option value="paralysis">Paralyzed</option>
               </select>
             </label>
+            <label title="Weight in kg (Low Kick, Grass Knot, Heavy Slam, Heat Crash). Blank = the Pokédex weight">
+              Weight (kg)
+              <input type="number" min={0.1} step={0.1} className="mono" placeholder={mon.weight_kg ?? '?'}
+                value={side.weightKg ?? ''}
+                onChange={(e) => upd({ weightKg: Number(e.target.value) > 0 ? Number(e.target.value) : null })} />
+            </label>
             {side.item === 'Metronome' && (
               <label title="Metronome: x1.2 per consecutive use of the same move, up to x2 from the 5th repeat">
                 Consecutive uses
@@ -255,9 +345,12 @@ function SidePanel({ label, side, setSide, sets, onSaveSet, onDeleteSet, teamStr
               </label>
             )}
           </div>
-          <div className="moves-grid">
+          <div className="calc-moves">
             {side.moves.map((m, i) => (
-              <MoveSelect key={i} moves={learnset} value={m} onChange={(v) => setMove(i, v)} />
+              <div key={i} className="calc-move-row">
+                <MoveSelect moves={learnset} value={m} onChange={(v) => setMove(i, v)} />
+                {m && <MoveOptions move={m} opts={side.moveOpts?.[i] || {}} onChange={(o) => setMoveOpts(i, o)} />}
+              </div>
             ))}
           </div>
           {oppId && (
@@ -341,10 +434,15 @@ function SidePanel({ label, side, setSide, sets, onSaveSet, onDeleteSet, teamStr
 // The effects switched on for one side, shown on that Pokémon's panel in its side colour.
 function ActiveOnSide({ sideField }) {
   const on = Object.keys(SIDE_LABEL).filter((k) => sideField?.[k]);
+  if (sideField?.spikes) on.push('spikes');
   if (!on.length) return null;
   return (
     <div className="side-active">
-      {on.map((k) => <span key={k} className="side-chip">{SIDE_LABEL[k]}</span>)}
+      {on.map((k) => (
+        <span key={k} className="side-chip">
+          {k === 'spikes' ? `Spikes ×${sideField.spikes}` : SIDE_LABEL[k]}
+        </span>
+      ))}
     </div>
   );
 }
@@ -360,20 +458,34 @@ function FieldBtn({ on, onClick, title, children, sideNo }) {
 
 function SideColumn({ side, setSide, sideNo, name }) {
   const who = name || `Pokémon ${sideNo}`;
+  const renderRow = (row) => (
+    <div key={row[0][0]} className="fbtn-row">
+      {row.map(([k, label, kind, tip]) => (
+        <FieldBtn key={k} on={side[k]} sideNo={sideNo}
+          title={`${who}'s side: ${tip} (${KIND_NOTE[kind]})`}
+          onClick={() => setSide((s) => ({ ...s, [k]: !s[k] }))}>
+          {label}
+        </FieldBtn>
+      ))}
+    </div>
+  );
   return (
     <div className={`field-side field-side-${sideNo}`}>
       <div className="field-side-head">{sideNo === 1 ? '◀ ' : ''}{who}{sideNo === 2 ? ' ▶' : ''}</div>
-      {SIDE_ROWS.map((row) => (
-        <div key={row[0][0]} className="fbtn-row">
-          {row.map(([k, label, kind, tip]) => (
-            <FieldBtn key={k} on={side[k]} sideNo={sideNo}
-              title={`${who}'s side: ${tip}${kind === 'def' ? ' (affects damage it takes)' : ' (affects damage it deals)'}`}
-              onClick={() => setSide((s) => ({ ...s, [k]: !s[k] }))}>
-              {label}
-            </FieldBtn>
-          ))}
-        </div>
-      ))}
+      {SIDE_ROWS.map((row) => renderRow(row))}
+      <div className="field-side-sub">Hazards &amp; over time</div>
+      {renderRow(RESIDUAL_ROWS[0])}
+      <div className="fbtn-row fbtn-seg-row" role="group" aria-label="Spikes layers">
+        <span className="spikes-label">Spikes</span>
+        {[0, 1, 2, 3].map((n) => (
+          <FieldBtn key={n} on={(side.spikes || 0) === n} sideNo={n ? sideNo : 0}
+            title={`${who}'s side: ${n ? `${n} layer${n > 1 ? 's' : ''} of Spikes on entry` : 'no Spikes'} (${KIND_NOTE.eot})`}
+            onClick={() => setSide((s) => ({ ...s, spikes: n }))}>
+            {n}
+          </FieldBtn>
+        ))}
+      </div>
+      {RESIDUAL_ROWS.slice(1).map((row) => renderRow(row))}
     </div>
   );
 }
@@ -396,8 +508,17 @@ function FieldPanel({ field, setField, left, setLeft, right, setRight, names }) 
       {seg('weather', [['none', 'None'], ['sun', 'Sun'], ['rain', 'Rain'], ['sand', 'Sand'], ['snow', 'Snow']])}
       <div className="fbtn-row center">
         {[['fairyAura', 'Fairy Aura', 'Fairy moves x1.33'], ['darkAura', 'Dark Aura', 'Dark moves x1.33'],
-          ['gravity', 'Gravity', 'Grounds everyone: Ground moves hit Flying types and Levitate']].map(([k, label, tip]) => (
+          ['auraBreak', 'Aura Break', 'Fairy and Dark Aura weaken those moves instead (x0.75)'],
+          ['gravity', 'Gravity', 'Grounds everyone: Ground moves hit Flying types and Levitate'],
+          ['neutralizingGas', 'Neutralizing Gas', 'Every ability is suppressed']].map(([k, label, tip]) => (
           <FieldBtn key={k} on={field[k]} title={`Both sides: ${tip}`}
+            onClick={() => setField((f) => ({ ...f, [k]: !f[k] }))}>{label}</FieldBtn>
+        ))}
+      </div>
+      <div className="fbtn-row center">
+        {[['tabletsOfRuin', 'Tablets of Ruin (-Atk)', 'Attack x0.75'], ['vesselOfRuin', 'Vessel of Ruin (-SpA)', 'Sp. Atk x0.75'],
+          ['swordOfRuin', 'Sword of Ruin (-Def)', 'Defense x0.75'], ['beadsOfRuin', 'Beads of Ruin (-SpD)', 'Sp. Def x0.75']].map(([k, label, tip]) => (
+          <FieldBtn key={k} on={field[k]} title={`Everyone but the ability's holder: ${tip}`}
             onClick={() => setField((f) => ({ ...f, [k]: !f[k] }))}>{label}</FieldBtn>
         ))}
       </div>
@@ -523,7 +644,10 @@ export default function DamageCalc({ team, preset, onPresetConsumed }) {
   const [p1, setP1] = useState(emptySide());
   const [p2, setP2] = useState(emptySide());
   const [field, setField] = useState({ mode: 'Doubles', weather: 'none',
-    terrain: 'none', gravity: false, fairyAura: false, darkAura: false });
+    terrain: 'none', gravity: false, fairyAura: false, darkAura: false, auraBreak: false,
+    neutralizingGas: false, tabletsOfRuin: false, vesselOfRuin: false, swordOfRuin: false,
+    beadsOfRuin: false });
+  const [copied, setCopied] = useState(false);
   const [s1, setS1] = useState(SIDE_FIELD());
   const [s2, setS2] = useState(SIDE_FIELD());
   const [results, setResults] = useState({});
@@ -566,22 +690,34 @@ export default function DamageCalc({ team, preset, onPresetConsumed }) {
     reflect: defSide.reflect, light_screen: defSide.lightScreen,
     aurora_veil: defSide.auroraVeil, friend_guard: defSide.friendGuard,
     defender_protected: defSide.protect,
+    flower_gift_attacker: atkSide.flowerGift, flower_gift_defender: defSide.flowerGift,
+    aura_break: field.auraBreak, neutralizing_gas: field.neutralizingGas,
+    tablets_of_ruin: field.tabletsOfRuin, vessel_of_ruin: field.vesselOfRuin,
+    sword_of_ruin: field.swordOfRuin, beads_of_ruin: field.beadsOfRuin,
+    stealth_rock: defSide.stealthRock, spikes: defSide.spikes || 0, leech_seed: defSide.leechSeed,
+    salt_cure: defSide.saltCure, curse: defSide.curse, binding: defSide.binding,
+    sea_of_fire: defSide.seaOfFire, aqua_ring: defSide.aquaRing, ingrain: defSide.ingrain,
   });
+  const c1 = p1.pokemonId ? combatantFor(p1, s1) : null;
+  const c2 = p2.pokemonId ? combatantFor(p2, s2) : null;
 
-  const calcKey = JSON.stringify([combatant(p1), combatant(p2), p1.moves, p2.moves, field, s1, s2]);
+  const calcKey = JSON.stringify([c1, c2, p1.moves, p2.moves, p1.moveOpts, p2.moveOpts, field, s1, s2]);
   useEffect(() => {
     if (!p1.pokemonId || !p2.pokemonId) { setResults({}); return; }
     const mySeq = ++seq.current;
     const t = setTimeout(async () => {
       const out = {};
       const jobs = [];
-      const fire = (key, attacker, defender, move, f) =>
-        jobs.push(post('/damage', { attacker, defender, move, field: f })
-          .then((r) => { out[key] = r; }).catch(() => {}));
+      const fire = (key, attacker, defender, move, f, o = {}) =>
+        jobs.push(post('/damage', {
+          attacker, defender, move, field: { ...f, is_crit: f.is_crit || !!o.crit },
+          bp_override: o.bp || null, type_override: o.type || null,
+          category_override: o.category || null, double_bp: !!o.double,
+        }).then((r) => { out[key] = r; }).catch(() => {}));
       p1.moves.forEach((m, i) => m &&
-        fire(`p1-${i}`, combatant(p1), combatant(p2), m, buildField(s1, s2)));
+        fire(`p1-${i}`, c1, c2, m, buildField(s1, s2), p1.moveOpts?.[i]));
       p2.moves.forEach((m, i) => m &&
-        fire(`p2-${i}`, combatant(p2), combatant(p1), m, buildField(s2, s1)));
+        fire(`p2-${i}`, c2, c1, m, buildField(s2, s1), p2.moveOpts?.[i]));
       await Promise.all(jobs);
       if (seq.current !== mySeq) return;
       setResults(out);
@@ -591,6 +727,10 @@ export default function DamageCalc({ team, preset, onPresetConsumed }) {
   }, [calcKey]); // eslint-disable-line
 
   const sel = selected && results[selected];
+  const copyText = (text) => {
+    const done = () => { setCopied(true); setTimeout(() => setCopied(false), 1500); };
+    try { navigator.clipboard.writeText(text).then(done, () => {}); } catch { /* no clipboard */ }
+  };
 
   const onAbility = (ability) => {
     const cur = fieldRef.current;
@@ -656,7 +796,13 @@ export default function DamageCalc({ team, preset, onPresetConsumed }) {
         </div>
         {sel ? (
           <div className="sel-result">
-            <p className="description mono">{sel.description}</p>
+            <p className="description mono copyable" role="button" tabIndex={0}
+              title="Click to copy the result"
+              onClick={() => copyText(sel.description)}
+              onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), copyText(sel.description))}>
+              {sel.description}
+              <span className={`copied ${copied ? 'show' : ''}`}>{copied ? 'Copied!' : 'Click to copy'}</span>
+            </p>
             <RollNumbers result={sel} />
             <div className="result-line">
               <span className="ko-chips">
@@ -680,7 +826,8 @@ export default function DamageCalc({ team, preset, onPresetConsumed }) {
         <SidePanel label="Pokémon 1" side={p1} setSide={setP1} sets={sets}
           onSaveSet={saveSet} onDeleteSet={deleteSet} teamStrip={teamStrip}
           onAbility={onAbility} opponent={p2} attackField={buildField(s1, s2)}
-          sideNo={1} sideField={s1} />
+          sideNo={1} sideField={s1} myCombatant={c1} oppCombatant={c2}
+          speedModFn={(a) => speedModFor(p1, s1, field, a)} />
         <div className="calc-middle">
           {fieldNote && (
             <div className="field-note" role="status" aria-live="polite">
@@ -695,7 +842,8 @@ export default function DamageCalc({ team, preset, onPresetConsumed }) {
         <SidePanel label="Pokémon 2" side={p2} setSide={setP2} sets={sets}
           onSaveSet={saveSet} onDeleteSet={deleteSet} teamStrip={oppStrip}
           onAbility={onAbility} opponent={p1} attackField={buildField(s2, s1)}
-          sideNo={2} sideField={s2} />
+          sideNo={2} sideField={s2} myCombatant={c2} oppCombatant={c1}
+          speedModFn={(a) => speedModFor(p2, s2, field, a)} />
       </div>
     </div>
   );
