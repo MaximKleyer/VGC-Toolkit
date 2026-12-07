@@ -301,3 +301,38 @@ export function applyFilter(vs, f) {
     return true;
   });
 }
+
+// ---------------------------------------------------------------- scouting an opponent
+
+/**
+ * What the replays show of an opponent's six: [{species, item, ability, moves}].
+ * Pools every game against the same player and team: the open team sheet when one
+ * was shown, otherwise the moves each Pokémon was seen using (most used first) and
+ * the Mega Stone if it Mega Evolved.
+ */
+export function scoutedTeam(vs, v) {
+  const same = vs.filter((x) => toID(x.opp.name) === toID(v.opp.name) && teamKey(x.opp) === teamKey(v.opp));
+  return v.opp.team.map((name) => {
+    const mon = { species: name, item: '', ability: '', moves: [] };
+    const seen = {};
+    for (const x of same) {
+      const sheet = (x.opp.sheet || []).find((m) => toID(m.species) === toID(name) || matches(name, m.species));
+      if (sheet) {
+        mon.species = sheet.species.replace(/-Mega(-[XY])?$/, '');
+        mon.item = sheet.item || mon.item; mon.ability = sheet.ability || mon.ability;
+        if (sheet.moves.length) mon.moves = sheet.moves.slice(0, 4);
+      }
+      if (x.opp.mega === name && x.opp.megaStone && !mon.item) mon.item = x.opp.megaStone;
+      for (const [move, n] of Object.entries(x.opp.moves[name] || {})) seen[move] = (seen[move] || 0) + n;
+    }
+    if (!mon.moves.length) mon.moves = Object.keys(seen).filter((m) => m !== 'Struggle').sort((a, b) => seen[b] - seen[a]).slice(0, 4);
+    return mon;
+  });
+}
+
+/** One scouted Pokémon as a Showdown paste block. */
+export const pasteOf = (mon) => [
+  mon.item ? `${mon.species} @ ${mon.item}` : mon.species,
+  ...(mon.ability ? [`Ability: ${mon.ability}`] : []),
+  ...mon.moves.map((m) => `- ${m}`),
+].join('\n');

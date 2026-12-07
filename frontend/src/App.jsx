@@ -94,6 +94,7 @@ export default function App() {
   }, [tab]);
   const [team, setTeam] = useState(restoreTeam);
   const [calcPreset, setCalcPreset] = useState(null);
+  const [previewOpp, setPreviewOpp] = useState(false);   // Replays -> Team Preview: load the opponent team on arrival
   // The opponent team (Team Builder -> Opponent team) and the shared team library.
   const [oppTeam, setOppTeam] = useState(restoreOppTeam);
   useEffect(() => {
@@ -241,11 +242,16 @@ export default function App() {
             sendToCalc={(p) => { setCalcPreset(p); setTab('damage'); }} />
         )}
         {tab === 'preview' && (
-          <TeamPreview team={team}
+          <TeamPreview team={team} autoOpp={previewOpp} onAutoOpp={() => setPreviewOpp(false)}
             sendToCalc={(p) => { setCalcPreset(p); setTab('damage'); }} />
         )}
         {tab === 'battle' && <Battle team={team} />}
-        {tab === 'replays' && <Replays />}
+        {tab === 'replays' && (
+          <Replays goTo={(where, slot) => {
+            if (where === 'damage') { setCalcPreset({ p2: { ...slot, hpPct: 100 } }); setTab('damage'); }
+            else { setPreviewOpp(true); setTab('preview'); }
+          }} />
+        )}
         </ErrorBoundary>
       </main>
     </DataCtx.Provider>

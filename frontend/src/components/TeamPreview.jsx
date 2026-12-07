@@ -1,4 +1,4 @@
-import React, { useContext, useMemo, useState } from 'react';
+import React, { useContext, useEffect, useMemo, useState } from 'react';
 import { DataCtx } from '../App.jsx';
 import { post, combatant, emptySlot, padTeam } from '../api.js';
 import { PokemonPicker, Sprite, TypeChip, MiniTeamCards } from './shared.jsx';
@@ -57,7 +57,7 @@ const toOppMon = (s) => ((s.moves || []).some(Boolean)
       item: s.item || null, moves: (s.moves || []).filter(Boolean) }
   : { pokemon_id: s.pokemonId });
 
-export default function TeamPreview({ team, sendToCalc }) {
+export default function TeamPreview({ team, sendToCalc, autoOpp, onAutoOpp }) {
   const { metaSets, regulation, oppTeam, teamLibrary } = useContext(DataCtx);
   const oppImported = (oppTeam || []).filter((s) => s.pokemonId);
   const metaAvailable = Object.keys(metaSets?.pokemon || {}).length > 0;
@@ -91,6 +91,10 @@ export default function TeamPreview({ team, sendToCalc }) {
     const slots = key === 'current' ? oppImported : (library.find((t) => t.id === key)?.slots || []).filter((s) => s.pokemonId);
     setOpp(Array(6).fill(null).map((_, i) => (slots[i] ? { ...emptySlot(), ...slots[i] } : null)));
   };
+  // Arriving from the Replays tab: the opponent team it just sent is loaded straight away.
+  useEffect(() => {
+    if (autoOpp) { loadOpp('current'); onAutoOpp?.(); }
+  }, [autoOpp]); // eslint-disable-line
   const scouted = oppFilled.filter((s) => (s.moves || []).some(Boolean)).length;
 
   const analyze = async () => {

@@ -1,9 +1,11 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { DataCtx } from '../App.jsx';
+import { post, padTeam, slotsFromImport } from '../api.js';
 import { BattleSprite } from './BattleView.jsx';
 import { MovePill } from './shared.jsx';
 import {
   parseReplay, replayPaths, replayUrl, views, guessName, summary, usageStats, matchupStats,
-  moveStats, matchSets, applyFilter, NO_FILTER, teamKey, backOf,
+  moveStats, matchSets, applyFilter, NO_FILTER, teamKey, backOf, scoutedTeam, pasteOf, toID,
 } from '../replays.js';
 
 // The Replays tab: paste Showdown replay links and get your record, picks,
@@ -75,9 +77,19 @@ function Select({ label, value, onChange, options, any = 'any' }) {
   );
 }
 
+// Load this opponent's team into the Damage Calc or the Team Preview tab.
+const SendButtons = ({ v, onSend, sending }) => (
+  <span className="rp-send">
+    <button type="button" disabled={sending} title="Load their team as the opponent in the Damage Calc, with what these replays show of their sets"
+      onClick={() => onSend(v, 'damage')}>Calc</button>
+    <button type="button" disabled={sending} title="Load their team as the opponent in Team Preview"
+      onClick={() => onSend(v, 'preview')}>Preview</button>
+  </span>
+);
+
 // ---------------------------------------------------------------- views
 
-function GamesTable({ vs, onNote, onDelete }) {
+function GamesTable({ vs, onNote, onDelete, onSend, sending }) {
   return (
     <div className="rp-scroll">
       <table className="data-table pretty rp-table">
@@ -86,7 +98,7 @@ function GamesTable({ vs, onNote, onDelete }) {
             <th>#</th><th>Result</th><th>Date</th><th>Opponent</th><th>Their team</th>
             <th>Your leads</th><th>Your back</th><th>Their leads</th><th>Their back</th>
             <th title="The Pokémon that Mega Evolved (or Terastallized, in older formats)">Mega</th>
-            <th title="Open or closed team sheets">Sheets</th><th>Rating</th><th>Turns</th><th>Notes</th><th />
+            <th title="Open or closed team sheets">Sheets</th><th>Rating</th><th>Turns</th><th title="Send their team to another tab">Their team to</th><th>Notes</th><th />
           </tr>
         </thead>
         <tbody>
@@ -121,6 +133,7 @@ function GamesTable({ vs, onNote, onDelete }) {
                   {gain != null && <span className={gain >= 0 ? 'rp-up' : 'rp-down'}> {gain >= 0 ? '+' : ''}{gain}</span>}
                 </td>
                 <td className="mono small">{g.turns || '—'}</td>
+                <td><SendButtons v={v} onSend={onSend} sending={sending} /></td>
                 <td><input className="rp-note" value={g.notes || ''} placeholder="note…" onChange={(e) => onNote(g.id, e.target.value)} /></td>
                 <td><button type="button" className="chip-x" title="Remove this replay" onClick={() => onDelete(g.id)}>✕</button></td>
               </tr>
@@ -132,7 +145,7 @@ function GamesTable({ vs, onNote, onDelete }) {
   );
 }
 
-function SetsTable({ vs }) {
+function SetsTable({ vs, onSend, sending }) {
   const sets = useMemo(() => matchSets(vs), [vs]);
   const won = sets.filter((s) => s.result === 'W').length, lost = sets.filter((s) => s.result === 'L').length;
   return (
@@ -143,7 +156,7 @@ function SetsTable({ vs }) {
       </p>
       <div className="rp-scroll">
         <table className="data-table pretty rp-table">
-          <thead><tr><th>#</th><th>Set</th><th>Opponent</th><th>Their team</th><th>Games</th><th>Notes</th></tr></thead>
+          <thead><tr><th>#</th><th>Set</th><th>Opponent</th><th>Their team</th><th>Games</th><th title="Send their team to another tab">Their team to</th><th>Notes</th></tr></thead>
           <tbody>
             {sets.map((s, i) => (
               <tr key={s.key}>
@@ -161,6 +174,7 @@ function SetsTable({ vs }) {
                     ))}
                   </div>
                 </td>
+                <td><SendButtons v={s.games[0]} onSend={onSend} sending={sending} /></td>
                 <td className="small">{s.games.map((v) => v.game.notes).filter(Boolean).join(' · ') || <span className="dim">—</span>}</td>
               </tr>
             ))}
@@ -329,7 +343,9 @@ function MovesView({ vs }) {
 
 // ---------------------------------------------------------------- the tab
 
-export default function Replays() {
+export default function Replays({ goTo }) {
+  const { pokemon, regulation, setOppTeam, moves: moveDb, items, abilities } = useContext(DataCtx);
+  const [sending, setSending] = useState(false);
   const [store, setStore] = useState(loadStore);
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(null);          // {done, total} while fetching
@@ -388,6 +404,33 @@ export default function Replays() {
     setProblems(failed);
     setBusy(null);
     if (!failed.length) setText('');
+  }
+
+  // Their six go through the paste importer one at a time, so a Pokémon this
+  // regulation doesn't have is skipped instead of failing the whole team.
+  async function sendOpp(v, where) {
+    // An open team sheet writes names without spaces ("ShadowBall"): put the real names back.
+    const named = (list) => { const m = {}; for (const n of list) m[toID(n)] = n; return (x) => m[toID(x)] || x; };
+    const move = named(Object.keys(moveDb || {})), item = named((items || []).map((i) => i.name || i)), ability = named((abilities || []).map((a) => a.name || a));
+    const team = scoutedTeam(all, v).map((m) => ({ ...m, item: m.item && item(m.item), ability: m.ability && ability(m.ability), moves: m.moves.map(move) }));
+    setSending(true); setProblems([]);
+    try {
+      const got = await Promise.all(team.map((mon) => post('/team/import', { paste: pasteOf(mon), regulation })
+        .then((r) => slotsFromImport(r, pokemon)[0])
+        .catch(() => post('/team/import', { paste: mon.species, regulation }).then((r) => slotsFromImport(r, pokemon)[0]).catch(() => null))));
+      const slots = got.filter((s) => s?.pokemonId);
+      const missed = team.filter((_, i) => !got[i]?.pokemonId).map((m) => m.species);
+      if (!slots.length) throw new Error(`none of their Pokémon are in the toolkit for ${regulation}`);
+      setOppTeam(padTeam(slots));
+      const lead = got[team.findIndex((m, i) => got[i]?.pokemonId && v.opp.leads.includes(v.opp.team[i]))] || slots[0];
+      if (missed.length) {
+        setProblems([`${missed.join(', ')} ${missed.length === 1 ? "isn't" : "aren't"} in the toolkit for ${regulation}. The other ${slots.length} are loaded as the opponent team: open the ${where === 'damage' ? 'Damage Calc' : 'Team Preview'} tab to use them.`]);
+      } else goTo?.(where, lead);
+    } catch (e) {
+      setProblems([`Couldn't send ${v.opp.name}'s team: ${e.message}`]);
+    } finally {
+      setSending(false);
+    }
   }
 
   const onNote = (id, notes) => setStore((s) => ({ ...s, games: s.games.map((g) => (g.id === id ? { ...g, notes } : g)) }));
@@ -505,8 +548,8 @@ export default function Replays() {
             ))}
           </div>
           {!shown.length && <p className="dim">No games match these filters.</p>}
-          {shown.length > 0 && view === 'games' && <GamesTable vs={shown} onNote={onNote} onDelete={onDelete} />}
-          {shown.length > 0 && view === 'sets' && <SetsTable vs={shown} />}
+          {shown.length > 0 && view === 'games' && <GamesTable vs={shown} onNote={onNote} onDelete={onDelete} onSend={sendOpp} sending={sending} />}
+          {shown.length > 0 && view === 'sets' && <SetsTable vs={shown} onSend={sendOpp} sending={sending} />}
           {shown.length > 0 && view === 'usage' && <UsageView vs={shown} />}
           {shown.length > 0 && view === 'matchups' && <MatchupView vs={shown} onPick={(name) => { set({ opp: name }); setView('games'); }} />}
           {shown.length > 0 && view === 'moves' && <MovesView vs={shown} />}

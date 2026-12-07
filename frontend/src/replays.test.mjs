@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { parseReplay, replayPaths, views, guessName, summary, usageStats, matchupStats, moveStats,
-         matchSets, applyFilter, NO_FILTER, teamKey } from './replays.js';
+         matchSets, applyFilter, NO_FILTER, teamKey, scoutedTeam, pasteOf } from './replays.js';
 
 const log = (winner = 'Ash', extra = []) => [
   '|uhtml|bestof|<h2><strong>Game 2</strong> of <a href="/game-bestof3-gen9championsvgc2026regmd-77">a best-of-3</a></h2>',
@@ -115,4 +115,18 @@ test('sets and filters', () => {
   assert.equal(applyFilter(vs, { ...NO_FILTER, myBack: 'Froslass' }).length, 0);
   assert.equal(applyFilter(vs, { ...NO_FILTER, minElo: '1600' }).length, 0);
   assert.equal(applyFilter(vs, { ...NO_FILTER, team: teamKey(vs[0].my), sheets: 'ots', myMega: 'Froslass' }).length, 2);
+});
+
+test('scoutedTeam pools the sheet, seen moves and the Mega Stone across games', () => {
+  const games = [replay('g1'), replay('g2', { extra: ['|move|p2a: Primarina|Moonblast|p1a: Snow', '|move|p2a: Primarina|Moonblast|p1a: Snow', '|move|p2a: Primarina|Haze|p1a: Snow'] })];
+  const asAsh = views(games, 'Ash');
+  const team = scoutedTeam(asAsh, asAsh[0]);
+  assert.deepEqual(team[0], { species: 'Kingambit', item: 'Black Glasses', ability: 'Defiant', moves: ['Sucker Punch', 'Kowtow Cleave'] });
+  assert.deepEqual(team.find((m) => m.species === 'Primarina').moves, ['Moonblast', 'Haze']);
+  assert.deepEqual(team.find((m) => m.species === 'Garchomp'), { species: 'Garchomp', item: '', ability: '', moves: [] });
+  assert.equal(pasteOf(team[0]), 'Kingambit @ Black Glasses\nAbility: Defiant\n- Sucker Punch\n- Kowtow Cleave');
+  const asGary = views(games, 'Gary Oak');
+  const fros = scoutedTeam(asGary, asGary[0]).find((m) => m.species === 'Froslass');
+  assert.equal(fros.item, 'Froslassite');
+  assert.deepEqual(fros.moves, ['Aurora Veil', 'Blizzard']);
 });
