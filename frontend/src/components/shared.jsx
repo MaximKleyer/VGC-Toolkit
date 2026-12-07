@@ -205,7 +205,10 @@ export function PokemonPicker({ value, onPick, placeholder = 'Search Pokémon…
   };
 
   return (
-    <div className="picker" ref={boxRef}>
+    <div className={`picker ${selected && !open ? 'has-icon' : ''}`} ref={boxRef}>
+      {selected && !open && (
+        <span className="picker-icon" aria-hidden="true"><Sprite id={selected.id} size={28} /></span>
+      )}
       <input
         value={open ? query : selected ? selected.name : ''}
         placeholder={placeholder}
@@ -227,7 +230,8 @@ export function PokemonPicker({ value, onPick, placeholder = 'Search Pokémon…
                 className={i === at ? 'hl' : ''}
                 onMouseMove={() => i !== at && setHi(i)}
                 onMouseDown={(e) => { e.preventDefault(); pick(p); }}>
-              <span>
+              <span className="picker-name">
+                <span className="picker-row-icon" aria-hidden="true"><Sprite id={p.id} size={24} /></span>
                 {p.name}
                 {p.abilities_provisional && (
                   <span className="prov-tag" style={{ marginLeft: 6 }}

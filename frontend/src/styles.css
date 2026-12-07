@@ -273,6 +273,16 @@ button.big { padding: 12px; font-size: 15px; }
 .picker input { width: 100%; }
 .picker-types { display: inline-flex; gap: 4px; margin-left: 8px; }
 .picker > .picker-types { position: absolute; right: 10px; top: 9px; }
+/* The chosen Pokémon's icon on the left of the picker. */
+.picker-icon {
+  position: absolute; left: 6px; top: 50%; transform: translateY(-50%);
+  display: flex; pointer-events: none; z-index: 1;
+}
+.picker-icon img, .picker-icon .sprite-fallback { width: 28px; height: 28px; object-fit: contain; }
+.picker.has-icon input { padding-left: 40px; }
+.picker-name { display: inline-flex; align-items: center; gap: 6px; }
+.picker-row-icon { display: inline-flex; width: 24px; height: 24px; flex: none; }
+.picker-row-icon img, .picker-row-icon .sprite-fallback { width: 24px; height: 24px; object-fit: contain; font-size: 10px; }
 .picker-list {
   position: absolute;
   z-index: 30;
