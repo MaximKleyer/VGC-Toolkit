@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: vgc-toolkit
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/regulations
+    autoDeploy: true

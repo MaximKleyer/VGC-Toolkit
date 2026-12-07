@@ -8,6 +8,8 @@ tiers, matchup/threat analysis, and team validation + paste import/export.
 from __future__ import annotations
 
 
+import os
+
 from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel, Field, model_validator
 
@@ -117,6 +119,11 @@ def set_abilities(pokemon_id: str, req: AbilitiesIn):
     and applied everywhere (roster, validation, threat/speed scans). Meant for
     forms whose Champions ability is not announced yet; an empty list removes
     the override and restores the shipped data. Returns the updated form."""
+    # A public deployment shares one data folder between every visitor, so
+    # the hosted copy refuses edits rather than let one visitor change the
+    # roster for all of them.
+    if os.environ.get("VGC_READ_ONLY"):
+        raise HTTPException(status_code=403, detail="Ability overrides are disabled on the hosted demo.")
     try:
         dataio.get_pokemon(pokemon_id)
     except KeyError:
