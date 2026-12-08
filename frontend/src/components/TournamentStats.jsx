@@ -13,6 +13,7 @@ const wrClass = (wr) => (wr == null ? 'dim' : wr >= 52 ? 'ok' : wr <= 48 ? 'dang
 const pct = (v) => (v == null ? '—' : `${v.toFixed(1)}%`);
 // Pull small samples toward 50% before ranking, so 5-0 doesn't beat 60-40.
 const shrunk = (wr, games, k = 30) => (wr * games + 50 * k) / (games + k);
+const ordinal = (n) => `${n}${n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'}`;
 const speciesOf = (id) => id.replace(/-mega(-[xyz])?$/, '');
 
 function Mon({ id, mons, onFocus, size = 26 }) {
@@ -165,7 +166,7 @@ function teamThreats(teamIds, mons) {
     .sort((a, b) => a.wr - b.wr);
 }
 
-export default function TournamentStats({ slots, activeId, onAdd }) {
+export default function TournamentStats({ slots, activeId, onAdd, onLoadTeam }) {
   const { regulation } = useContext(DataCtx);
   const [win, setWin] = useState(() => {
     try { return localStorage.getItem(WINDOW_KEY) === 'all' ? 'all' : '30d'; } catch { return '30d'; }
@@ -197,6 +198,7 @@ export default function TournamentStats({ slots, activeId, onAdd }) {
   const threats = useMemo(() => (data?.available && teamIds.length >= 2 ? teamThreats(teamIds, mons) : []), [data, teamKey]); // eslint-disable-line
   // Full teams exist only for the current regulation; elsewhere fall back to pairs.
   const size = coreSize === 'sixes' && !data?.sixes ? 'pairs' : coreSize;
+  const six = size === 'sixes';
   const cores = useMemo(() => {
     // Full teams of six are ranked by `score` (win rate pulled toward 50% on few matches).
     if (size === 'sixes') {
@@ -275,49 +277,62 @@ export default function TournamentStats({ slots, activeId, onAdd }) {
                   <span className="mono small"><Trend v={r.trend} /></span>
                 </>)} />
               <div className="ts-col ts-cores">
-                <div className="row ts-core-ctl">
+                <div className="ts-core-ctl">
+                  <span className="ts-col-head">{six ? 'Best teams' : 'Best cores'}</span>
                   <div className="fbtn-seg">
                     {[['pairs', 'Pairs'], ['trios', 'Trios'], ['sixes', 'Full teams']].filter(([k]) => k !== 'sixes' || data.sixes).map(([k, label]) => (
                       <button key={k} type="button" className={`fbtn ${size === k ? 'on' : ''}`} onClick={() => { setCoreSize(k); if (k === 'sixes' && coreSort === 'lift') setCoreSort('win'); }}>{label}</button>
                     ))}
                   </div>
                   <div className="fbtn-seg">
-                    {[['win', 'Best win rate'], ['common', 'Most common'], ['lift', 'Best synergy']].filter(([k]) => size !== 'sixes' || k !== 'lift').map(([k, label]) => (
+                    {[['win', 'Best win rate'], ['common', 'Most common'], ['lift', 'Best synergy']].filter(([k]) => !six || k !== 'lift').map(([k, label]) => (
                       <button key={k} type="button" className={`fbtn ${coreSort === k ? 'on' : ''}`} onClick={() => setCoreSort(k)}>{label}</button>
                     ))}
                   </div>
                 </div>
-                {size === 'sixes' && cores.map((c) => (
-                  <div key={c.mons.join('+')} className="ts-row ts-core ts-six">
-                    <span className="ts-core-mons">
-                      {c.mons.map((id, i) => <Mon key={id} id={id} mons={{ ...mons, [id]: mons[id] || { name: c.names?.[i] } }} onFocus={setFocus} size={24} />)}
-                    </span>
-                    <span className="mono dim" title="Times this exact six was entered">{c.teams}×</span>
-                    <span className={`mono ${wrClass(c.win_rate)}`} title={`${c.games} matches`}>{pct(c.win_rate)}</span>
-                    <span className="mono small dim" title={c.best ? `Best finish: ${c.best}${c.best === 1 ? 'st' : c.best === 2 ? 'nd' : c.best === 3 ? 'rd' : 'th'} place` : ''}>
-                      {c.top8} top 8{c.top8 === 1 ? '' : 's'}
-                    </span>
-                  </div>
-                ))}
-                {size === 'sixes' && (
-                  <div className="dim small">
-                    {cores.length ? 'The same six Pokémon entered at least 3 times with 20+ matches; sets can differ between entries. Ranked with few-match records pulled toward 50%.'
-                      : 'No six has been entered 3 times with 20+ matches in this window yet.'}
-                  </div>
-                )}
-                {size !== 'sixes' && cores.map((c) => (
-                  <div key={c.mons.join('+')} className="ts-row ts-core">
-                    <span className="ts-core-mons">
-                      {c.mons.map((id) => <Mon key={id} id={id} mons={mons} onFocus={setFocus} size={24} />)}
-                    </span>
-                    <span className="mono dim" title={`${c.teams} teams`}>{c.usage}%</span>
-                    <span className={`mono ${wrClass(c.win_rate)}`} title={`${c.games} matches`}>{pct(c.win_rate)}</span>
-                    <span className={`mono small ${c.lift > 0 ? 'ok' : 'dim'}`} title="Win rate above its best member's own win rate">
-                      {c.lift > 0 ? '+' : ''}{c.lift}
-                    </span>
-                  </div>
-                ))}
-                {size !== 'sixes' && <div className="dim small">Cores on at least 1% of teams.</div>}
+                {/* One table for all three sizes: Pokémon in fixed columns, the same number columns on the right. */}
+                <table className="ts-table ts-core-table" data-size={size}>
+                  <thead>
+                    <tr>
+                      <th>{six ? 'Team' : size === 'trios' ? 'Trio' : 'Pair'}</th>
+                      <th className="num" title={six ? 'Times this exact six was entered' : 'Share of teams running it'}>{six ? 'Entries' : 'Usage'}</th>
+                      <th className="num" title="Match win rate; a tie counts half">Win rate</th>
+                      <th className="num" title={six ? 'Top-8 finishes' : "Win rate above its best member's own win rate"}>{six ? 'Top 8s' : 'Synergy'}</th>
+                      {six && onLoadTeam && <th className="act" />}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {cores.length === 0 && (
+                      <tr><td colSpan={5} className="dim small">
+                        {six ? 'No six has been entered 3 times with 20+ matches in this window yet.' : 'Not enough games yet.'}
+                      </td></tr>
+                    )}
+                    {cores.map((c) => (
+                      <tr key={c.mons.join('+')}>
+                        <td>
+                          <div className="ts-core-grid">
+                            {c.mons.map((id, i) => <Mon key={id} id={id} mons={mons[id] ? mons : { ...mons, [id]: { name: c.names?.[i] } }} onFocus={setFocus} size={24} />)}
+                          </div>
+                        </td>
+                        <td className="num mono dim" title={six ? '' : `${c.teams} teams`}>{six ? c.teams : `${c.usage}%`}</td>
+                        <td className={`num mono ${wrClass(c.win_rate)}`} title={`${c.games} matches`}>{pct(c.win_rate)}</td>
+                        {six
+                          ? <td className="num mono dim" title={c.best ? `Best finish: ${ordinal(c.best)} place` : ''}>{c.top8}</td>
+                          : <td className={`num mono ${c.lift > 0 ? 'ok' : 'dim'}`}>{c.lift > 0 ? '+' : ''}{c.lift}</td>}
+                        {six && onLoadTeam && (
+                          <td className="act">
+                            <button type="button" className="bm-add" title="Load this team into the builder, each Pokémon with its most common set"
+                              onClick={() => onLoadTeam(c.mons)}>Load</button>
+                          </td>
+                        )}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <div className="dim small">
+                  {six ? 'The same six Pokémon entered at least 3 times with 20+ matches; sets can differ between entries. Ranked with few-match records pulled toward 50%.'
+                    : 'Cores on at least 1% of teams.'}
+                </div>
               </div>
             </div>
           )}

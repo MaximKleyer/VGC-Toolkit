@@ -1460,7 +1460,8 @@ input.hp-bar::-moz-range-thumb {
 .ts-mon span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ts-mon img, .ts-mon .sprite-fallback { flex: none; object-fit: contain; }
 .ts-core-mons { display: flex; flex-wrap: wrap; gap: 2px 8px; }
-.ts-core-ctl { gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+.ts-core-ctl { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-height: 28px; }
+.ts-core-ctl .ts-col-head { margin-right: auto; }
 .tstats .ok { color: var(--ok); } .tstats .danger { color: var(--danger); }
 @media (max-width: 1000px) { .ts-cols, .ts-meta { grid-template-columns: 1fr; } }
 
@@ -1755,4 +1756,15 @@ table.pretty tbody tr:hover td { background: var(--accent-soft); }
 @media (max-width: 1000px) { .rp-setup { grid-template-columns: 1fr; } .rp-actions { padding-top: 0; } }
 .rp-send { display: inline-flex; gap: 4px; }
 .rp-send button { padding: 3px 9px; font-size: 11px; }
-.ts-six .mono.small { min-width: 64px; }
+.ts-cores { container-type: inline-size; }
+.ts-core-grid { display: grid; gap: 0 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ts-core-table[data-size="trios"] .ts-core-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ts-core-table[data-size="sixes"] .ts-core-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.ts-core-table[data-size="sixes"] td { height: auto; padding: 4px 0; }
+.ts-core-table .bm-add { background: none; border: 1px solid var(--border); border-radius: 6px; color: var(--text); padding: 2px 10px; font-size: 12px; cursor: pointer; }
+.ts-core-table .bm-add:hover { background: var(--accent-soft); }
+@container (max-width: 980px) {
+  .ts-core-table[data-size="sixes"] .ts-core-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.ts-core-table th.num, .ts-core-table td.num { width: 60px; }
+.ts-core-table th.act, .ts-core-table td.act { width: 56px; }

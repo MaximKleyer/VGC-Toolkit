@@ -301,7 +301,7 @@ export default function TeamBuilder({ team, setTeam }) {
     setOppName('');
   };
   const [validation, setValidation] = useState(null);
-  const { regulation, pokemon: allPokemon } = useContext(DataCtx);  // selected in the header
+  const { regulation, pokemon: allPokemon, metaSets } = useContext(DataCtx);  // selected in the header
   const [paste, setPaste] = useState('');
   const [showPaste, setShowPaste] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -530,6 +530,25 @@ export default function TeamBuilder({ team, setTeam }) {
             if (i === -1 || !p) return;
             setSlot(i, { ...emptySlot(), pokemonId: p.id, displayName: p.name, types: p.types });
             setActive(i); setShowSpeed(false);
+          }}
+          onLoadTeam={(ids) => {
+            if (team.some((s) => s.pokemonId) && !window.confirm('Replace the team in the builder with this one? Save yours first if you want to keep it.')) return;
+            // Tournament results list the six Pokémon, not their sets: each gets its most common
+            // set, skipping one whose item another member already holds.
+            const held = new Set();
+            const slots = ids.map((pid) => {
+              const p = allPokemon.find((x) => x.id === pid);
+              if (!p) return emptySlot();
+              const base = { ...emptySlot(), pokemonId: p.id, displayName: p.name, types: p.types, item: p.mega_stone || '' };
+              const sets = metaSets?.pokemon?.[pid]?.sets || [];
+              const s = sets.find((x) => p.mega_stone || !x.item || !held.has(x.item)) || sets[0];
+              if (!s) return base;
+              const item = p.mega_stone || s.item || '';
+              if (item) held.add(item);
+              return { ...base, alignment: s.alignment, spread: { ...s.spread }, ability: s.ability || '', item,
+                       itemUserSet: !!s.item, moves: [...s.moves, '', '', '', ''].slice(0, 4) };
+            });
+            setTeam(padTeam(slots)); setValidation(null); setActive(null);
           }} />
       </div>
       <div className="builder-side">
