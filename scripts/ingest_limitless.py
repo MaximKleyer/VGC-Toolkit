@@ -175,6 +175,7 @@ def aggregate(teams: list[dict], matches: list[tuple], start: date, end: date, e
                                "natures": Counter(), "mates": defaultdict(lambda: [0, 0.0, 0]),
                                "vs": defaultdict(lambda: [0.0, 0])})
     pairs, trios = defaultdict(lambda: [0, 0.0, 0]), defaultdict(lambda: [0, 0.0, 0])
+    sixes = defaultdict(lambda: [0, 0.0, 0, 0, 999])    # entries, wins, games, top 8s, best placing
     split = end - timedelta(days=TREND_DAYS)
     floor = end - timedelta(days=2 * TREND_DAYS)
     recent_teams = sum(1 for t in teams if t["day"] > split)
@@ -198,6 +199,11 @@ def aggregate(teams: list[dict], matches: list[tuple], start: date, end: date, e
             for other in t["mons"]:
                 if other != pid:
                     x = m["mates"][other]; x[0] += 1; x[1] += wins; x[2] += games
+        if len(t["mons"]) == 6:
+            x = sixes[tuple(sorted(t["mons"]))]
+            x[0] += 1; x[1] += wins; x[2] += games
+            x[3] += 1 if (t["placing"] or 99) <= 8 else 0
+            x[4] = min(x[4], t["placing"] or 999)
         for size, store in ((2, pairs), (3, trios)):
             for combo in combinations(sorted(t["mons"]), size):
                 x = store[combo]; x[0] += 1; x[1] += wins; x[2] += games
@@ -245,12 +251,20 @@ def aggregate(teams: list[dict], matches: list[tuple], start: date, end: date, e
                          "win_rate": wr, "games": g, "lift": round(wr - best_member, 1)})
         return sorted(rows, key=lambda r: -r["teams"])[:keep]
 
+    # The same six Pokemon entered at least three times. `score` is the win rate pulled
+    # toward 50% (as if it had 20 more even matches), so a short hot streak doesn't lead.
+    full = [{"mons": list(combo), "names": [resolver.name(p) for p in combo], "teams": n,
+             "win_rate": rate(w, g), "games": g, "score": round((w + 10) / (g + 20) * 100, 1),
+             "top8": top8, "best": best if best < 999 else None}
+            for combo, (n, w, g, top8, best) in sixes.items() if n >= 3 and g >= 20]
+    full = sorted(full, key=lambda r: (-r["score"], -r["teams"]))[:60]
+
     ranked = dict(sorted(out_mons.items(), key=lambda kv: -kv[1]["teams"]))
     for rank, entry in enumerate(ranked.values(), 1):
         entry["rank"] = rank
     return {"from": start.isoformat(), "to": end.isoformat(), "events": events, "teams": n_teams,
             "matches": len(matches), "top_cut_base": round(top8_base * 100, 1),
-            "pokemon": ranked, "pairs": cores(pairs, 250), "trios": cores(trios, 200)}
+            "pokemon": ranked, "pairs": cores(pairs, 250), "trios": cores(trios, 200), "sixes": full}
 
 
 # ---------- meta sets from team sheets ----------
@@ -455,6 +469,8 @@ def main() -> None:
             ms = [(a, c, r) for a, c, r, d in b["matches"] if d > lo]
             ev = sum(1 for d in b["events"] if d > lo)
             windows[key] = aggregate(ts, ms, max(start, lo + timedelta(days=1)), end, ev, resolver)
+            if reg != max(REG_START, key=REG_START.get):     # full teams only for the current regulation
+                windows[key].pop("sixes", None)
         out["regulations"][reg] = windows
         # A regulation the ladder file doesn't cover yet gets tournament-built meta sets,
         # so the Threat Scan, Weakness review and Team Preview know its metagame.

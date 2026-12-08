@@ -195,11 +195,18 @@ export default function TournamentStats({ slots, activeId, onAdd }) {
   const teamKey = teamIds.join(',');
   const ideas = useMemo(() => (data?.available && teamIds.length && teamIds.length < 6 ? suggest(teamIds, mons) : []), [data, teamKey]); // eslint-disable-line
   const threats = useMemo(() => (data?.available && teamIds.length >= 2 ? teamThreats(teamIds, mons) : []), [data, teamKey]); // eslint-disable-line
+  // Full teams exist only for the current regulation; elsewhere fall back to pairs.
+  const size = coreSize === 'sixes' && !data?.sixes ? 'pairs' : coreSize;
   const cores = useMemo(() => {
-    const rows = (data?.[coreSize] || []).filter((c) => c.usage >= 1);
+    // Full teams of six are ranked by `score` (win rate pulled toward 50% on few matches).
+    if (size === 'sixes') {
+      return [...(data?.sixes || [])].sort((a, b) => (coreSort === 'common' ? b.teams - a.teams || b.score - a.score
+        : b.score - a.score)).slice(0, 12);
+    }
+    const rows = (data?.[size] || []).filter((c) => c.usage >= 1);
     return [...rows].sort((a, b) => (coreSort === 'win' ? b.win_rate - a.win_rate
       : coreSort === 'lift' ? b.lift - a.lift : b.teams - a.teams)).slice(0, 12);
-  }, [data, coreSize, coreSort]);
+  }, [data, size, coreSort]);
   const shown = focus && mons[focus] ? focus : (activeId && mons[activeId] ? activeId : Object.keys(mons)[0]);
 
   return (
@@ -270,17 +277,35 @@ export default function TournamentStats({ slots, activeId, onAdd }) {
               <div className="ts-col ts-cores">
                 <div className="row ts-core-ctl">
                   <div className="fbtn-seg">
-                    {[['pairs', 'Pairs'], ['trios', 'Trios']].map(([k, label]) => (
-                      <button key={k} type="button" className={`fbtn ${coreSize === k ? 'on' : ''}`} onClick={() => setCoreSize(k)}>{label}</button>
+                    {[['pairs', 'Pairs'], ['trios', 'Trios'], ['sixes', 'Full teams']].filter(([k]) => k !== 'sixes' || data.sixes).map(([k, label]) => (
+                      <button key={k} type="button" className={`fbtn ${size === k ? 'on' : ''}`} onClick={() => { setCoreSize(k); if (k === 'sixes' && coreSort === 'lift') setCoreSort('win'); }}>{label}</button>
                     ))}
                   </div>
                   <div className="fbtn-seg">
-                    {[['win', 'Best win rate'], ['common', 'Most common'], ['lift', 'Best synergy']].map(([k, label]) => (
+                    {[['win', 'Best win rate'], ['common', 'Most common'], ['lift', 'Best synergy']].filter(([k]) => size !== 'sixes' || k !== 'lift').map(([k, label]) => (
                       <button key={k} type="button" className={`fbtn ${coreSort === k ? 'on' : ''}`} onClick={() => setCoreSort(k)}>{label}</button>
                     ))}
                   </div>
                 </div>
-                {cores.map((c) => (
+                {size === 'sixes' && cores.map((c) => (
+                  <div key={c.mons.join('+')} className="ts-row ts-core ts-six">
+                    <span className="ts-core-mons">
+                      {c.mons.map((id, i) => <Mon key={id} id={id} mons={{ ...mons, [id]: mons[id] || { name: c.names?.[i] } }} onFocus={setFocus} size={24} />)}
+                    </span>
+                    <span className="mono dim" title="Times this exact six was entered">{c.teams}×</span>
+                    <span className={`mono ${wrClass(c.win_rate)}`} title={`${c.games} matches`}>{pct(c.win_rate)}</span>
+                    <span className="mono small dim" title={c.best ? `Best finish: ${c.best}${c.best === 1 ? 'st' : c.best === 2 ? 'nd' : c.best === 3 ? 'rd' : 'th'} place` : ''}>
+                      {c.top8} top 8{c.top8 === 1 ? '' : 's'}
+                    </span>
+                  </div>
+                ))}
+                {size === 'sixes' && (
+                  <div className="dim small">
+                    {cores.length ? 'The same six Pokémon entered at least 3 times with 20+ matches; sets can differ between entries. Ranked with few-match records pulled toward 50%.'
+                      : 'No six has been entered 3 times with 20+ matches in this window yet.'}
+                  </div>
+                )}
+                {size !== 'sixes' && cores.map((c) => (
                   <div key={c.mons.join('+')} className="ts-row ts-core">
                     <span className="ts-core-mons">
                       {c.mons.map((id) => <Mon key={id} id={id} mons={mons} onFocus={setFocus} size={24} />)}
@@ -292,7 +317,7 @@ export default function TournamentStats({ slots, activeId, onAdd }) {
                     </span>
                   </div>
                 ))}
-                <div className="dim small">Cores on at least 1% of teams.</div>
+                {size !== 'sixes' && <div className="dim small">Cores on at least 1% of teams.</div>}
               </div>
             </div>
           )}

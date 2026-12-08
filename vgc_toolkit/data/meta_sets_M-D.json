@@ -1,20 +1,20 @@
 {
  "info": {
-  "label": "tournaments 2026-12-01 to 2026-12-07",
+  "label": "tournaments 2026-12-01 to 2026-12-08",
   "regulation": "M-D",
   "source": "tournaments",
   "note": "Sets from Limitless open team sheets. Team sheets don't show SP spreads: each set's spread_source says whether its spread comes from the ladder file (same Pokemon and nature) or is the standard spread for its nature.",
   "sources": [
    {
     "metagame": "Limitless online tournaments",
-    "teams": 2163
+    "teams": 2783
    }
   ]
  },
  "pokemon": {
   "rillaboom": {
    "name": "Rillaboom",
-   "usage": 62.18,
+   "usage": 63.1,
    "sets": [
     {
      "name": "Assault Vest Adamant",
@@ -35,7 +35,7 @@
       "High Horsepower",
       "Wood Hammer"
      ],
-     "weight": 0.856,
+     "weight": 0.876,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     },
     {
@@ -57,7 +57,7 @@
       "High Horsepower",
       "Wood Hammer"
      ],
-     "weight": 0.09,
+     "weight": 0.078,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     },
     {
@@ -79,64 +79,64 @@
       "High Horsepower",
       "Wood Hammer"
      ],
-     "weight": 0.055,
+     "weight": 0.046,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     }
    ],
    "teammates": [
     {
      "pokemon_id": "heatran",
-     "share": 0.4379
+     "share": 0.4311
     },
     {
      "pokemon_id": "sneasler",
-     "share": 0.4178
+     "share": 0.4231
     },
     {
      "pokemon_id": "primarina",
-     "share": 0.316
+     "share": 0.3183
     },
     {
      "pokemon_id": "froslass-mega",
-     "share": 0.2766
+     "share": 0.2756
     },
     {
      "pokemon_id": "raichu-mega-y",
-     "share": 0.2543
+     "share": 0.2557
     },
     {
      "pokemon_id": "regieleki",
-     "share": 0.2305
+     "share": 0.2306
     },
     {
      "pokemon_id": "incineroar",
-     "share": 0.2074
+     "share": 0.2027
     },
     {
      "pokemon_id": "regidrago",
-     "share": 0.1985
+     "share": 0.1948
     },
     {
      "pokemon_id": "whimsicott",
-     "share": 0.1933
+     "share": 0.1908
     },
     {
      "pokemon_id": "basculegion-m",
-     "share": 0.1762
-    },
-    {
-     "pokemon_id": "floette-eternal-mega",
-     "share": 0.1524
+     "share": 0.1817
     },
     {
      "pokemon_id": "gholdengo",
-     "share": 0.1509
+     "share": 0.1475
+    },
+    {
+     "pokemon_id": "floette-eternal-mega",
+     "share": 0.1418
     }
    ]
   },
   "sneasler": {
    "name": "Sneasler",
-   "usage": 36.66,
+   "usage": 37.12,
    "sets": [
     {
      "name": "White Herb Adamant",
@@ -157,7 +157,7 @@
       "Fake Out",
       "Protect"
      ],
-     "weight": 0.557,
+     "weight": 0.55,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     },
     {
@@ -179,7 +179,7 @@
       "Fake Out",
       "Protect"
      ],
-     "weight": 0.326,
+     "weight": 0.335,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     },
     {
@@ -201,64 +201,64 @@
       "Fake Out",
       "Protect"
      ],
-     "weight": 0.116,
+     "weight": 0.115,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     }
    ],
    "teammates": [
     {
      "pokemon_id": "rillaboom",
-     "share": 0.7087
+     "share": 0.7193
     },
     {
      "pokemon_id": "heatran",
-     "share": 0.3783
+     "share": 0.3843
     },
     {
      "pokemon_id": "froslass-mega",
-     "share": 0.2913
+     "share": 0.2933
     },
     {
      "pokemon_id": "whimsicott",
-     "share": 0.2888
+     "share": 0.2836
     },
     {
      "pokemon_id": "regidrago",
-     "share": 0.2762
+     "share": 0.2778
     },
     {
      "pokemon_id": "regieleki",
-     "share": 0.2156
+     "share": 0.2168
     },
     {
      "pokemon_id": "charizard-mega-y",
-     "share": 0.2043
-    },
-    {
-     "pokemon_id": "gholdengo",
-     "share": 0.1866
+     "share": 0.2023
     },
     {
      "pokemon_id": "primarina",
-     "share": 0.1677
+     "share": 0.1878
     },
     {
-     "pokemon_id": "kingambit",
-     "share": 0.1639
+     "pokemon_id": "gholdengo",
+     "share": 0.182
     },
     {
      "pokemon_id": "salamence-mega",
-     "share": 0.1639
+     "share": 0.1684
     },
     {
      "pokemon_id": "basculegion-m",
-     "share": 0.1538
+     "share": 0.153
+    },
+    {
+     "pokemon_id": "kingambit",
+     "share": 0.151
     }
    ]
   },
   "heatran": {
    "name": "Heatran",
-   "usage": 31.53,
+   "usage": 31.87,
    "sets": [
     {
      "name": "Shuca Berry Modest",
@@ -279,7 +279,7 @@
       "Heat Wave",
       "Protect"
      ],
-     "weight": 0.553,
+     "weight": 0.598,
      "spread_source": "assumed"
     },
     {
@@ -301,7 +301,7 @@
       "Heat Wave",
       "Protect"
      ],
-     "weight": 0.252,
+     "weight": 0.237,
      "spread_source": "assumed"
     },
     {
@@ -323,64 +323,64 @@
       "Protect",
       "Substitute"
      ],
-     "weight": 0.194,
+     "weight": 0.166,
      "spread_source": "assumed"
     }
    ],
    "teammates": [
     {
      "pokemon_id": "rillaboom",
-     "share": 0.8636
+     "share": 0.8534
     },
     {
      "pokemon_id": "froslass-mega",
-     "share": 0.4824
+     "share": 0.4769
     },
     {
      "pokemon_id": "sneasler",
-     "share": 0.4399
+     "share": 0.4476
     },
     {
      "pokemon_id": "primarina",
-     "share": 0.3886
+     "share": 0.3912
     },
     {
      "pokemon_id": "regieleki",
-     "share": 0.3592
+     "share": 0.3608
     },
     {
      "pokemon_id": "raichu-mega-y",
-     "share": 0.2698
+     "share": 0.2796
     },
     {
      "pokemon_id": "basculegion-m",
-     "share": 0.2405
+     "share": 0.2424
     },
     {
      "pokemon_id": "salamence-mega",
-     "share": 0.1891
+     "share": 0.1962
     },
     {
      "pokemon_id": "garchomp",
-     "share": 0.176
+     "share": 0.1635
     },
     {
      "pokemon_id": "floette-eternal-mega",
-     "share": 0.1466
+     "share": 0.1308
     },
     {
      "pokemon_id": "regidrago",
-     "share": 0.129
+     "share": 0.1285
     },
     {
      "pokemon_id": "staraptor-mega",
-     "share": 0.1085
+     "share": 0.1082
     }
    ]
   },
   "whimsicott": {
    "name": "Whimsicott",
-   "usage": 27.69,
+   "usage": 27.2,
    "sets": [
     {
      "name": "Focus Sash Timid",
@@ -401,7 +401,7 @@
       "Protect",
       "Tailwind"
      ],
-     "weight": 0.912,
+     "weight": 0.918,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     },
     {
@@ -423,64 +423,64 @@
       "Protect",
       "Tailwind"
      ],
-     "weight": 0.064,
+     "weight": 0.061,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     }
    ],
    "teammates": [
     {
      "pokemon_id": "regidrago",
-     "share": 0.6427
+     "share": 0.6513
     },
     {
      "pokemon_id": "rillaboom",
-     "share": 0.4341
+     "share": 0.4425
     },
     {
      "pokemon_id": "charizard-mega-y",
-     "share": 0.409
+     "share": 0.3963
     },
     {
      "pokemon_id": "gholdengo",
-     "share": 0.4023
+     "share": 0.3923
     },
     {
      "pokemon_id": "sneasler",
-     "share": 0.3823
+     "share": 0.3871
     },
     {
      "pokemon_id": "basculegion-m",
-     "share": 0.2104
-    },
-    {
-     "pokemon_id": "kingambit",
-     "share": 0.1519
+     "share": 0.2087
     },
     {
      "pokemon_id": "raichu-mega-y",
-     "share": 0.1402
+     "share": 0.1453
+    },
+    {
+     "pokemon_id": "kingambit",
+     "share": 0.1387
+    },
+    {
+     "pokemon_id": "farigiraf",
+     "share": 0.1242
     },
     {
      "pokemon_id": "staraptor-mega",
-     "share": 0.1319
-    },
-    {
-     "pokemon_id": "terrakion",
-     "share": 0.1202
+     "share": 0.1215
     },
     {
      "pokemon_id": "heatran",
-     "share": 0.1185
+     "share": 0.1189
     },
     {
-     "pokemon_id": "floette-eternal-mega",
-     "share": 0.1135
+     "pokemon_id": "incineroar",
+     "share": 0.1136
     }
    ]
   },
   "regidrago": {
    "name": "Regidrago",
-   "usage": 24.87,
+   "usage": 24.54,
    "sets": [
     {
      "name": "Life Orb Timid",
@@ -501,7 +501,7 @@
       "Earth Power",
       "Protect"
      ],
-     "weight": 0.515,
+     "weight": 0.509,
      "spread_source": "assumed"
     },
     {
@@ -523,7 +523,7 @@
       "Earth Power",
       "Protect"
      ],
-     "weight": 0.256,
+     "weight": 0.271,
      "spread_source": "assumed"
     },
     {
@@ -545,64 +545,64 @@
       "Earth Power",
       "Protect"
      ],
-     "weight": 0.229,
+     "weight": 0.22,
      "spread_source": "assumed"
     }
    ],
    "teammates": [
     {
      "pokemon_id": "whimsicott",
-     "share": 0.7156
+     "share": 0.7218
     },
     {
      "pokemon_id": "rillaboom",
-     "share": 0.4963
+     "share": 0.5007
     },
     {
      "pokemon_id": "sneasler",
-     "share": 0.4071
+     "share": 0.4202
     },
     {
      "pokemon_id": "gholdengo",
-     "share": 0.3959
+     "share": 0.388
     },
     {
      "pokemon_id": "charizard-mega-y",
-     "share": 0.3587
+     "share": 0.3558
     },
     {
      "pokemon_id": "raichu-mega-y",
-     "share": 0.184
-    },
-    {
-     "pokemon_id": "heatran",
-     "share": 0.1636
+     "share": 0.1816
     },
     {
      "pokemon_id": "farigiraf",
-     "share": 0.1561
+     "share": 0.1669
+    },
+    {
+     "pokemon_id": "heatran",
+     "share": 0.1669
     },
     {
      "pokemon_id": "basculegion-m",
-     "share": 0.1487
-    },
-    {
-     "pokemon_id": "primarina",
-     "share": 0.1357
+     "share": 0.1567
     },
     {
      "pokemon_id": "staraptor-mega",
-     "share": 0.1357
+     "share": 0.1318
     },
     {
-     "pokemon_id": "froslass-mega",
-     "share": 0.1227
+     "pokemon_id": "primarina",
+     "share": 0.123
+    },
+    {
+     "pokemon_id": "heatran-mega",
+     "share": 0.1215
     }
    ]
   },
   "primarina": {
    "name": "Primarina",
-   "usage": 22.47,
+   "usage": 22.82,
    "sets": [
     {
      "name": "Leftovers Modest",
@@ -623,29 +623,7 @@
       "Moonblast",
       "Protect"
      ],
-     "weight": 0.697,
-     "spread_source": "ladder (2026-10 ladder 1760+)"
-    },
-    {
-     "name": "Sitrus Berry Modest",
-     "alignment": "Modest",
-     "spread": {
-      "hp": 32,
-      "atk": 0,
-      "def": 0,
-      "spa": 32,
-      "spd": 2,
-      "spe": 0
-     },
-     "item": "Sitrus Berry",
-     "ability": "Liquid Voice",
-     "moves": [
-      "Haze",
-      "Hyper Voice",
-      "Moonblast",
-      "Protect"
-     ],
-     "weight": 0.154,
+     "weight": 0.703,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     },
     {
@@ -667,64 +645,164 @@
       "Moonblast",
       "Protect"
      ],
-     "weight": 0.149,
+     "weight": 0.156,
+     "spread_source": "ladder (2026-10 ladder 1760+)"
+    },
+    {
+     "name": "Sitrus Berry Modest",
+     "alignment": "Modest",
+     "spread": {
+      "hp": 32,
+      "atk": 0,
+      "def": 0,
+      "spa": 32,
+      "spd": 2,
+      "spe": 0
+     },
+     "item": "Sitrus Berry",
+     "ability": "Liquid Voice",
+     "moves": [
+      "Haze",
+      "Hyper Voice",
+      "Moonblast",
+      "Protect"
+     ],
+     "weight": 0.141,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     }
    ],
    "teammates": [
     {
      "pokemon_id": "rillaboom",
-     "share": 0.8745
+     "share": 0.8803
     },
     {
      "pokemon_id": "heatran",
-     "share": 0.5453
+     "share": 0.5465
     },
     {
      "pokemon_id": "froslass-mega",
-     "share": 0.3621
+     "share": 0.3528
     },
     {
      "pokemon_id": "raichu-mega-y",
-     "share": 0.3313
+     "share": 0.3386
     },
     {
      "pokemon_id": "sneasler",
-     "share": 0.2737
+     "share": 0.3055
     },
     {
      "pokemon_id": "regieleki",
-     "share": 0.2716
+     "share": 0.2614
     },
     {
      "pokemon_id": "farigiraf",
-     "share": 0.2119
-    },
-    {
-     "pokemon_id": "garchomp",
-     "share": 0.1872
-    },
-    {
-     "pokemon_id": "regidrago",
-     "share": 0.1502
-    },
-    {
-     "pokemon_id": "staraptor-mega",
-     "share": 0.1461
-    },
-    {
-     "pokemon_id": "incineroar",
-     "share": 0.1461
+     "share": 0.2173
     },
     {
      "pokemon_id": "salamence-mega",
-     "share": 0.1399
+     "share": 0.1622
+    },
+    {
+     "pokemon_id": "garchomp",
+     "share": 0.1622
+    },
+    {
+     "pokemon_id": "incineroar",
+     "share": 0.1559
+    },
+    {
+     "pokemon_id": "staraptor-mega",
+     "share": 0.1339
+    },
+    {
+     "pokemon_id": "regidrago",
+     "share": 0.1323
+    }
+   ]
+  },
+  "raichu-mega-y": {
+   "name": "Mega Raichu Y",
+   "usage": 20.52,
+   "sets": [
+    {
+     "name": "Raichunite Y Timid",
+     "alignment": "Timid",
+     "spread": {
+      "hp": 32,
+      "atk": 0,
+      "def": 11,
+      "spa": 0,
+      "spd": 0,
+      "spe": 23
+     },
+     "item": "Raichunite Y",
+     "ability": "No Guard",
+     "moves": [
+      "Fake Out",
+      "Focus Blast",
+      "Protect",
+      "Zap Cannon"
+     ],
+     "weight": 0.951,
+     "spread_source": "ladder (2026-10 ladder 1760+)"
+    }
+   ],
+   "teammates": [
+    {
+     "pokemon_id": "rillaboom",
+     "share": 0.7863
+    },
+    {
+     "pokemon_id": "heatran",
+     "share": 0.4343
+    },
+    {
+     "pokemon_id": "primarina",
+     "share": 0.3765
+    },
+    {
+     "pokemon_id": "incineroar",
+     "share": 0.2942
+    },
+    {
+     "pokemon_id": "sneasler",
+     "share": 0.2644
+    },
+    {
+     "pokemon_id": "basculegion-m",
+     "share": 0.2609
+    },
+    {
+     "pokemon_id": "regidrago",
+     "share": 0.2172
+    },
+    {
+     "pokemon_id": "whimsicott",
+     "share": 0.1926
+    },
+    {
+     "pokemon_id": "salamence-mega",
+     "share": 0.1594
+    },
+    {
+     "pokemon_id": "farigiraf",
+     "share": 0.1576
+    },
+    {
+     "pokemon_id": "gholdengo",
+     "share": 0.1559
+    },
+    {
+     "pokemon_id": "floette-eternal-mega",
+     "share": 0.1401
     }
    ]
   },
   "froslass-mega": {
    "name": "Mega Froslass",
-   "usage": 20.02,
+   "usage": 20.05,
    "sets": [
     {
      "name": "Froslassite Timid",
@@ -745,7 +823,7 @@
       "Protect",
       "Shadow Ball"
      ],
-     "weight": 0.663,
+     "weight": 0.661,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     },
     {
@@ -767,142 +845,64 @@
       "Protect",
       "Shadow Ball"
      ],
-     "weight": 0.335,
+     "weight": 0.337,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     }
    ],
    "teammates": [
     {
      "pokemon_id": "rillaboom",
-     "share": 0.8591
+     "share": 0.8674
     },
     {
      "pokemon_id": "heatran",
-     "share": 0.7598
+     "share": 0.7581
     },
     {
      "pokemon_id": "regieleki",
-     "share": 0.5473
+     "share": 0.5573
     },
     {
      "pokemon_id": "sneasler",
-     "share": 0.5335
+     "share": 0.543
     },
     {
      "pokemon_id": "primarina",
-     "share": 0.4065
+     "share": 0.4014
     },
     {
      "pokemon_id": "garchomp",
-     "share": 0.3002
+     "share": 0.276
     },
     {
      "pokemon_id": "basculegion-m",
-     "share": 0.1755
+     "share": 0.1703
     },
     {
      "pokemon_id": "regidrago",
-     "share": 0.1524
+     "share": 0.147
     },
     {
      "pokemon_id": "kingambit",
-     "share": 0.1339
+     "share": 0.1272
     },
     {
      "pokemon_id": "whimsicott",
-     "share": 0.1178
+     "share": 0.1147
     },
     {
      "pokemon_id": "raichu-mega-y",
-     "share": 0.1109
+     "share": 0.1129
     },
     {
      "pokemon_id": "salamence-mega",
-     "share": 0.0831
-    }
-   ]
-  },
-  "raichu-mega-y": {
-   "name": "Mega Raichu Y",
-   "usage": 19.97,
-   "sets": [
-    {
-     "name": "Raichunite Y Timid",
-     "alignment": "Timid",
-     "spread": {
-      "hp": 32,
-      "atk": 0,
-      "def": 11,
-      "spa": 0,
-      "spd": 0,
-      "spe": 23
-     },
-     "item": "Raichunite Y",
-     "ability": "No Guard",
-     "moves": [
-      "Fake Out",
-      "Focus Blast",
-      "Protect",
-      "Zap Cannon"
-     ],
-     "weight": 0.944,
-     "spread_source": "ladder (2026-10 ladder 1760+)"
-    }
-   ],
-   "teammates": [
-    {
-     "pokemon_id": "rillaboom",
-     "share": 0.7917
-    },
-    {
-     "pokemon_id": "heatran",
-     "share": 0.4259
-    },
-    {
-     "pokemon_id": "primarina",
-     "share": 0.3727
-    },
-    {
-     "pokemon_id": "incineroar",
-     "share": 0.2917
-    },
-    {
-     "pokemon_id": "sneasler",
-     "share": 0.2593
-    },
-    {
-     "pokemon_id": "basculegion-m",
-     "share": 0.2407
-    },
-    {
-     "pokemon_id": "regidrago",
-     "share": 0.2292
-    },
-    {
-     "pokemon_id": "whimsicott",
-     "share": 0.1944
-    },
-    {
-     "pokemon_id": "gholdengo",
-     "share": 0.162
-    },
-    {
-     "pokemon_id": "farigiraf",
-     "share": 0.1574
-    },
-    {
-     "pokemon_id": "floette-eternal-mega",
-     "share": 0.1528
-    },
-    {
-     "pokemon_id": "staraptor-mega",
-     "share": 0.1435
+     "share": 0.0789
     }
    ]
   },
   "regieleki": {
    "name": "Regieleki",
-   "usage": 19.6,
+   "usage": 19.76,
    "sets": [
     {
      "name": "Focus Sash Timid",
@@ -923,7 +923,7 @@
       "Thunderbolt",
       "Volt Switch"
      ],
-     "weight": 0.552,
+     "weight": 0.58,
      "spread_source": "assumed"
     },
     {
@@ -945,11 +945,11 @@
       "Thunderbolt",
       "Volt Switch"
      ],
-     "weight": 0.318,
+     "weight": 0.283,
      "spread_source": "assumed"
     },
     {
-     "name": "Magnet Modest",
+     "name": "Life Orb Modest",
      "alignment": "Modest",
      "spread": {
       "hp": 2,
@@ -959,7 +959,7 @@
       "spd": 0,
       "spe": 32
      },
-     "item": "Magnet",
+     "item": "Life Orb",
      "ability": "Transistor",
      "moves": [
       "Electroweb",
@@ -967,64 +967,186 @@
       "Thunderbolt",
       "Volt Switch"
      ],
-     "weight": 0.13,
+     "weight": 0.136,
      "spread_source": "assumed"
     }
    ],
    "teammates": [
     {
      "pokemon_id": "rillaboom",
-     "share": 0.7311
+     "share": 0.7364
     },
     {
      "pokemon_id": "heatran",
-     "share": 0.5778
+     "share": 0.5818
     },
     {
      "pokemon_id": "froslass-mega",
-     "share": 0.559
+     "share": 0.5655
     },
     {
      "pokemon_id": "sneasler",
-     "share": 0.4033
+     "share": 0.4073
     },
     {
      "pokemon_id": "primarina",
-     "share": 0.3113
+     "share": 0.3018
     },
     {
      "pokemon_id": "garchomp",
-     "share": 0.2877
+     "share": 0.2745
     },
     {
      "pokemon_id": "basculegion-m",
-     "share": 0.1533
+     "share": 0.1691
     },
     {
      "pokemon_id": "heatran-mega",
-     "share": 0.1038
-    },
-    {
-     "pokemon_id": "whimsicott",
-     "share": 0.0967
-    },
-    {
-     "pokemon_id": "salamence-mega",
-     "share": 0.0896
-    },
-    {
-     "pokemon_id": "regidrago",
-     "share": 0.0825
+     "share": 0.1055
     },
     {
      "pokemon_id": "garchomp-mega-z",
-     "share": 0.0825
+     "share": 0.0945
+    },
+    {
+     "pokemon_id": "whimsicott",
+     "share": 0.0891
+    },
+    {
+     "pokemon_id": "incineroar",
+     "share": 0.0855
+    },
+    {
+     "pokemon_id": "regidrago",
+     "share": 0.0836
+    }
+   ]
+  },
+  "basculegion-m": {
+   "name": "Basculegion",
+   "usage": 19.73,
+   "sets": [
+    {
+     "name": "Choice Scarf Jolly",
+     "alignment": "Jolly",
+     "spread": {
+      "hp": 2,
+      "atk": 32,
+      "def": 0,
+      "spa": 0,
+      "spd": 0,
+      "spe": 32
+     },
+     "item": "Choice Scarf",
+     "ability": "Adaptability",
+     "moves": [
+      "Aqua Jet",
+      "Flip Turn",
+      "Last Respects",
+      "Wave Crash"
+     ],
+     "weight": 0.554,
+     "spread_source": "assumed"
+    },
+    {
+     "name": "Focus Sash Adamant",
+     "alignment": "Adamant",
+     "spread": {
+      "hp": 12,
+      "atk": 8,
+      "def": 27,
+      "spa": 0,
+      "spd": 9,
+      "spe": 10
+     },
+     "item": "Focus Sash",
+     "ability": "Adaptability",
+     "moves": [
+      "Aqua Jet",
+      "Last Respects",
+      "Liquidation",
+      "Protect"
+     ],
+     "weight": 0.225,
+     "spread_source": "ladder (2026-10 ladder 1760+)"
+    },
+    {
+     "name": "Choice Band Adamant",
+     "alignment": "Adamant",
+     "spread": {
+      "hp": 12,
+      "atk": 8,
+      "def": 27,
+      "spa": 0,
+      "spd": 9,
+      "spe": 10
+     },
+     "item": "Choice Band",
+     "ability": "Adaptability",
+     "moves": [
+      "Aqua Jet",
+      "Flip Turn",
+      "Last Respects",
+      "Wave Crash"
+     ],
+     "weight": 0.221,
+     "spread_source": "ladder (2026-10 ladder 1760+)"
+    }
+   ],
+   "teammates": [
+    {
+     "pokemon_id": "rillaboom",
+     "share": 0.5811
+    },
+    {
+     "pokemon_id": "heatran",
+     "share": 0.3916
+    },
+    {
+     "pokemon_id": "floette-eternal-mega",
+     "share": 0.2896
+    },
+    {
+     "pokemon_id": "sneasler",
+     "share": 0.2878
+    },
+    {
+     "pokemon_id": "whimsicott",
+     "share": 0.2878
+    },
+    {
+     "pokemon_id": "raichu-mega-y",
+     "share": 0.2714
+    },
+    {
+     "pokemon_id": "incineroar",
+     "share": 0.2095
+    },
+    {
+     "pokemon_id": "kingambit",
+     "share": 0.1949
+    },
+    {
+     "pokemon_id": "regidrago",
+     "share": 0.1949
+    },
+    {
+     "pokemon_id": "froslass-mega",
+     "share": 0.173
+    },
+    {
+     "pokemon_id": "regieleki",
+     "share": 0.1694
+    },
+    {
+     "pokemon_id": "charizard-mega-y",
+     "share": 0.1457
     }
    ]
   },
   "incineroar": {
    "name": "Incineroar",
-   "usage": 19.09,
+   "usage": 18.54,
    "sets": [
     {
      "name": "Sitrus Berry Careful",
@@ -1045,7 +1167,7 @@
       "Parting Shot",
       "Throat Chop"
      ],
-     "weight": 0.595,
+     "weight": 0.592,
      "spread_source": "assumed"
     },
     {
@@ -1067,7 +1189,7 @@
       "Parting Shot",
       "Throat Chop"
      ],
-     "weight": 0.227,
+     "weight": 0.236,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     },
     {
@@ -1089,186 +1211,64 @@
       "Flare Blitz",
       "Parting Shot"
      ],
-     "weight": 0.178,
+     "weight": 0.172,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     }
    ],
    "teammates": [
     {
      "pokemon_id": "rillaboom",
-     "share": 0.6755
-    },
-    {
-     "pokemon_id": "floette-eternal-mega",
-     "share": 0.322
+     "share": 0.6899
     },
     {
      "pokemon_id": "raichu-mega-y",
-     "share": 0.3051
+     "share": 0.3256
     },
     {
-     "pokemon_id": "sneasler",
-     "share": 0.2179
+     "pokemon_id": "floette-eternal-mega",
+     "share": 0.312
     },
     {
      "pokemon_id": "basculegion-m",
-     "share": 0.2107
-    },
-    {
-     "pokemon_id": "primarina",
-     "share": 0.1719
-    },
-    {
-     "pokemon_id": "farigiraf",
-     "share": 0.1622
-    },
-    {
-     "pokemon_id": "whimsicott",
-     "share": 0.1622
-    },
-    {
-     "pokemon_id": "gholdengo",
-     "share": 0.1598
-    },
-    {
-     "pokemon_id": "regidrago",
-     "share": 0.138
-    },
-    {
-     "pokemon_id": "gengar-mega",
-     "share": 0.1138
-    },
-    {
-     "pokemon_id": "heatran",
-     "share": 0.109
-    }
-   ]
-  },
-  "basculegion-m": {
-   "name": "Basculegion",
-   "usage": 18.72,
-   "sets": [
-    {
-     "name": "Choice Scarf Jolly",
-     "alignment": "Jolly",
-     "spread": {
-      "hp": 2,
-      "atk": 32,
-      "def": 0,
-      "spa": 0,
-      "spd": 0,
-      "spe": 32
-     },
-     "item": "Choice Scarf",
-     "ability": "Adaptability",
-     "moves": [
-      "Aqua Jet",
-      "Flip Turn",
-      "Last Respects",
-      "Wave Crash"
-     ],
-     "weight": 0.526,
-     "spread_source": "assumed"
-    },
-    {
-     "name": "Mystic Water Adamant",
-     "alignment": "Adamant",
-     "spread": {
-      "hp": 12,
-      "atk": 8,
-      "def": 27,
-      "spa": 0,
-      "spd": 9,
-      "spe": 10
-     },
-     "item": "Mystic Water",
-     "ability": "Adaptability",
-     "moves": [
-      "Aqua Jet",
-      "Last Respects",
-      "Protect",
-      "Wave Crash"
-     ],
-     "weight": 0.245,
-     "spread_source": "ladder (2026-10 ladder 1760+)"
-    },
-    {
-     "name": "Choice Band Adamant",
-     "alignment": "Adamant",
-     "spread": {
-      "hp": 12,
-      "atk": 8,
-      "def": 27,
-      "spa": 0,
-      "spd": 9,
-      "spe": 10
-     },
-     "item": "Choice Band",
-     "ability": "Adaptability",
-     "moves": [
-      "Aqua Jet",
-      "Flip Turn",
-      "Last Respects",
-      "Wave Crash"
-     ],
-     "weight": 0.23,
-     "spread_source": "ladder (2026-10 ladder 1760+)"
-    }
-   ],
-   "teammates": [
-    {
-     "pokemon_id": "rillaboom",
-     "share": 0.5852
-    },
-    {
-     "pokemon_id": "heatran",
-     "share": 0.4049
-    },
-    {
-     "pokemon_id": "floette-eternal-mega",
-     "share": 0.3185
-    },
-    {
-     "pokemon_id": "whimsicott",
-     "share": 0.3111
+     "share": 0.2229
     },
     {
      "pokemon_id": "sneasler",
-     "share": 0.3012
+     "share": 0.2132
     },
     {
-     "pokemon_id": "raichu-mega-y",
-     "share": 0.2568
+     "pokemon_id": "primarina",
+     "share": 0.1919
     },
     {
-     "pokemon_id": "incineroar",
-     "share": 0.2148
+     "pokemon_id": "farigiraf",
+     "share": 0.1686
     },
     {
-     "pokemon_id": "kingambit",
-     "share": 0.2074
+     "pokemon_id": "whimsicott",
+     "share": 0.1667
+    },
+    {
+     "pokemon_id": "gholdengo",
+     "share": 0.155
     },
     {
      "pokemon_id": "regidrago",
-     "share": 0.1975
+     "share": 0.1357
     },
     {
-     "pokemon_id": "froslass-mega",
-     "share": 0.1877
+     "pokemon_id": "gengar-mega",
+     "share": 0.1124
     },
     {
-     "pokemon_id": "charizard-mega-y",
-     "share": 0.1679
-    },
-    {
-     "pokemon_id": "regieleki",
-     "share": 0.1605
+     "pokemon_id": "heatran",
+     "share": 0.1008
     }
    ]
   },
   "gholdengo": {
    "name": "Gholdengo",
-   "usage": 15.49,
+   "usage": 14.91,
    "sets": [
     {
      "name": "Choice Specs Modest",
@@ -1289,7 +1289,7 @@
       "Shadow Ball",
       "Trick"
      ],
-     "weight": 0.491,
+     "weight": 0.506,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     },
     {
@@ -1311,7 +1311,7 @@
       "Protect",
       "Shadow Ball"
      ],
-     "weight": 0.351,
+     "weight": 0.356,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     },
     {
@@ -1333,164 +1333,64 @@
       "Shadow Ball",
       "Trick"
      ],
-     "weight": 0.159,
+     "weight": 0.138,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     }
    ],
    "teammates": [
     {
      "pokemon_id": "whimsicott",
-     "share": 0.7194
+     "share": 0.7157
     },
     {
      "pokemon_id": "regidrago",
-     "share": 0.6358
+     "share": 0.6386
     },
     {
      "pokemon_id": "rillaboom",
-     "share": 0.606
+     "share": 0.6241
     },
     {
      "pokemon_id": "sneasler",
-     "share": 0.4418
+     "share": 0.453
     },
     {
      "pokemon_id": "charizard-mega-y",
-     "share": 0.4239
+     "share": 0.4289
     },
     {
      "pokemon_id": "staraptor-mega",
-     "share": 0.2239
+     "share": 0.2193
     },
     {
      "pokemon_id": "raichu-mega-y",
-     "share": 0.209
+     "share": 0.2145
     },
     {
      "pokemon_id": "incineroar",
-     "share": 0.197
+     "share": 0.1928
     },
     {
      "pokemon_id": "primarina",
-     "share": 0.1104
+     "share": 0.1157
     },
     {
      "pokemon_id": "terrakion",
-     "share": 0.1045
+     "share": 0.0867
     },
     {
      "pokemon_id": "milotic",
-     "share": 0.0836
-    },
-    {
-     "pokemon_id": "basculegion-m",
-     "share": 0.0687
-    }
-   ]
-  },
-  "charizard-mega-y": {
-   "name": "Mega Charizard Y",
-   "usage": 14.93,
-   "sets": [
-    {
-     "name": "Charizardite Y Modest",
-     "alignment": "Modest",
-     "spread": {
-      "hp": 32,
-      "atk": 0,
-      "def": 2,
-      "spa": 32,
-      "spd": 0,
-      "spe": 0
-     },
-     "item": "Charizardite Y",
-     "ability": "Drought",
-     "moves": [
-      "Heat Wave",
-      "Protect",
-      "Solar Beam",
-      "Weather Ball"
-     ],
-     "weight": 0.783,
-     "spread_source": "ladder (2026-10 ladder 1760+)"
-    },
-    {
-     "name": "Charizardite Y Timid",
-     "alignment": "Timid",
-     "spread": {
-      "hp": 2,
-      "atk": 0,
-      "def": 0,
-      "spa": 32,
-      "spd": 0,
-      "spe": 32
-     },
-     "item": "Charizardite Y",
-     "ability": "Drought",
-     "moves": [
-      "Heat Wave",
-      "Protect",
-      "Solar Beam",
-      "Weather Ball"
-     ],
-     "weight": 0.214,
-     "spread_source": "assumed"
-    }
-   ],
-   "teammates": [
-    {
-     "pokemon_id": "whimsicott",
-     "share": 0.7585
-    },
-    {
-     "pokemon_id": "regidrago",
-     "share": 0.5975
-    },
-    {
-     "pokemon_id": "sneasler",
-     "share": 0.5015
-    },
-    {
-     "pokemon_id": "rillaboom",
-     "share": 0.4427
-    },
-    {
-     "pokemon_id": "gholdengo",
-     "share": 0.4396
-    },
-    {
-     "pokemon_id": "kingambit",
-     "share": 0.2353
-    },
-    {
-     "pokemon_id": "garchomp",
-     "share": 0.2291
-    },
-    {
-     "pokemon_id": "basculegion-m",
-     "share": 0.2105
-    },
-    {
-     "pokemon_id": "venusaur",
-     "share": 0.1362
-    },
-    {
-     "pokemon_id": "farigiraf",
-     "share": 0.1238
-    },
-    {
-     "pokemon_id": "incineroar",
-     "share": 0.1146
+     "share": 0.0867
     },
     {
      "pokemon_id": "floette-eternal-mega",
-     "share": 0.096
+     "share": 0.0747
     }
    ]
   },
   "farigiraf": {
    "name": "Farigiraf",
-   "usage": 14.33,
+   "usage": 14.73,
    "sets": [
     {
      "name": "Sitrus Berry Bold",
@@ -1511,7 +1411,7 @@
       "Psychic",
       "Trick Room"
      ],
-     "weight": 0.458,
+     "weight": 0.43,
      "spread_source": "assumed"
     },
     {
@@ -1533,7 +1433,7 @@
       "Psychic",
       "Trick Room"
      ],
-     "weight": 0.378,
+     "weight": 0.416,
      "spread_source": "assumed"
     },
     {
@@ -1555,64 +1455,164 @@
       "Psychic",
       "Trick Room"
      ],
-     "weight": 0.164,
+     "weight": 0.155,
      "spread_source": "assumed"
     }
    ],
    "teammates": [
     {
      "pokemon_id": "rillaboom",
-     "share": 0.5355
+     "share": 0.561
     },
     {
      "pokemon_id": "primarina",
-     "share": 0.3323
+     "share": 0.3366
     },
     {
      "pokemon_id": "regidrago",
-     "share": 0.271
-    },
-    {
-     "pokemon_id": "raichu-mega-y",
-     "share": 0.2194
+     "share": 0.278
     },
     {
      "pokemon_id": "whimsicott",
-     "share": 0.2194
+     "share": 0.2293
+    },
+    {
+     "pokemon_id": "raichu-mega-y",
+     "share": 0.2195
     },
     {
      "pokemon_id": "incineroar",
-     "share": 0.2161
+     "share": 0.2122
     },
     {
      "pokemon_id": "camerupt-mega",
-     "share": 0.1968
+     "share": 0.1976
     },
     {
      "pokemon_id": "heatran-mega",
-     "share": 0.1742
+     "share": 0.1951
     },
     {
      "pokemon_id": "heatran",
-     "share": 0.1677
+     "share": 0.1707
     },
     {
      "pokemon_id": "sylveon",
-     "share": 0.1613
+     "share": 0.1488
     },
     {
      "pokemon_id": "staraptor-mega",
-     "share": 0.1387
+     "share": 0.1366
     },
     {
-     "pokemon_id": "charizard-mega-y",
-     "share": 0.129
+     "pokemon_id": "sneasler",
+     "share": 0.1293
+    }
+   ]
+  },
+  "charizard-mega-y": {
+   "name": "Mega Charizard Y",
+   "usage": 14.19,
+   "sets": [
+    {
+     "name": "Charizardite Y Modest",
+     "alignment": "Modest",
+     "spread": {
+      "hp": 32,
+      "atk": 0,
+      "def": 2,
+      "spa": 32,
+      "spd": 0,
+      "spe": 0
+     },
+     "item": "Charizardite Y",
+     "ability": "Drought",
+     "moves": [
+      "Heat Wave",
+      "Protect",
+      "Solar Beam",
+      "Weather Ball"
+     ],
+     "weight": 0.796,
+     "spread_source": "ladder (2026-10 ladder 1760+)"
+    },
+    {
+     "name": "Charizardite Y Timid",
+     "alignment": "Timid",
+     "spread": {
+      "hp": 2,
+      "atk": 0,
+      "def": 0,
+      "spa": 32,
+      "spd": 0,
+      "spe": 32
+     },
+     "item": "Charizardite Y",
+     "ability": "Drought",
+     "moves": [
+      "Heat Wave",
+      "Protect",
+      "Scorching Sands",
+      "Weather Ball"
+     ],
+     "weight": 0.201,
+     "spread_source": "assumed"
+    }
+   ],
+   "teammates": [
+    {
+     "pokemon_id": "whimsicott",
+     "share": 0.7595
+    },
+    {
+     "pokemon_id": "regidrago",
+     "share": 0.6152
+    },
+    {
+     "pokemon_id": "sneasler",
+     "share": 0.5291
+    },
+    {
+     "pokemon_id": "rillaboom",
+     "share": 0.4759
+    },
+    {
+     "pokemon_id": "gholdengo",
+     "share": 0.4506
+    },
+    {
+     "pokemon_id": "garchomp",
+     "share": 0.2152
+    },
+    {
+     "pokemon_id": "kingambit",
+     "share": 0.2152
+    },
+    {
+     "pokemon_id": "basculegion-m",
+     "share": 0.2025
+    },
+    {
+     "pokemon_id": "venusaur",
+     "share": 0.1291
+    },
+    {
+     "pokemon_id": "farigiraf",
+     "share": 0.119
+    },
+    {
+     "pokemon_id": "incineroar",
+     "share": 0.1063
+    },
+    {
+     "pokemon_id": "floette-eternal-mega",
+     "share": 0.0911
     }
    ]
   },
   "kingambit": {
    "name": "Kingambit",
-   "usage": 13.68,
+   "usage": 12.76,
    "sets": [
     {
      "name": "Life Orb Adamant",
@@ -1633,7 +1633,7 @@
       "Sucker Punch",
       "Swords Dance"
      ],
-     "weight": 0.412,
+     "weight": 0.411,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     },
     {
@@ -1655,11 +1655,11 @@
       "Low Kick",
       "Sucker Punch"
      ],
-     "weight": 0.382,
+     "weight": 0.379,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     },
     {
-     "name": "Black Glasses Adamant",
+     "name": "Chople Berry Adamant",
      "alignment": "Adamant",
      "spread": {
       "hp": 24,
@@ -1669,172 +1669,72 @@
       "spd": 0,
       "spe": 16
      },
-     "item": "Black Glasses",
+     "item": "Chople Berry",
      "ability": "Defiant",
      "moves": [
+      "Iron Head",
       "Kowtow Cleave",
-      "Protect",
-      "Sucker Punch",
-      "Swords Dance"
+      "Low Kick",
+      "Sucker Punch"
      ],
-     "weight": 0.206,
+     "weight": 0.21,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     }
    ],
    "teammates": [
     {
      "pokemon_id": "rillaboom",
-     "share": 0.5
+     "share": 0.5099
     },
     {
      "pokemon_id": "sneasler",
-     "share": 0.4392
-    },
-    {
-     "pokemon_id": "whimsicott",
-     "share": 0.3074
+     "share": 0.4394
     },
     {
      "pokemon_id": "basculegion-m",
-     "share": 0.2838
+     "share": 0.3014
+    },
+    {
+     "pokemon_id": "whimsicott",
+     "share": 0.2958
     },
     {
      "pokemon_id": "charizard-mega-y",
-     "share": 0.2568
+     "share": 0.2394
     },
     {
      "pokemon_id": "floette-eternal-mega",
-     "share": 0.2297
-    },
-    {
-     "pokemon_id": "regidrago",
-     "share": 0.2027
+     "share": 0.2085
     },
     {
      "pokemon_id": "froslass-mega",
-     "share": 0.1959
-    },
-    {
-     "pokemon_id": "heatran",
-     "share": 0.1622
-    },
-    {
-     "pokemon_id": "garchomp",
-     "share": 0.1588
-    },
-    {
-     "pokemon_id": "incineroar",
-     "share": 0.1419
-    },
-    {
-     "pokemon_id": "farigiraf",
-     "share": 0.1318
-    }
-   ]
-  },
-  "floette-eternal-mega": {
-   "name": "Mega Floette Eternal",
-   "usage": 13.27,
-   "sets": [
-    {
-     "name": "Floettite Modest",
-     "alignment": "Modest",
-     "spread": {
-      "hp": 2,
-      "atk": 0,
-      "def": 0,
-      "spa": 32,
-      "spd": 0,
-      "spe": 32
-     },
-     "item": "Floettite",
-     "ability": "Fairy Aura",
-     "moves": [
-      "Calm Mind",
-      "Dazzling Gleam",
-      "Moonblast",
-      "Protect"
-     ],
-     "weight": 0.836,
-     "spread_source": "ladder (2026-10 ladder 1760+)"
-    },
-    {
-     "name": "Floettite Timid",
-     "alignment": "Timid",
-     "spread": {
-      "hp": 2,
-      "atk": 0,
-      "def": 0,
-      "spa": 32,
-      "spd": 0,
-      "spe": 32
-     },
-     "item": "Floettite",
-     "ability": "Fairy Aura",
-     "moves": [
-      "Calm Mind",
-      "Dazzling Gleam",
-      "Moonblast",
-      "Protect"
-     ],
-     "weight": 0.139,
-     "spread_source": "ladder (2026-10 ladder 1760+)"
-    }
-   ],
-   "teammates": [
-    {
-     "pokemon_id": "rillaboom",
-     "share": 0.7143
-    },
-    {
-     "pokemon_id": "incineroar",
-     "share": 0.4634
-    },
-    {
-     "pokemon_id": "basculegion-m",
-     "share": 0.4495
-    },
-    {
-     "pokemon_id": "sneasler",
-     "share": 0.3589
-    },
-    {
-     "pokemon_id": "heatran",
-     "share": 0.3484
-    },
-    {
-     "pokemon_id": "kingambit",
-     "share": 0.2369
-    },
-    {
-     "pokemon_id": "whimsicott",
-     "share": 0.2369
-    },
-    {
-     "pokemon_id": "raichu-mega-y",
-     "share": 0.23
+     "share": 0.2
     },
     {
      "pokemon_id": "regidrago",
-     "share": 0.1533
+     "share": 0.1887
+    },
+    {
+     "pokemon_id": "heatran",
+     "share": 0.1746
     },
     {
      "pokemon_id": "garchomp",
-     "share": 0.1254
+     "share": 0.1634
     },
     {
-     "pokemon_id": "charizard-mega-y",
-     "share": 0.108
+     "pokemon_id": "raichu-mega-y",
+     "share": 0.1352
     },
     {
-     "pokemon_id": "salamence-mega",
-     "share": 0.0836
+     "pokemon_id": "incineroar",
+     "share": 0.1352
     }
    ]
   },
   "garchomp": {
    "name": "Garchomp",
-   "usage": 13.27,
+   "usage": 12.68,
    "sets": [
     {
      "name": "Life Orb Jolly",
@@ -1855,7 +1755,7 @@
       "Rock Slide",
       "Stomping Tantrum"
      ],
-     "weight": 0.494,
+     "weight": 0.505,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     },
     {
@@ -1877,7 +1777,7 @@
       "Rock Slide",
       "Stomping Tantrum"
      ],
-     "weight": 0.312,
+     "weight": 0.31,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     },
     {
@@ -1899,64 +1799,164 @@
       "Rock Slide",
       "Stomping Tantrum"
      ],
-     "weight": 0.195,
+     "weight": 0.185,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     }
    ],
    "teammates": [
     {
      "pokemon_id": "rillaboom",
-     "share": 0.5958
+     "share": 0.5921
     },
     {
      "pokemon_id": "froslass-mega",
-     "share": 0.453
+     "share": 0.4363
     },
     {
      "pokemon_id": "regieleki",
-     "share": 0.4251
+     "share": 0.4278
     },
     {
      "pokemon_id": "heatran",
-     "share": 0.4181
-    },
-    {
-     "pokemon_id": "primarina",
-     "share": 0.3171
+     "share": 0.4108
     },
     {
      "pokemon_id": "sneasler",
-     "share": 0.3066
+     "share": 0.2975
+    },
+    {
+     "pokemon_id": "primarina",
+     "share": 0.2918
     },
     {
      "pokemon_id": "charizard-mega-y",
-     "share": 0.2578
+     "share": 0.2408
     },
     {
      "pokemon_id": "whimsicott",
-     "share": 0.2334
+     "share": 0.2238
     },
     {
      "pokemon_id": "kingambit",
-     "share": 0.1638
-    },
-    {
-     "pokemon_id": "floette-eternal-mega",
-     "share": 0.1254
-    },
-    {
-     "pokemon_id": "incineroar",
-     "share": 0.1254
+     "share": 0.1643
     },
     {
      "pokemon_id": "basculegion-m",
-     "share": 0.108
+     "share": 0.1275
+    },
+    {
+     "pokemon_id": "incineroar",
+     "share": 0.1246
+    },
+    {
+     "pokemon_id": "floette-eternal-mega",
+     "share": 0.1218
+    }
+   ]
+  },
+  "floette-eternal-mega": {
+   "name": "Mega Floette Eternal",
+   "usage": 12.47,
+   "sets": [
+    {
+     "name": "Floettite Modest",
+     "alignment": "Modest",
+     "spread": {
+      "hp": 2,
+      "atk": 0,
+      "def": 0,
+      "spa": 32,
+      "spd": 0,
+      "spe": 32
+     },
+     "item": "Floettite",
+     "ability": "Fairy Aura",
+     "moves": [
+      "Calm Mind",
+      "Dazzling Gleam",
+      "Moonblast",
+      "Protect"
+     ],
+     "weight": 0.839,
+     "spread_source": "ladder (2026-10 ladder 1760+)"
+    },
+    {
+     "name": "Floettite Timid",
+     "alignment": "Timid",
+     "spread": {
+      "hp": 2,
+      "atk": 0,
+      "def": 0,
+      "spa": 32,
+      "spd": 0,
+      "spe": 32
+     },
+     "item": "Floettite",
+     "ability": "Fairy Aura",
+     "moves": [
+      "Calm Mind",
+      "Dazzling Gleam",
+      "Moonblast",
+      "Protect"
+     ],
+     "weight": 0.135,
+     "spread_source": "ladder (2026-10 ladder 1760+)"
+    }
+   ],
+   "teammates": [
+    {
+     "pokemon_id": "rillaboom",
+     "share": 0.7176
+    },
+    {
+     "pokemon_id": "incineroar",
+     "share": 0.464
+    },
+    {
+     "pokemon_id": "basculegion-m",
+     "share": 0.4582
+    },
+    {
+     "pokemon_id": "sneasler",
+     "share": 0.3401
+    },
+    {
+     "pokemon_id": "heatran",
+     "share": 0.3343
+    },
+    {
+     "pokemon_id": "raichu-mega-y",
+     "share": 0.2305
+    },
+    {
+     "pokemon_id": "whimsicott",
+     "share": 0.2277
+    },
+    {
+     "pokemon_id": "kingambit",
+     "share": 0.2133
+    },
+    {
+     "pokemon_id": "regidrago",
+     "share": 0.1614
+    },
+    {
+     "pokemon_id": "garchomp",
+     "share": 0.1239
+    },
+    {
+     "pokemon_id": "regieleki",
+     "share": 0.1095
+    },
+    {
+     "pokemon_id": "charizard-mega-y",
+     "share": 0.1037
     }
    ]
   },
   "heatran-mega": {
    "name": "Mega Heatran",
-   "usage": 10.22,
+   "usage": 10.67,
    "sets": [
     {
      "name": "Heatranite Modest",
@@ -1977,7 +1977,7 @@
       "Heat Wave",
       "Protect"
      ],
-     "weight": 0.841,
+     "weight": 0.82,
      "spread_source": "assumed"
     },
     {
@@ -1999,164 +1999,64 @@
       "Heat Wave",
       "Protect"
      ],
-     "weight": 0.13,
+     "weight": 0.155,
      "spread_source": "assumed"
     }
    ],
    "teammates": [
     {
      "pokemon_id": "rillaboom",
-     "share": 0.7692
+     "share": 0.7778
     },
     {
      "pokemon_id": "regidrago",
-     "share": 0.2805
+     "share": 0.2795
+    },
+    {
+     "pokemon_id": "farigiraf",
+     "share": 0.2694
     },
     {
      "pokemon_id": "whimsicott",
-     "share": 0.267
-    },
-    {
-     "pokemon_id": "primarina",
-     "share": 0.2534
+     "share": 0.2626
     },
     {
      "pokemon_id": "sneasler",
-     "share": 0.2489
-    },
-    {
-     "pokemon_id": "farigiraf",
-     "share": 0.2443
-    },
-    {
-     "pokemon_id": "regieleki",
-     "share": 0.1991
-    },
-    {
-     "pokemon_id": "basculegion-m",
-     "share": 0.1719
-    },
-    {
-     "pokemon_id": "ninetales-alola",
-     "share": 0.1448
-    },
-    {
-     "pokemon_id": "latios",
-     "share": 0.1176
-    },
-    {
-     "pokemon_id": "raichu-mega-y",
-     "share": 0.1176
-    },
-    {
-     "pokemon_id": "kingambit",
-     "share": 0.1176
-    }
-   ]
-  },
-  "staraptor-mega": {
-   "name": "Mega Staraptor",
-   "usage": 9.94,
-   "sets": [
-    {
-     "name": "Staraptite Jolly",
-     "alignment": "Jolly",
-     "spread": {
-      "hp": 29,
-      "atk": 1,
-      "def": 0,
-      "spa": 0,
-      "spd": 4,
-      "spe": 32
-     },
-     "item": "Staraptite",
-     "ability": "Contrary",
-     "moves": [
-      "Brave Bird",
-      "Close Combat",
-      "Protect",
-      "Tailwind"
-     ],
-     "weight": 0.82,
-     "spread_source": "ladder (2026-10 ladder 1760+)"
-    },
-    {
-     "name": "Staraptite Adamant",
-     "alignment": "Adamant",
-     "spread": {
-      "hp": 2,
-      "atk": 32,
-      "def": 0,
-      "spa": 0,
-      "spd": 0,
-      "spe": 32
-     },
-     "item": "Staraptite",
-     "ability": "Contrary",
-     "moves": [
-      "Brave Bird",
-      "Close Combat",
-      "Protect",
-      "Roost"
-     ],
-     "weight": 0.152,
-     "spread_source": "assumed"
-    }
-   ],
-   "teammates": [
-    {
-     "pokemon_id": "rillaboom",
-     "share": 0.4512
-    },
-    {
-     "pokemon_id": "whimsicott",
-     "share": 0.3674
-    },
-    {
-     "pokemon_id": "gholdengo",
-     "share": 0.3488
-    },
-    {
-     "pokemon_id": "heatran",
-     "share": 0.3442
-    },
-    {
-     "pokemon_id": "regidrago",
-     "share": 0.3395
+     "share": 0.2424
     },
     {
      "pokemon_id": "primarina",
-     "share": 0.3302
+     "share": 0.2189
     },
     {
-     "pokemon_id": "raichu-mega-y",
-     "share": 0.2884
-    },
-    {
-     "pokemon_id": "farigiraf",
-     "share": 0.2
+     "pokemon_id": "ninetales-alola",
+     "share": 0.2121
     },
     {
      "pokemon_id": "basculegion-m",
-     "share": 0.1442
+     "share": 0.2088
     },
     {
-     "pokemon_id": "sinistcha",
-     "share": 0.1349
+     "pokemon_id": "regieleki",
+     "share": 0.1953
     },
     {
-     "pokemon_id": "incineroar",
-     "share": 0.1302
+     "pokemon_id": "latios",
+     "share": 0.1145
     },
     {
-     "pokemon_id": "excadrill",
-     "share": 0.107
+     "pokemon_id": "raichu-mega-y",
+     "share": 0.1145
+    },
+    {
+     "pokemon_id": "kingambit",
+     "share": 0.1044
     }
    ]
   },
   "salamence-mega": {
    "name": "Mega Salamence",
-   "usage": 9.94,
+   "usage": 10.24,
    "sets": [
     {
      "name": "Salamencite Timid",
@@ -2177,7 +2077,7 @@
       "Protect",
       "Tailwind"
      ],
-     "weight": 0.755,
+     "weight": 0.745,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     },
     {
@@ -2199,64 +2099,186 @@
       "Protect",
       "Tailwind"
      ],
-     "weight": 0.206,
+     "weight": 0.21,
      "spread_source": "ladder (2026-10 ladder 1760+)"
+    },
+    {
+     "name": "Salamencite Hasty",
+     "alignment": "Hasty",
+     "spread": {
+      "hp": 2,
+      "atk": 32,
+      "def": 0,
+      "spa": 0,
+      "spd": 0,
+      "spe": 32
+     },
+     "item": "Salamencite",
+     "ability": "Aerilate",
+     "moves": [
+      "Double-Edge",
+      "Hyper Voice",
+      "Protect",
+      "Tailwind"
+     ],
+     "weight": 0.045,
+     "spread_source": "assumed"
     }
    ],
    "teammates": [
     {
      "pokemon_id": "rillaboom",
-     "share": 0.814
+     "share": 0.8246
     },
     {
      "pokemon_id": "sneasler",
-     "share": 0.6047
+     "share": 0.6105
     },
     {
      "pokemon_id": "heatran",
-     "share": 0.6
+     "share": 0.6105
     },
     {
      "pokemon_id": "primarina",
-     "share": 0.3163
-    },
-    {
-     "pokemon_id": "basculegion-m",
-     "share": 0.2884
+     "share": 0.3614
     },
     {
      "pokemon_id": "raichu-mega-y",
-     "share": 0.2651
+     "share": 0.3193
+    },
+    {
+     "pokemon_id": "basculegion-m",
+     "share": 0.2667
     },
     {
      "pokemon_id": "regieleki",
-     "share": 0.1767
+     "share": 0.1614
     },
     {
      "pokemon_id": "froslass-mega",
-     "share": 0.1674
+     "share": 0.1544
     },
     {
      "pokemon_id": "excadrill",
-     "share": 0.1349
-    },
-    {
-     "pokemon_id": "tyranitar-mega",
-     "share": 0.1302
+     "share": 0.1263
     },
     {
      "pokemon_id": "kingambit",
-     "share": 0.1163
+     "share": 0.1193
     },
     {
-     "pokemon_id": "floette-eternal-mega",
-     "share": 0.1116
+     "pokemon_id": "tyranitar-mega",
+     "share": 0.1193
+    },
+    {
+     "pokemon_id": "incineroar",
+     "share": 0.1053
+    }
+   ]
+  },
+  "staraptor-mega": {
+   "name": "Mega Staraptor",
+   "usage": 9.49,
+   "sets": [
+    {
+     "name": "Staraptite Jolly",
+     "alignment": "Jolly",
+     "spread": {
+      "hp": 29,
+      "atk": 1,
+      "def": 0,
+      "spa": 0,
+      "spd": 4,
+      "spe": 32
+     },
+     "item": "Staraptite",
+     "ability": "Contrary",
+     "moves": [
+      "Brave Bird",
+      "Close Combat",
+      "Protect",
+      "Tailwind"
+     ],
+     "weight": 0.835,
+     "spread_source": "ladder (2026-10 ladder 1760+)"
+    },
+    {
+     "name": "Staraptite Adamant",
+     "alignment": "Adamant",
+     "spread": {
+      "hp": 2,
+      "atk": 32,
+      "def": 0,
+      "spa": 0,
+      "spd": 0,
+      "spe": 32
+     },
+     "item": "Staraptite",
+     "ability": "Contrary",
+     "moves": [
+      "Brave Bird",
+      "Close Combat",
+      "Protect",
+      "Roost"
+     ],
+     "weight": 0.142,
+     "spread_source": "assumed"
+    }
+   ],
+   "teammates": [
+    {
+     "pokemon_id": "rillaboom",
+     "share": 0.4659
+    },
+    {
+     "pokemon_id": "heatran",
+     "share": 0.3636
+    },
+    {
+     "pokemon_id": "whimsicott",
+     "share": 0.3485
+    },
+    {
+     "pokemon_id": "gholdengo",
+     "share": 0.3447
+    },
+    {
+     "pokemon_id": "regidrago",
+     "share": 0.3409
+    },
+    {
+     "pokemon_id": "primarina",
+     "share": 0.322
+    },
+    {
+     "pokemon_id": "raichu-mega-y",
+     "share": 0.2917
+    },
+    {
+     "pokemon_id": "farigiraf",
+     "share": 0.2121
+    },
+    {
+     "pokemon_id": "basculegion-m",
+     "share": 0.1667
+    },
+    {
+     "pokemon_id": "incineroar",
+     "share": 0.125
+    },
+    {
+     "pokemon_id": "sinistcha",
+     "share": 0.125
+    },
+    {
+     "pokemon_id": "excadrill",
+     "share": 0.1174
     }
    ]
   },
   "indeedee-f": {
    "name": "Indeedee-F",
-   "usage": 6.52,
+   "usage": 6.9,
    "sets": [
     {
      "name": "Rocky Helmet Bold",
@@ -2277,7 +2299,7 @@
       "Psychic",
       "Trick Room"
      ],
-     "weight": 0.487,
+     "weight": 0.48,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     },
     {
@@ -2299,7 +2321,7 @@
       "Psychic",
       "Trick Room"
      ],
-     "weight": 0.316,
+     "weight": 0.306,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     },
     {
@@ -2321,308 +2343,64 @@
       "Psychic",
       "Trick Room"
      ],
-     "weight": 0.197,
+     "weight": 0.214,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     }
    ],
    "teammates": [
     {
      "pokemon_id": "sneasler",
-     "share": 0.5035
+     "share": 0.4792
     },
     {
      "pokemon_id": "regidrago",
-     "share": 0.4113
+     "share": 0.3906
     },
     {
      "pokemon_id": "gardevoir-mega",
-     "share": 0.3901
+     "share": 0.375
     },
     {
      "pokemon_id": "whimsicott",
-     "share": 0.3191
+     "share": 0.3229
     },
     {
      "pokemon_id": "armarouge",
-     "share": 0.2553
-    },
-    {
-     "pokemon_id": "heatran",
-     "share": 0.1206
+     "share": 0.2396
     },
     {
      "pokemon_id": "basculegion-m",
-     "share": 0.1206
-    },
-    {
-     "pokemon_id": "charizard-mega-y",
-     "share": 0.1064
+     "share": 0.125
     },
     {
      "pokemon_id": "metagross-mega",
-     "share": 0.1064
+     "share": 0.1146
     },
     {
-     "pokemon_id": "floette-eternal-mega",
-     "share": 0.0922
+     "pokemon_id": "charizard-mega-y",
+     "share": 0.1094
     },
     {
-     "pokemon_id": "raichu-mega-y",
-     "share": 0.0851
-    },
-    {
-     "pokemon_id": "staraptor-mega",
-     "share": 0.0851
-    }
-   ]
-  },
-  "dondozo": {
-   "name": "Dondozo",
-   "usage": 5.78,
-   "sets": [
-    {
-     "name": "Leftovers Adamant",
-     "alignment": "Adamant",
-     "spread": {
-      "hp": 32,
-      "atk": 32,
-      "def": 0,
-      "spa": 0,
-      "spd": 2,
-      "spe": 0
-     },
-     "item": "Leftovers",
-     "ability": "Unaware",
-     "moves": [
-      "Earthquake",
-      "Order Up",
-      "Protect",
-      "Wave Crash"
-     ],
-     "weight": 0.58,
-     "spread_source": "assumed"
-    },
-    {
-     "name": "Leftovers Jolly",
-     "alignment": "Jolly",
-     "spread": {
-      "hp": 2,
-      "atk": 32,
-      "def": 0,
-      "spa": 0,
-      "spd": 0,
-      "spe": 32
-     },
-     "item": "Leftovers",
-     "ability": "Unaware",
-     "moves": [
-      "Earthquake",
-      "Order Up",
-      "Protect",
-      "Wave Crash"
-     ],
-     "weight": 0.247,
-     "spread_source": "assumed"
-    },
-    {
-     "name": "Leftovers Careful",
-     "alignment": "Careful",
-     "spread": {
-      "hp": 32,
-      "atk": 0,
-      "def": 2,
-      "spa": 0,
-      "spd": 32,
-      "spe": 0
-     },
-     "item": "Leftovers",
-     "ability": "Unaware",
-     "moves": [
-      "Earthquake",
-      "Order Up",
-      "Protect",
-      "Wave Crash"
-     ],
-     "weight": 0.173,
-     "spread_source": "assumed"
-    }
-   ],
-   "teammates": [
-    {
-     "pokemon_id": "tatsugiri-mega",
-     "share": 0.632
-    },
-    {
-     "pokemon_id": "rillaboom",
-     "share": 0.44
-    },
-    {
-     "pokemon_id": "sneasler",
-     "share": 0.232
-    },
-    {
-     "pokemon_id": "whimsicott",
-     "share": 0.216
-    },
-    {
-     "pokemon_id": "incineroar",
-     "share": 0.208
-    },
-    {
-     "pokemon_id": "garchomp",
-     "share": 0.144
+     "pokemon_id": "heatran",
+     "share": 0.1094
     },
     {
      "pokemon_id": "heatran-mega",
-     "share": 0.136
+     "share": 0.0833
     },
     {
-     "pokemon_id": "regieleki",
-     "share": 0.128
+     "pokemon_id": "staraptor-mega",
+     "share": 0.0729
     },
     {
-     "pokemon_id": "archaludon",
-     "share": 0.128
-    },
-    {
-     "pokemon_id": "froslass-mega",
-     "share": 0.12
-    },
-    {
-     "pokemon_id": "regidrago",
-     "share": 0.12
-    },
-    {
-     "pokemon_id": "heatran",
-     "share": 0.112
-    }
-   ]
-  },
-  "tatsugiri-mega": {
-   "name": "Mega Tatsugiri",
-   "usage": 5.78,
-   "sets": [
-    {
-     "name": "Tatsugirinite Timid",
-     "alignment": "Timid",
-     "spread": {
-      "hp": 2,
-      "atk": 0,
-      "def": 0,
-      "spa": 32,
-      "spd": 0,
-      "spe": 32
-     },
-     "item": "Tatsugirinite",
-     "ability": "Special Order",
-     "moves": [
-      "Draco Meteor",
-      "Icy Wind",
-      "Muddy Water",
-      "Protect"
-     ],
-     "weight": 0.589,
-     "spread_source": "assumed"
-    },
-    {
-     "name": "Tatsugirinite Modest",
-     "alignment": "Modest",
-     "spread": {
-      "hp": 2,
-      "atk": 0,
-      "def": 0,
-      "spa": 32,
-      "spd": 0,
-      "spe": 32
-     },
-     "item": "Tatsugirinite",
-     "ability": "Special Order",
-     "moves": [
-      "Draco Meteor",
-      "Dragon Pulse",
-      "Muddy Water",
-      "Protect"
-     ],
-     "weight": 0.371,
-     "spread_source": "assumed"
-    },
-    {
-     "name": "Tatsugirinite Bold",
-     "alignment": "Bold",
-     "spread": {
-      "hp": 32,
-      "atk": 0,
-      "def": 32,
-      "spa": 0,
-      "spd": 2,
-      "spe": 0
-     },
-     "item": "Tatsugirinite",
-     "ability": "Special Order",
-     "moves": [
-      "Draco Meteor",
-      "Dragon Pulse",
-      "Muddy Water",
-      "Protect"
-     ],
-     "weight": 0.04,
-     "spread_source": "assumed"
-    }
-   ],
-   "teammates": [
-    {
-     "pokemon_id": "dondozo",
-     "share": 0.632
-    },
-    {
-     "pokemon_id": "rillaboom",
-     "share": 0.488
-    },
-    {
-     "pokemon_id": "sneasler",
-     "share": 0.336
-    },
-    {
-     "pokemon_id": "whimsicott",
-     "share": 0.296
-    },
-    {
-     "pokemon_id": "incineroar",
-     "share": 0.216
-    },
-    {
-     "pokemon_id": "heatran",
-     "share": 0.184
-    },
-    {
-     "pokemon_id": "regieleki",
-     "share": 0.168
-    },
-    {
-     "pokemon_id": "gholdengo",
-     "share": 0.144
-    },
-    {
-     "pokemon_id": "archaludon",
-     "share": 0.136
-    },
-    {
-     "pokemon_id": "pelipper",
-     "share": 0.136
-    },
-    {
-     "pokemon_id": "regidrago",
-     "share": 0.128
-    },
-    {
-     "pokemon_id": "garchomp",
-     "share": 0.12
+     "pokemon_id": "raichu-mega-y",
+     "share": 0.0729
     }
    ]
   },
   "pelipper": {
    "name": "Pelipper",
-   "usage": 5.78,
+   "usage": 6.04,
    "sets": [
     {
      "name": "Focus Sash Modest",
@@ -2643,7 +2421,7 @@
       "Weather Ball",
       "Wide Guard"
      ],
-     "weight": 0.453,
+     "weight": 0.477,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     },
     {
@@ -2660,12 +2438,12 @@
      "item": "Damp Rock",
      "ability": "Drizzle",
      "moves": [
+      "Helping Hand",
       "Hurricane",
-      "Tailwind",
       "Weather Ball",
       "Wide Guard"
      ],
-     "weight": 0.297,
+     "weight": 0.314,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     },
     {
@@ -2687,64 +2465,64 @@
       "Weather Ball",
       "Wide Guard"
      ],
-     "weight": 0.25,
+     "weight": 0.209,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     }
    ],
    "teammates": [
     {
      "pokemon_id": "archaludon",
-     "share": 0.736
-    },
-    {
-     "pokemon_id": "grimmsnarl",
-     "share": 0.272
-    },
-    {
-     "pokemon_id": "swampert-mega",
-     "share": 0.272
-    },
-    {
-     "pokemon_id": "rillaboom",
-     "share": 0.248
+     "share": 0.756
     },
     {
      "pokemon_id": "basculegion-m",
-     "share": 0.24
+     "share": 0.2857
+    },
+    {
+     "pokemon_id": "swampert-mega",
+     "share": 0.2679
+    },
+    {
+     "pokemon_id": "grimmsnarl",
+     "share": 0.2679
     },
     {
      "pokemon_id": "sneasler",
-     "share": 0.208
+     "share": 0.256
     },
     {
-     "pokemon_id": "charizard-mega-y",
-     "share": 0.168
-    },
-    {
-     "pokemon_id": "farigiraf",
-     "share": 0.16
+     "pokemon_id": "rillaboom",
+     "share": 0.2262
     },
     {
      "pokemon_id": "regieleki",
-     "share": 0.144
+     "share": 0.1548
+    },
+    {
+     "pokemon_id": "charizard-mega-y",
+     "share": 0.1488
+    },
+    {
+     "pokemon_id": "farigiraf",
+     "share": 0.131
     },
     {
      "pokemon_id": "tatsugiri-mega",
-     "share": 0.136
+     "share": 0.119
     },
     {
      "pokemon_id": "venusaur",
-     "share": 0.136
+     "share": 0.1131
     },
     {
-     "pokemon_id": "garchomp",
-     "share": 0.12
+     "pokemon_id": "raichu-mega-y",
+     "share": 0.1071
     }
    ]
   },
   "archaludon": {
    "name": "Archaludon",
-   "usage": 5.73,
+   "usage": 5.82,
    "sets": [
     {
      "name": "Assault Vest Modest",
@@ -2765,7 +2543,7 @@
       "Flash Cannon",
       "Snarl"
      ],
-     "weight": 0.488,
+     "weight": 0.486,
      "spread_source": "assumed"
     },
     {
@@ -2787,7 +2565,7 @@
       "Protect",
       "Snarl"
      ],
-     "weight": 0.298,
+     "weight": 0.29,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     },
     {
@@ -2809,112 +2587,356 @@
       "Flash Cannon",
       "Snarl"
      ],
-     "weight": 0.214,
+     "weight": 0.224,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     }
    ],
    "teammates": [
     {
      "pokemon_id": "pelipper",
-     "share": 0.7419
+     "share": 0.784
     },
     {
      "pokemon_id": "grimmsnarl",
-     "share": 0.3145
-    },
-    {
-     "pokemon_id": "rillaboom",
-     "share": 0.2581
-    },
-    {
-     "pokemon_id": "swampert-mega",
-     "share": 0.2339
+     "share": 0.3025
     },
     {
      "pokemon_id": "basculegion-m",
-     "share": 0.2177
+     "share": 0.2531
     },
     {
-     "pokemon_id": "charizard-mega-y",
-     "share": 0.2097
+     "pokemon_id": "rillaboom",
+     "share": 0.2346
     },
     {
-     "pokemon_id": "politoed",
-     "share": 0.2016
+     "pokemon_id": "swampert-mega",
+     "share": 0.2284
     },
     {
      "pokemon_id": "sneasler",
-     "share": 0.1935
+     "share": 0.2222
+    },
+    {
+     "pokemon_id": "charizard-mega-y",
+     "share": 0.1852
+    },
+    {
+     "pokemon_id": "politoed",
+     "share": 0.1605
+    },
+    {
+     "pokemon_id": "regieleki",
+     "share": 0.1481
     },
     {
      "pokemon_id": "venusaur",
-     "share": 0.1452
+     "share": 0.1235
     },
     {
      "pokemon_id": "tatsugiri-mega",
-     "share": 0.1371
+     "share": 0.1173
     },
     {
-     "pokemon_id": "farigiraf",
-     "share": 0.129
-    },
-    {
-     "pokemon_id": "dondozo",
-     "share": 0.129
+     "pokemon_id": "incineroar",
+     "share": 0.1111
     }
    ]
   },
-  "sinistcha": {
-   "name": "Sinistcha",
-   "usage": 5.18,
+  "ninetales-alola": {
+   "name": "Ninetales-Alola",
+   "usage": 5.71,
    "sets": [
     {
-     "name": "Sitrus Berry Bold",
+     "name": "Light Clay Timid",
+     "alignment": "Timid",
+     "spread": {
+      "hp": 9,
+      "atk": 0,
+      "def": 11,
+      "spa": 19,
+      "spd": 0,
+      "spe": 27
+     },
+     "item": "Light Clay",
+     "ability": "Snow Warning",
+     "moves": [
+      "Aurora Veil",
+      "Blizzard",
+      "Encore",
+      "Protect"
+     ],
+     "weight": 0.754,
+     "spread_source": "ladder (2026-10 ladder 1760+)"
+    },
+    {
+     "name": "Focus Sash Timid",
+     "alignment": "Timid",
+     "spread": {
+      "hp": 9,
+      "atk": 0,
+      "def": 11,
+      "spa": 19,
+      "spd": 0,
+      "spe": 27
+     },
+     "item": "Focus Sash",
+     "ability": "Snow Warning",
+     "moves": [
+      "Aurora Veil",
+      "Blizzard",
+      "Encore",
+      "Protect"
+     ],
+     "weight": 0.187,
+     "spread_source": "ladder (2026-10 ladder 1760+)"
+    },
+    {
+     "name": "Choice Scarf Timid",
+     "alignment": "Timid",
+     "spread": {
+      "hp": 9,
+      "atk": 0,
+      "def": 11,
+      "spa": 19,
+      "spd": 0,
+      "spe": 27
+     },
+     "item": "Choice Scarf",
+     "ability": "Snow Warning",
+     "moves": [
+      "Blizzard",
+      "Encore",
+      "Freeze-Dry",
+      "Moonblast"
+     ],
+     "weight": 0.06,
+     "spread_source": "ladder (2026-10 ladder 1760+)"
+    }
+   ],
+   "teammates": [
+    {
+     "pokemon_id": "rillaboom",
+     "share": 0.6667
+    },
+    {
+     "pokemon_id": "heatran-mega",
+     "share": 0.3962
+    },
+    {
+     "pokemon_id": "basculegion-m",
+     "share": 0.3899
+    },
+    {
+     "pokemon_id": "heatran",
+     "share": 0.3019
+    },
+    {
+     "pokemon_id": "raichu-mega-y",
+     "share": 0.2767
+    },
+    {
+     "pokemon_id": "garchomp-mega-z",
+     "share": 0.2075
+    },
+    {
+     "pokemon_id": "regieleki",
+     "share": 0.1824
+    },
+    {
+     "pokemon_id": "sneasler",
+     "share": 0.1824
+    },
+    {
+     "pokemon_id": "staraptor-mega",
+     "share": 0.1447
+    },
+    {
+     "pokemon_id": "regidrago",
+     "share": 0.1384
+    },
+    {
+     "pokemon_id": "latios",
+     "share": 0.1321
+    },
+    {
+     "pokemon_id": "annihilape",
+     "share": 0.1321
+    }
+   ]
+  },
+  "tatsugiri-mega": {
+   "name": "Mega Tatsugiri",
+   "usage": 5.68,
+   "sets": [
+    {
+     "name": "Tatsugirinite Timid",
+     "alignment": "Timid",
+     "spread": {
+      "hp": 2,
+      "atk": 0,
+      "def": 0,
+      "spa": 32,
+      "spd": 0,
+      "spe": 32
+     },
+     "item": "Tatsugirinite",
+     "ability": "Special Order",
+     "moves": [
+      "Draco Meteor",
+      "Icy Wind",
+      "Muddy Water",
+      "Protect"
+     ],
+     "weight": 0.561,
+     "spread_source": "assumed"
+    },
+    {
+     "name": "Tatsugirinite Modest",
+     "alignment": "Modest",
+     "spread": {
+      "hp": 2,
+      "atk": 0,
+      "def": 0,
+      "spa": 32,
+      "spd": 0,
+      "spe": 32
+     },
+     "item": "Tatsugirinite",
+     "ability": "Special Order",
+     "moves": [
+      "Draco Meteor",
+      "Dragon Pulse",
+      "Muddy Water",
+      "Protect"
+     ],
+     "weight": 0.381,
+     "spread_source": "assumed"
+    },
+    {
+     "name": "Tatsugirinite Bold",
      "alignment": "Bold",
      "spread": {
       "hp": 32,
       "atk": 0,
-      "def": 14,
+      "def": 32,
       "spa": 0,
-      "spd": 19,
-      "spe": 1
+      "spd": 2,
+      "spe": 0
      },
-     "item": "Sitrus Berry",
-     "ability": "Hospitality",
+     "item": "Tatsugirinite",
+     "ability": "Special Order",
      "moves": [
-      "Life Dew",
-      "Matcha Gotcha",
-      "Protect",
-      "Rage Powder"
+      "Draco Meteor",
+      "Dragon Pulse",
+      "Muddy Water",
+      "Protect"
      ],
-     "weight": 0.375,
-     "spread_source": "ladder (2026-10 ladder 1760+)"
+     "weight": 0.058,
+     "spread_source": "assumed"
+    }
+   ],
+   "teammates": [
+    {
+     "pokemon_id": "dondozo",
+     "share": 0.6329
     },
     {
-     "name": "Rocky Helmet Bold",
-     "alignment": "Bold",
+     "pokemon_id": "rillaboom",
+     "share": 0.4747
+    },
+    {
+     "pokemon_id": "whimsicott",
+     "share": 0.3291
+    },
+    {
+     "pokemon_id": "sneasler",
+     "share": 0.3291
+    },
+    {
+     "pokemon_id": "incineroar",
+     "share": 0.2215
+    },
+    {
+     "pokemon_id": "heatran",
+     "share": 0.1709
+    },
+    {
+     "pokemon_id": "regieleki",
+     "share": 0.1582
+    },
+    {
+     "pokemon_id": "gholdengo",
+     "share": 0.1519
+    },
+    {
+     "pokemon_id": "regidrago",
+     "share": 0.1266
+    },
+    {
+     "pokemon_id": "pelipper",
+     "share": 0.1266
+    },
+    {
+     "pokemon_id": "archaludon",
+     "share": 0.1203
+    },
+    {
+     "pokemon_id": "garchomp",
+     "share": 0.1076
+    }
+   ]
+  },
+  "dondozo": {
+   "name": "Dondozo",
+   "usage": 5.43,
+   "sets": [
+    {
+     "name": "Leftovers Adamant",
+     "alignment": "Adamant",
      "spread": {
       "hp": 32,
-      "atk": 0,
-      "def": 14,
+      "atk": 32,
+      "def": 0,
       "spa": 0,
-      "spd": 19,
-      "spe": 1
+      "spd": 2,
+      "spe": 0
      },
-     "item": "Rocky Helmet",
-     "ability": "Hospitality",
+     "item": "Leftovers",
+     "ability": "Unaware",
      "moves": [
-      "Matcha Gotcha",
+      "Earthquake",
+      "Order Up",
       "Protect",
-      "Rage Powder",
-      "Strength Sap"
+      "Wave Crash"
      ],
-     "weight": 0.375,
-     "spread_source": "ladder (2026-10 ladder 1760+)"
+     "weight": 0.61,
+     "spread_source": "assumed"
     },
     {
-     "name": "Sitrus Berry Calm",
-     "alignment": "Calm",
+     "name": "Leftovers Jolly",
+     "alignment": "Jolly",
+     "spread": {
+      "hp": 2,
+      "atk": 32,
+      "def": 0,
+      "spa": 0,
+      "spd": 0,
+      "spe": 32
+     },
+     "item": "Leftovers",
+     "ability": "Unaware",
+     "moves": [
+      "Earthquake",
+      "Order Up",
+      "Protect",
+      "Wave Crash"
+     ],
+     "weight": 0.23,
+     "spread_source": "assumed"
+    },
+    {
+     "name": "Leftovers Careful",
+     "alignment": "Careful",
      "spread": {
       "hp": 32,
       "atk": 0,
@@ -2923,194 +2945,72 @@
       "spd": 32,
       "spe": 0
      },
-     "item": "Sitrus Berry",
-     "ability": "Hospitality",
+     "item": "Leftovers",
+     "ability": "Unaware",
      "moves": [
-      "Life Dew",
-      "Matcha Gotcha",
-      "Rage Powder",
-      "Trick Room"
-     ],
-     "weight": 0.25,
-     "spread_source": "assumed"
-    }
-   ],
-   "teammates": [
-    {
-     "pokemon_id": "incineroar",
-     "share": 0.2857
-    },
-    {
-     "pokemon_id": "sneasler",
-     "share": 0.2768
-    },
-    {
-     "pokemon_id": "staraptor-mega",
-     "share": 0.2589
-    },
-    {
-     "pokemon_id": "kingambit",
-     "share": 0.25
-    },
-    {
-     "pokemon_id": "tyranitar-mega",
-     "share": 0.2321
-    },
-    {
-     "pokemon_id": "excadrill",
-     "share": 0.2232
-    },
-    {
-     "pokemon_id": "gholdengo",
-     "share": 0.1786
-    },
-    {
-     "pokemon_id": "milotic",
-     "share": 0.1696
-    },
-    {
-     "pokemon_id": "floette-eternal-mega",
-     "share": 0.1607
-    },
-    {
-     "pokemon_id": "heatran",
-     "share": 0.1518
-    },
-    {
-     "pokemon_id": "heatran-mega",
-     "share": 0.1518
-    },
-    {
-     "pokemon_id": "primarina",
-     "share": 0.125
-    }
-   ]
-  },
-  "sylveon": {
-   "name": "Sylveon",
-   "usage": 5.13,
-   "sets": [
-    {
-     "name": "Fairy Feather Modest",
-     "alignment": "Modest",
-     "spread": {
-      "hp": 32,
-      "atk": 0,
-      "def": 26,
-      "spa": 8,
-      "spd": 0,
-      "spe": 0
-     },
-     "item": "Fairy Feather",
-     "ability": "Pixilate",
-     "moves": [
-      "Detect",
-      "Hyper Beam",
-      "Hyper Voice",
-      "Quick Attack"
-     ],
-     "weight": 0.66,
-     "spread_source": "ladder (2026-10 ladder 1760+)"
-    },
-    {
-     "name": "Fairy Feather Quiet",
-     "alignment": "Quiet",
-     "spread": {
-      "hp": 32,
-      "atk": 0,
-      "def": 0,
-      "spa": 32,
-      "spd": 2,
-      "spe": 0
-     },
-     "item": "Fairy Feather",
-     "ability": "Pixilate",
-     "moves": [
-      "Detect",
-      "Hyper Beam",
-      "Hyper Voice",
-      "Quick Attack"
-     ],
-     "weight": 0.181,
-     "spread_source": "assumed"
-    },
-    {
-     "name": "Choice Specs Modest",
-     "alignment": "Modest",
-     "spread": {
-      "hp": 32,
-      "atk": 0,
-      "def": 26,
-      "spa": 8,
-      "spd": 0,
-      "spe": 0
-     },
-     "item": "Choice Specs",
-     "ability": "Pixilate",
-     "moves": [
-      "Hyper Beam",
-      "Hyper Voice",
-      "Moonblast",
-      "Mystical Fire"
+      "Earthquake",
+      "Order Up",
+      "Protect",
+      "Wave Crash"
      ],
      "weight": 0.16,
-     "spread_source": "ladder (2026-10 ladder 1760+)"
+     "spread_source": "assumed"
     }
    ],
    "teammates": [
     {
-     "pokemon_id": "rillaboom",
-     "share": 0.5045
+     "pokemon_id": "tatsugiri-mega",
+     "share": 0.6623
     },
     {
-     "pokemon_id": "farigiraf",
-     "share": 0.4505
+     "pokemon_id": "rillaboom",
+     "share": 0.4172
+    },
+    {
+     "pokemon_id": "whimsicott",
+     "share": 0.2517
     },
     {
      "pokemon_id": "incineroar",
-     "share": 0.3063
-    },
-    {
-     "pokemon_id": "heatran",
-     "share": 0.2703
-    },
-    {
-     "pokemon_id": "basculegion-m",
-     "share": 0.2523
+     "share": 0.2119
     },
     {
      "pokemon_id": "sneasler",
-     "share": 0.2342
+     "share": 0.2119
     },
     {
-     "pokemon_id": "raichu-mega-y",
-     "share": 0.2342
-    },
-    {
-     "pokemon_id": "regieleki",
-     "share": 0.1802
-    },
-    {
-     "pokemon_id": "camerupt-mega",
-     "share": 0.1622
-    },
-    {
-     "pokemon_id": "charizard-mega-y",
-     "share": 0.1622
+     "pokemon_id": "regidrago",
+     "share": 0.1258
     },
     {
      "pokemon_id": "garchomp",
-     "share": 0.1441
+     "share": 0.1258
     },
     {
-     "pokemon_id": "froslass-mega",
-     "share": 0.1081
+     "pokemon_id": "heatran-mega",
+     "share": 0.1258
+    },
+    {
+     "pokemon_id": "glimmora",
+     "share": 0.1192
+    },
+    {
+     "pokemon_id": "archaludon",
+     "share": 0.1192
+    },
+    {
+     "pokemon_id": "regieleki",
+     "share": 0.1126
+    },
+    {
+     "pokemon_id": "heatran",
+     "share": 0.106
     }
    ]
   },
   "garchomp-mega-z": {
    "name": "Mega Garchomp Z",
-   "usage": 5.13,
+   "usage": 5.32,
    "sets": [
     {
      "name": "Garchompite Z Modest",
@@ -3131,7 +3031,7 @@
       "Power Gem",
       "Protect"
      ],
-     "weight": 0.811,
+     "weight": 0.836,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     },
     {
@@ -3153,64 +3053,64 @@
       "Power Gem",
       "Protect"
      ],
-     "weight": 0.18,
+     "weight": 0.158,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     }
    ],
    "teammates": [
     {
      "pokemon_id": "rillaboom",
-     "share": 0.7568
-    },
-    {
-     "pokemon_id": "heatran",
-     "share": 0.3874
-    },
-    {
-     "pokemon_id": "sneasler",
-     "share": 0.3784
-    },
-    {
-     "pokemon_id": "primarina",
-     "share": 0.3333
+     "share": 0.7838
     },
     {
      "pokemon_id": "regieleki",
-     "share": 0.3153
+     "share": 0.3514
     },
     {
-     "pokemon_id": "froslass-mega",
-     "share": 0.2703
+     "pokemon_id": "sneasler",
+     "share": 0.3514
     },
     {
-     "pokemon_id": "incineroar",
-     "share": 0.2613
+     "pokemon_id": "heatran",
+     "share": 0.3378
     },
     {
      "pokemon_id": "basculegion-m",
-     "share": 0.2432
+     "share": 0.3176
     },
     {
-     "pokemon_id": "farigiraf",
-     "share": 0.1712
+     "pokemon_id": "primarina",
+     "share": 0.2973
+    },
+    {
+     "pokemon_id": "incineroar",
+     "share": 0.25
     },
     {
      "pokemon_id": "ninetales-alola",
-     "share": 0.1532
+     "share": 0.223
     },
     {
-     "pokemon_id": "kingambit",
-     "share": 0.1351
+     "pokemon_id": "froslass-mega",
+     "share": 0.223
+    },
+    {
+     "pokemon_id": "heatran-mega",
+     "share": 0.1689
     },
     {
      "pokemon_id": "floette-eternal-mega",
-     "share": 0.1261
+     "share": 0.1486
+    },
+    {
+     "pokemon_id": "farigiraf",
+     "share": 0.1486
     }
    ]
   },
   "milotic": {
    "name": "Milotic",
-   "usage": 4.81,
+   "usage": 4.89,
    "sets": [
     {
      "name": "Leftovers Calm",
@@ -3231,7 +3131,7 @@
       "Muddy Water",
       "Protect"
      ],
-     "weight": 0.386,
+     "weight": 0.37,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     },
     {
@@ -3253,7 +3153,7 @@
       "Protect",
       "Scald"
      ],
-     "weight": 0.351,
+     "weight": 0.346,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     },
     {
@@ -3275,408 +3175,308 @@
       "Protect",
       "Scald"
      ],
-     "weight": 0.263,
+     "weight": 0.284,
      "spread_source": "assumed"
     }
    ],
    "teammates": [
     {
      "pokemon_id": "rillaboom",
-     "share": 0.5288
+     "share": 0.5147
     },
     {
      "pokemon_id": "tyranitar-mega",
-     "share": 0.375
+     "share": 0.3676
     },
     {
      "pokemon_id": "excadrill",
-     "share": 0.3365
+     "share": 0.3382
     },
     {
      "pokemon_id": "gholdengo",
-     "share": 0.2692
-    },
-    {
-     "pokemon_id": "staraptor-mega",
-     "share": 0.2212
+     "share": 0.2647
     },
     {
      "pokemon_id": "heatran",
-     "share": 0.2019
-    },
-    {
-     "pokemon_id": "sinistcha",
-     "share": 0.1827
-    },
-    {
-     "pokemon_id": "salamence-mega",
-     "share": 0.1827
+     "share": 0.2206
     },
     {
      "pokemon_id": "sneasler",
-     "share": 0.1731
+     "share": 0.2206
+    },
+    {
+     "pokemon_id": "staraptor-mega",
+     "share": 0.2206
+    },
+    {
+     "pokemon_id": "salamence-mega",
+     "share": 0.1985
+    },
+    {
+     "pokemon_id": "sinistcha",
+     "share": 0.1765
     },
     {
      "pokemon_id": "incineroar",
-     "share": 0.1635
+     "share": 0.1471
     },
     {
      "pokemon_id": "whimsicott",
-     "share": 0.1635
+     "share": 0.1471
     },
     {
      "pokemon_id": "raichu-mega-y",
-     "share": 0.1538
+     "share": 0.1324
     }
    ]
   },
-  "terrakion": {
-   "name": "Terrakion",
+  "sinistcha": {
+   "name": "Sinistcha",
    "usage": 4.81,
    "sets": [
     {
-     "name": "Life Orb Jolly",
-     "alignment": "Jolly",
-     "spread": {
-      "hp": 2,
-      "atk": 32,
-      "def": 0,
-      "spa": 0,
-      "spd": 0,
-      "spe": 32
-     },
-     "item": "Life Orb",
-     "ability": "Justified",
-     "moves": [
-      "Close Combat",
-      "High Horsepower",
-      "Protect",
-      "Rock Slide"
-     ],
-     "weight": 0.603,
-     "spread_source": "assumed"
-    },
-    {
-     "name": "Focus Sash Jolly",
-     "alignment": "Jolly",
-     "spread": {
-      "hp": 2,
-      "atk": 32,
-      "def": 0,
-      "spa": 0,
-      "spd": 0,
-      "spe": 32
-     },
-     "item": "Focus Sash",
-     "ability": "Justified",
-     "moves": [
-      "Close Combat",
-      "High Horsepower",
-      "Protect",
-      "Rock Slide"
-     ],
-     "weight": 0.222,
-     "spread_source": "assumed"
-    },
-    {
-     "name": "Choice Band Jolly",
-     "alignment": "Jolly",
-     "spread": {
-      "hp": 2,
-      "atk": 32,
-      "def": 0,
-      "spa": 0,
-      "spd": 0,
-      "spe": 32
-     },
-     "item": "Choice Band",
-     "ability": "Justified",
-     "moves": [
-      "Close Combat",
-      "High Horsepower",
-      "Iron Head",
-      "Rock Slide"
-     ],
-     "weight": 0.175,
-     "spread_source": "assumed"
-    }
-   ],
-   "teammates": [
-    {
-     "pokemon_id": "whimsicott",
-     "share": 0.6923
-    },
-    {
-     "pokemon_id": "rillaboom",
-     "share": 0.5288
-    },
-    {
-     "pokemon_id": "regidrago",
-     "share": 0.3654
-    },
-    {
-     "pokemon_id": "gholdengo",
-     "share": 0.3365
-    },
-    {
-     "pokemon_id": "charizard-mega-y",
-     "share": 0.2981
-    },
-    {
-     "pokemon_id": "incineroar",
-     "share": 0.1923
-    },
-    {
-     "pokemon_id": "farigiraf",
-     "share": 0.1635
-    },
-    {
-     "pokemon_id": "primarina",
-     "share": 0.1346
-    },
-    {
-     "pokemon_id": "heatran-mega",
-     "share": 0.1346
-    },
-    {
-     "pokemon_id": "floette-eternal-mega",
-     "share": 0.125
-    },
-    {
-     "pokemon_id": "salamence-mega",
-     "share": 0.125
-    },
-    {
-     "pokemon_id": "sneasler",
-     "share": 0.1058
-    }
-   ]
-  },
-  "ninetales-alola": {
-   "name": "Ninetales-Alola",
-   "usage": 4.25,
-   "sets": [
-    {
-     "name": "Light Clay Timid",
-     "alignment": "Timid",
-     "spread": {
-      "hp": 9,
-      "atk": 0,
-      "def": 11,
-      "spa": 19,
-      "spd": 0,
-      "spe": 27
-     },
-     "item": "Light Clay",
-     "ability": "Snow Warning",
-     "moves": [
-      "Aurora Veil",
-      "Blizzard",
-      "Freeze-Dry",
-      "Protect"
-     ],
-     "weight": 0.653,
-     "spread_source": "ladder (2026-10 ladder 1760+)"
-    },
-    {
-     "name": "Focus Sash Timid",
-     "alignment": "Timid",
-     "spread": {
-      "hp": 9,
-      "atk": 0,
-      "def": 11,
-      "spa": 19,
-      "spd": 0,
-      "spe": 27
-     },
-     "item": "Focus Sash",
-     "ability": "Snow Warning",
-     "moves": [
-      "Aurora Veil",
-      "Blizzard",
-      "Freeze-Dry",
-      "Protect"
-     ],
-     "weight": 0.267,
-     "spread_source": "ladder (2026-10 ladder 1760+)"
-    },
-    {
-     "name": "Choice Scarf Modest",
-     "alignment": "Modest",
-     "spread": {
-      "hp": 2,
-      "atk": 0,
-      "def": 0,
-      "spa": 32,
-      "spd": 0,
-      "spe": 32
-     },
-     "item": "Choice Scarf",
-     "ability": "Snow Warning",
-     "moves": [
-      "Blizzard",
-      "Freeze-Dry",
-      "Icy Wind",
-      "Moonblast"
-     ],
-     "weight": 0.08,
-     "spread_source": "ladder (2026-10 ladder 1760+)"
-    }
-   ],
-   "teammates": [
-    {
-     "pokemon_id": "rillaboom",
-     "share": 0.663
-    },
-    {
-     "pokemon_id": "heatran-mega",
-     "share": 0.3478
-    },
-    {
-     "pokemon_id": "heatran",
-     "share": 0.2935
-    },
-    {
-     "pokemon_id": "basculegion-m",
-     "share": 0.2826
-    },
-    {
-     "pokemon_id": "raichu-mega-y",
-     "share": 0.2717
-    },
-    {
-     "pokemon_id": "sneasler",
-     "share": 0.2065
-    },
-    {
-     "pokemon_id": "regieleki",
-     "share": 0.1957
-    },
-    {
-     "pokemon_id": "garchomp-mega-z",
-     "share": 0.1848
-    },
-    {
-     "pokemon_id": "latios",
-     "share": 0.1413
-    },
-    {
-     "pokemon_id": "annihilape",
-     "share": 0.1413
-    },
-    {
-     "pokemon_id": "regidrago",
-     "share": 0.1413
-    },
-    {
-     "pokemon_id": "incineroar",
-     "share": 0.1413
-    }
-   ]
-  },
-  "tyranitar-mega": {
-   "name": "Mega Tyranitar",
-   "usage": 4.16,
-   "sets": [
-    {
-     "name": "Tyranitarite Jolly",
-     "alignment": "Jolly",
-     "spread": {
-      "hp": 17,
-      "atk": 17,
-      "def": 0,
-      "spa": 0,
-      "spd": 0,
-      "spe": 32
-     },
-     "item": "Tyranitarite",
-     "ability": "Sand Stream",
-     "moves": [
-      "Dragon Dance",
-      "Knock Off",
-      "Protect",
-      "Rock Slide"
-     ],
-     "weight": 0.722,
-     "spread_source": "ladder (2026-10 ladder 1760+)"
-    },
-    {
-     "name": "Tyranitarite Adamant",
-     "alignment": "Adamant",
+     "name": "Rocky Helmet Bold",
+     "alignment": "Bold",
      "spread": {
       "hp": 32,
-      "atk": 32,
-      "def": 0,
+      "atk": 0,
+      "def": 14,
       "spa": 0,
-      "spd": 2,
+      "spd": 19,
+      "spe": 1
+     },
+     "item": "Rocky Helmet",
+     "ability": "Hospitality",
+     "moves": [
+      "Matcha Gotcha",
+      "Protect",
+      "Rage Powder",
+      "Strength Sap"
+     ],
+     "weight": 0.403,
+     "spread_source": "ladder (2026-10 ladder 1760+)"
+    },
+    {
+     "name": "Sitrus Berry Bold",
+     "alignment": "Bold",
+     "spread": {
+      "hp": 32,
+      "atk": 0,
+      "def": 14,
+      "spa": 0,
+      "spd": 19,
+      "spe": 1
+     },
+     "item": "Sitrus Berry",
+     "ability": "Hospitality",
+     "moves": [
+      "Life Dew",
+      "Matcha Gotcha",
+      "Protect",
+      "Rage Powder"
+     ],
+     "weight": 0.373,
+     "spread_source": "ladder (2026-10 ladder 1760+)"
+    },
+    {
+     "name": "Sitrus Berry Calm",
+     "alignment": "Calm",
+     "spread": {
+      "hp": 32,
+      "atk": 0,
+      "def": 2,
+      "spa": 0,
+      "spd": 32,
       "spe": 0
      },
-     "item": "Tyranitarite",
-     "ability": "Sand Stream",
+     "item": "Sitrus Berry",
+     "ability": "Hospitality",
      "moves": [
-      "Knock Off",
-      "Low Kick",
-      "Protect",
-      "Rock Slide"
+      "Life Dew",
+      "Matcha Gotcha",
+      "Rage Powder",
+      "Trick Room"
      ],
-     "weight": 0.267,
+     "weight": 0.224,
      "spread_source": "assumed"
     }
    ],
    "teammates": [
     {
-     "pokemon_id": "excadrill",
-     "share": 0.7889
+     "pokemon_id": "incineroar",
+     "share": 0.2612
     },
     {
-     "pokemon_id": "rillaboom",
-     "share": 0.4556
-    },
-    {
-     "pokemon_id": "milotic",
-     "share": 0.4333
-    },
-    {
-     "pokemon_id": "salamence-mega",
-     "share": 0.3111
-    },
-    {
-     "pokemon_id": "heatran",
-     "share": 0.2889
-    },
-    {
-     "pokemon_id": "sinistcha",
-     "share": 0.2889
+     "pokemon_id": "sneasler",
+     "share": 0.2537
     },
     {
      "pokemon_id": "staraptor-mega",
-     "share": 0.2333
+     "share": 0.2463
+    },
+    {
+     "pokemon_id": "tyranitar-mega",
+     "share": 0.2313
+    },
+    {
+     "pokemon_id": "kingambit",
+     "share": 0.2313
+    },
+    {
+     "pokemon_id": "excadrill",
+     "share": 0.2239
+    },
+    {
+     "pokemon_id": "milotic",
+     "share": 0.1791
     },
     {
      "pokemon_id": "gholdengo",
-     "share": 0.2333
+     "share": 0.1716
+    },
+    {
+     "pokemon_id": "heatran",
+     "share": 0.1567
+    },
+    {
+     "pokemon_id": "floette-eternal-mega",
+     "share": 0.1567
+    },
+    {
+     "pokemon_id": "heatran-mega",
+     "share": 0.1493
+    },
+    {
+     "pokemon_id": "archaludon",
+     "share": 0.1119
+    }
+   ]
+  },
+  "sylveon": {
+   "name": "Sylveon",
+   "usage": 4.64,
+   "sets": [
+    {
+     "name": "Fairy Feather Modest",
+     "alignment": "Modest",
+     "spread": {
+      "hp": 32,
+      "atk": 0,
+      "def": 26,
+      "spa": 8,
+      "spd": 0,
+      "spe": 0
+     },
+     "item": "Fairy Feather",
+     "ability": "Pixilate",
+     "moves": [
+      "Detect",
+      "Hyper Beam",
+      "Hyper Voice",
+      "Quick Attack"
+     ],
+     "weight": 0.661,
+     "spread_source": "ladder (2026-10 ladder 1760+)"
+    },
+    {
+     "name": "Fairy Feather Quiet",
+     "alignment": "Quiet",
+     "spread": {
+      "hp": 32,
+      "atk": 0,
+      "def": 0,
+      "spa": 32,
+      "spd": 2,
+      "spe": 0
+     },
+     "item": "Fairy Feather",
+     "ability": "Pixilate",
+     "moves": [
+      "Detect",
+      "Hyper Beam",
+      "Hyper Voice",
+      "Quick Attack"
+     ],
+     "weight": 0.174,
+     "spread_source": "assumed"
+    },
+    {
+     "name": "Choice Specs Modest",
+     "alignment": "Modest",
+     "spread": {
+      "hp": 32,
+      "atk": 0,
+      "def": 26,
+      "spa": 8,
+      "spd": 0,
+      "spe": 0
+     },
+     "item": "Choice Specs",
+     "ability": "Pixilate",
+     "moves": [
+      "Hyper Beam",
+      "Hyper Voice",
+      "Moonblast",
+      "Mystical Fire"
+     ],
+     "weight": 0.165,
+     "spread_source": "ladder (2026-10 ladder 1760+)"
+    }
+   ],
+   "teammates": [
+    {
+     "pokemon_id": "rillaboom",
+     "share": 0.5271
+    },
+    {
+     "pokemon_id": "farigiraf",
+     "share": 0.4729
+    },
+    {
+     "pokemon_id": "incineroar",
+     "share": 0.2868
+    },
+    {
+     "pokemon_id": "heatran",
+     "share": 0.2713
     },
     {
      "pokemon_id": "sneasler",
-     "share": 0.1889
+     "share": 0.2481
     },
     {
-     "pokemon_id": "primarina",
-     "share": 0.1444
+     "pokemon_id": "basculegion-m",
+     "share": 0.2481
     },
     {
-     "pokemon_id": "indeedee-f",
-     "share": 0.0889
+     "pokemon_id": "raichu-mega-y",
+     "share": 0.2248
     },
     {
-     "pokemon_id": "whimsicott",
-     "share": 0.0889
+     "pokemon_id": "regieleki",
+     "share": 0.1705
+    },
+    {
+     "pokemon_id": "camerupt-mega",
+     "share": 0.1628
+    },
+    {
+     "pokemon_id": "charizard-mega-y",
+     "share": 0.1628
+    },
+    {
+     "pokemon_id": "garchomp",
+     "share": 0.1318
+    },
+    {
+     "pokemon_id": "froslass-mega",
+     "share": 0.1163
     }
    ]
   },
   "latias-mega": {
    "name": "Mega Latias",
-   "usage": 3.79,
+   "usage": 4.1,
    "sets": [
     {
      "name": "Latiasite Timid",
@@ -3697,7 +3497,7 @@
       "Protect",
       "Tailwind"
      ],
-     "weight": 0.734,
+     "weight": 0.771,
      "spread_source": "assumed"
     },
     {
@@ -3719,64 +3519,308 @@
       "Protect",
       "Tailwind"
      ],
-     "weight": 0.228,
+     "weight": 0.183,
+     "spread_source": "assumed"
+    },
+    {
+     "name": "Latiasite Bold",
+     "alignment": "Bold",
+     "spread": {
+      "hp": 32,
+      "atk": 0,
+      "def": 32,
+      "spa": 0,
+      "spd": 2,
+      "spe": 0
+     },
+     "item": "Latiasite",
+     "ability": "Levitate",
+     "moves": [
+      "Dragon Pulse",
+      "Mist Ball",
+      "Protect",
+      "Tailwind"
+     ],
+     "weight": 0.046,
      "spread_source": "assumed"
     }
    ],
    "teammates": [
     {
      "pokemon_id": "rillaboom",
-     "share": 0.7561
+     "share": 0.7281
     },
     {
      "pokemon_id": "sneasler",
-     "share": 0.4878
+     "share": 0.5526
     },
     {
      "pokemon_id": "heatran",
-     "share": 0.4512
-    },
-    {
-     "pokemon_id": "incineroar",
-     "share": 0.3659
+     "share": 0.4737
     },
     {
      "pokemon_id": "primarina",
-     "share": 0.3293
+     "share": 0.3158
+    },
+    {
+     "pokemon_id": "incineroar",
+     "share": 0.2982
     },
     {
      "pokemon_id": "regieleki",
-     "share": 0.2073
-    },
-    {
-     "pokemon_id": "raichu-mega-y",
-     "share": 0.1829
+     "share": 0.2719
     },
     {
      "pokemon_id": "froslass-mega",
-     "share": 0.1463
-    },
-    {
-     "pokemon_id": "kingambit",
-     "share": 0.122
-    },
-    {
-     "pokemon_id": "terrakion",
-     "share": 0.122
+     "share": 0.2018
     },
     {
      "pokemon_id": "basculegion-m",
-     "share": 0.122
+     "share": 0.1491
+    },
+    {
+     "pokemon_id": "kingambit",
+     "share": 0.1404
+    },
+    {
+     "pokemon_id": "raichu-mega-y",
+     "share": 0.1404
+    },
+    {
+     "pokemon_id": "floette-eternal-mega",
+     "share": 0.0877
+    },
+    {
+     "pokemon_id": "terrakion",
+     "share": 0.0877
+    }
+   ]
+  },
+  "terrakion": {
+   "name": "Terrakion",
+   "usage": 4.02,
+   "sets": [
+    {
+     "name": "Life Orb Jolly",
+     "alignment": "Jolly",
+     "spread": {
+      "hp": 2,
+      "atk": 32,
+      "def": 0,
+      "spa": 0,
+      "spd": 0,
+      "spe": 32
+     },
+     "item": "Life Orb",
+     "ability": "Justified",
+     "moves": [
+      "Close Combat",
+      "High Horsepower",
+      "Protect",
+      "Rock Slide"
+     ],
+     "weight": 0.612,
+     "spread_source": "assumed"
+    },
+    {
+     "name": "Focus Sash Jolly",
+     "alignment": "Jolly",
+     "spread": {
+      "hp": 2,
+      "atk": 32,
+      "def": 0,
+      "spa": 0,
+      "spd": 0,
+      "spe": 32
+     },
+     "item": "Focus Sash",
+     "ability": "Justified",
+     "moves": [
+      "Close Combat",
+      "High Horsepower",
+      "Protect",
+      "Rock Slide"
+     ],
+     "weight": 0.209,
+     "spread_source": "assumed"
+    },
+    {
+     "name": "Life Orb Adamant",
+     "alignment": "Adamant",
+     "spread": {
+      "hp": 2,
+      "atk": 32,
+      "def": 0,
+      "spa": 0,
+      "spd": 0,
+      "spe": 32
+     },
+     "item": "Life Orb",
+     "ability": "Justified",
+     "moves": [
+      "High Horsepower",
+      "Protect",
+      "Rock Slide",
+      "Sacred Sword"
+     ],
+     "weight": 0.179,
+     "spread_source": "assumed"
+    }
+   ],
+   "teammates": [
+    {
+     "pokemon_id": "whimsicott",
+     "share": 0.7143
+    },
+    {
+     "pokemon_id": "rillaboom",
+     "share": 0.5357
+    },
+    {
+     "pokemon_id": "regidrago",
+     "share": 0.3839
     },
     {
      "pokemon_id": "gholdengo",
-     "share": 0.1098
+     "share": 0.3214
+    },
+    {
+     "pokemon_id": "charizard-mega-y",
+     "share": 0.2946
+    },
+    {
+     "pokemon_id": "incineroar",
+     "share": 0.1875
+    },
+    {
+     "pokemon_id": "farigiraf",
+     "share": 0.1786
+    },
+    {
+     "pokemon_id": "heatran-mega",
+     "share": 0.1518
+    },
+    {
+     "pokemon_id": "primarina",
+     "share": 0.1339
+    },
+    {
+     "pokemon_id": "salamence-mega",
+     "share": 0.125
+    },
+    {
+     "pokemon_id": "floette-eternal-mega",
+     "share": 0.1161
+    },
+    {
+     "pokemon_id": "heatran",
+     "share": 0.0982
+    }
+   ]
+  },
+  "tyranitar-mega": {
+   "name": "Mega Tyranitar",
+   "usage": 3.95,
+   "sets": [
+    {
+     "name": "Tyranitarite Jolly",
+     "alignment": "Jolly",
+     "spread": {
+      "hp": 17,
+      "atk": 17,
+      "def": 0,
+      "spa": 0,
+      "spd": 0,
+      "spe": 32
+     },
+     "item": "Tyranitarite",
+     "ability": "Sand Stream",
+     "moves": [
+      "Dragon Dance",
+      "Knock Off",
+      "Protect",
+      "Rock Slide"
+     ],
+     "weight": 0.734,
+     "spread_source": "ladder (2026-10 ladder 1760+)"
+    },
+    {
+     "name": "Tyranitarite Adamant",
+     "alignment": "Adamant",
+     "spread": {
+      "hp": 32,
+      "atk": 32,
+      "def": 0,
+      "spa": 0,
+      "spd": 2,
+      "spe": 0
+     },
+     "item": "Tyranitarite",
+     "ability": "Sand Stream",
+     "moves": [
+      "Knock Off",
+      "Low Kick",
+      "Protect",
+      "Rock Slide"
+     ],
+     "weight": 0.257,
+     "spread_source": "assumed"
+    }
+   ],
+   "teammates": [
+    {
+     "pokemon_id": "excadrill",
+     "share": 0.8182
+    },
+    {
+     "pokemon_id": "rillaboom",
+     "share": 0.4636
+    },
+    {
+     "pokemon_id": "milotic",
+     "share": 0.4545
+    },
+    {
+     "pokemon_id": "salamence-mega",
+     "share": 0.3091
+    },
+    {
+     "pokemon_id": "heatran",
+     "share": 0.2818
+    },
+    {
+     "pokemon_id": "sinistcha",
+     "share": 0.2818
+    },
+    {
+     "pokemon_id": "staraptor-mega",
+     "share": 0.2636
+    },
+    {
+     "pokemon_id": "gholdengo",
+     "share": 0.2636
+    },
+    {
+     "pokemon_id": "sneasler",
+     "share": 0.1909
+    },
+    {
+     "pokemon_id": "primarina",
+     "share": 0.1364
+    },
+    {
+     "pokemon_id": "indeedee-f",
+     "share": 0.0818
+    },
+    {
+     "pokemon_id": "whimsicott",
+     "share": 0.0818
     }
    ]
   },
   "excadrill": {
    "name": "Excadrill",
-   "usage": 3.61,
+   "usage": 3.56,
    "sets": [
     {
      "name": "Focus Sash Adamant",
@@ -3797,7 +3841,7 @@
       "Protect",
       "Rock Slide"
      ],
-     "weight": 0.727,
+     "weight": 0.694,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     },
     {
@@ -3819,7 +3863,7 @@
       "Protect",
       "Rock Slide"
      ],
-     "weight": 0.221,
+     "weight": 0.265,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     },
     {
@@ -3841,64 +3885,64 @@
       "Megahorn",
       "Protect"
      ],
-     "weight": 0.052,
+     "weight": 0.041,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     }
    ],
    "teammates": [
     {
      "pokemon_id": "tyranitar-mega",
-     "share": 0.9103
+     "share": 0.9091
     },
     {
      "pokemon_id": "milotic",
-     "share": 0.4487
+     "share": 0.4646
     },
     {
      "pokemon_id": "rillaboom",
-     "share": 0.3846
+     "share": 0.3939
     },
     {
      "pokemon_id": "salamence-mega",
-     "share": 0.3718
-    },
-    {
-     "pokemon_id": "sinistcha",
-     "share": 0.3205
+     "share": 0.3636
     },
     {
      "pokemon_id": "staraptor-mega",
-     "share": 0.2949
+     "share": 0.3131
+    },
+    {
+     "pokemon_id": "sinistcha",
+     "share": 0.303
     },
     {
      "pokemon_id": "gholdengo",
-     "share": 0.2949
+     "share": 0.303
     },
     {
      "pokemon_id": "heatran",
-     "share": 0.2692
+     "share": 0.2626
     },
     {
      "pokemon_id": "sneasler",
-     "share": 0.1667
+     "share": 0.1616
     },
     {
      "pokemon_id": "primarina",
-     "share": 0.1154
+     "share": 0.1212
     },
     {
      "pokemon_id": "indeedee-f",
-     "share": 0.1026
+     "share": 0.0909
     },
     {
      "pokemon_id": "latias",
-     "share": 0.0641
+     "share": 0.0808
     }
    ]
   },
   "gengar-mega": {
    "name": "Mega Gengar",
-   "usage": 3.47,
+   "usage": 3.52,
    "sets": [
     {
      "name": "Gengarite Modest",
@@ -3919,7 +3963,7 @@
       "Shadow Ball",
       "Sludge Bomb"
      ],
-     "weight": 0.608,
+     "weight": 0.536,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     },
     {
@@ -3941,64 +3985,64 @@
       "Shadow Ball",
       "Sludge Bomb"
      ],
-     "weight": 0.365,
+     "weight": 0.443,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     }
    ],
    "teammates": [
     {
      "pokemon_id": "rillaboom",
-     "share": 0.7067
+     "share": 0.7755
     },
     {
      "pokemon_id": "incineroar",
-     "share": 0.6267
-    },
-    {
-     "pokemon_id": "politoed",
-     "share": 0.2267
-    },
-    {
-     "pokemon_id": "regidrago",
-     "share": 0.2267
-    },
-    {
-     "pokemon_id": "whimsicott",
-     "share": 0.2133
+     "share": 0.5918
     },
     {
      "pokemon_id": "heatran",
-     "share": 0.2
+     "share": 0.2551
     },
     {
      "pokemon_id": "sneasler",
-     "share": 0.2
-    },
-    {
-     "pokemon_id": "dondozo",
-     "share": 0.1867
-    },
-    {
-     "pokemon_id": "kingambit",
-     "share": 0.16
-    },
-    {
-     "pokemon_id": "archaludon",
-     "share": 0.1467
-    },
-    {
-     "pokemon_id": "ninetales-alola",
-     "share": 0.12
+     "share": 0.2041
     },
     {
      "pokemon_id": "primarina",
-     "share": 0.12
+     "share": 0.1939
+    },
+    {
+     "pokemon_id": "politoed",
+     "share": 0.1939
+    },
+    {
+     "pokemon_id": "whimsicott",
+     "share": 0.1837
+    },
+    {
+     "pokemon_id": "regidrago",
+     "share": 0.1837
+    },
+    {
+     "pokemon_id": "ninetales-alola",
+     "share": 0.1735
+    },
+    {
+     "pokemon_id": "kingambit",
+     "share": 0.1429
+    },
+    {
+     "pokemon_id": "dondozo",
+     "share": 0.1429
+    },
+    {
+     "pokemon_id": "latias",
+     "share": 0.1122
     }
    ]
   },
   "latios": {
    "name": "Latios",
-   "usage": 3.42,
+   "usage": 3.52,
    "sets": [
     {
      "name": "Life Orb Timid",
@@ -4019,7 +4063,7 @@
       "Protect",
       "Tailwind"
      ],
-     "weight": 0.737,
+     "weight": 0.676,
      "spread_source": "assumed"
     },
     {
@@ -4041,11 +4085,11 @@
       "Luster Purge",
       "Trick"
      ],
-     "weight": 0.14,
+     "weight": 0.189,
      "spread_source": "assumed"
     },
     {
-     "name": "Choice Specs Timid",
+     "name": "Choice Scarf Timid",
      "alignment": "Timid",
      "spread": {
       "hp": 2,
@@ -4055,194 +4099,72 @@
       "spd": 0,
       "spe": 32
      },
-     "item": "Choice Specs",
+     "item": "Choice Scarf",
      "ability": "Levitate",
      "moves": [
       "Aura Sphere",
-      "Dragon Pulse",
-      "Ice Beam",
-      "Luster Purge"
+      "Draco Meteor",
+      "Luster Purge",
+      "Tailwind"
      ],
-     "weight": 0.123,
+     "weight": 0.135,
      "spread_source": "assumed"
     }
    ],
    "teammates": [
     {
      "pokemon_id": "rillaboom",
-     "share": 0.7027
+     "share": 0.6939
     },
     {
      "pokemon_id": "raichu-mega-y",
-     "share": 0.3514
+     "share": 0.3673
     },
     {
      "pokemon_id": "heatran-mega",
-     "share": 0.3514
+     "share": 0.3469
     },
     {
      "pokemon_id": "heatran",
-     "share": 0.2432
+     "share": 0.2449
     },
     {
      "pokemon_id": "annihilape",
-     "share": 0.2162
-    },
-    {
-     "pokemon_id": "floette-eternal-mega",
-     "share": 0.1892
-    },
-    {
-     "pokemon_id": "primarina",
-     "share": 0.1892
+     "share": 0.2245
     },
     {
      "pokemon_id": "ninetales-alola",
-     "share": 0.1757
+     "share": 0.2143
     },
     {
-     "pokemon_id": "sneasler",
-     "share": 0.1486
+     "pokemon_id": "floette-eternal-mega",
+     "share": 0.1837
     },
     {
-     "pokemon_id": "regieleki",
-     "share": 0.1486
-    },
-    {
-     "pokemon_id": "charizard-mega-y",
-     "share": 0.1351
-    },
-    {
-     "pokemon_id": "staraptor-mega",
-     "share": 0.1351
-    }
-   ]
-  },
-  "gardevoir-mega": {
-   "name": "Mega Gardevoir",
-   "usage": 3.14,
-   "sets": [
-    {
-     "name": "Gardevoirite Modest",
-     "alignment": "Modest",
-     "spread": {
-      "hp": 0,
-      "atk": 0,
-      "def": 2,
-      "spa": 32,
-      "spd": 0,
-      "spe": 32
-     },
-     "item": "Gardevoirite",
-     "ability": "Pixilate",
-     "moves": [
-      "Expanding Force",
-      "Hyper Voice",
-      "Protect",
-      "Thunderbolt"
-     ],
-     "weight": 0.485,
-     "spread_source": "ladder (2026-10 ladder 1760+)"
-    },
-    {
-     "name": "Gardevoirite Timid",
-     "alignment": "Timid",
-     "spread": {
-      "hp": 2,
-      "atk": 0,
-      "def": 0,
-      "spa": 32,
-      "spd": 0,
-      "spe": 32
-     },
-     "item": "Gardevoirite",
-     "ability": "Pixilate",
-     "moves": [
-      "Expanding Force",
-      "Hyper Voice",
-      "Moonblast",
-      "Protect"
-     ],
-     "weight": 0.441,
-     "spread_source": "ladder (2026-10 ladder 1760+)"
-    },
-    {
-     "name": "Gardevoirite Quiet",
-     "alignment": "Quiet",
-     "spread": {
-      "hp": 16,
-      "atk": 0,
-      "def": 18,
-      "spa": 32,
-      "spd": 0,
-      "spe": 0
-     },
-     "item": "Gardevoirite",
-     "ability": "Pixilate",
-     "moves": [
-      "Expanding Force",
-      "Hyper Voice",
-      "Protect",
-      "Trick Room"
-     ],
-     "weight": 0.074,
-     "spread_source": "ladder (2026-10 ladder 1760+)"
-    }
-   ],
-   "teammates": [
-    {
-     "pokemon_id": "indeedee-f",
-     "share": 0.8088
-    },
-    {
-     "pokemon_id": "sneasler",
-     "share": 0.6029
-    },
-    {
-     "pokemon_id": "regidrago",
-     "share": 0.3676
+     "pokemon_id": "primarina",
+     "share": 0.1735
     },
     {
      "pokemon_id": "whimsicott",
-     "share": 0.2941
-    },
-    {
-     "pokemon_id": "armarouge",
-     "share": 0.1912
-    },
-    {
-     "pokemon_id": "sceptile-mega",
-     "share": 0.1471
-    },
-    {
-     "pokemon_id": "milotic",
-     "share": 0.1324
-    },
-    {
-     "pokemon_id": "heatran-mega",
-     "share": 0.1176
+     "share": 0.1327
     },
     {
      "pokemon_id": "basculegion-m",
-     "share": 0.1176
+     "share": 0.1327
     },
     {
-     "pokemon_id": "rillaboom",
-     "share": 0.1029
+     "pokemon_id": "sneasler",
+     "share": 0.1327
     },
     {
-     "pokemon_id": "arcanine-hisui",
-     "share": 0.0882
-    },
-    {
-     "pokemon_id": "talonflame",
-     "share": 0.0735
+     "pokemon_id": "kingambit",
+     "share": 0.1224
     }
    ]
   },
   "camerupt-mega": {
    "name": "Mega Camerupt",
-   "usage": 3.1,
+   "usage": 3.23,
    "sets": [
     {
      "name": "Cameruptite Quiet",
@@ -4263,7 +4185,7 @@
       "Heat Wave",
       "Protect"
      ],
-     "weight": 0.896,
+     "weight": 0.9,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     },
     {
@@ -4285,64 +4207,186 @@
       "Heat Wave",
       "Protect"
      ],
-     "weight": 0.104,
+     "weight": 0.1,
      "spread_source": "assumed"
     }
    ],
    "teammates": [
     {
      "pokemon_id": "farigiraf",
-     "share": 0.9104
+     "share": 0.9
     },
     {
      "pokemon_id": "rillaboom",
-     "share": 0.7313
+     "share": 0.7444
     },
     {
      "pokemon_id": "primarina",
-     "share": 0.5224
+     "share": 0.5333
     },
     {
      "pokemon_id": "incineroar",
-     "share": 0.4776
+     "share": 0.4778
     },
     {
      "pokemon_id": "raichu-mega-y",
-     "share": 0.3731
+     "share": 0.4111
     },
     {
      "pokemon_id": "sylveon",
-     "share": 0.2687
+     "share": 0.2333
     },
     {
      "pokemon_id": "kingambit",
-     "share": 0.1642
-    },
-    {
-     "pokemon_id": "regidrago",
-     "share": 0.1493
+     "share": 0.1444
     },
     {
      "pokemon_id": "indeedee-f",
-     "share": 0.1343
+     "share": 0.1333
+    },
+    {
+     "pokemon_id": "regidrago",
+     "share": 0.1333
     },
     {
      "pokemon_id": "regieleki",
-     "share": 0.1194
+     "share": 0.1
+    },
+    {
+     "pokemon_id": "staraptor-mega",
+     "share": 0.0556
     },
     {
      "pokemon_id": "terrakion",
-     "share": 0.0597
+     "share": 0.0444
+    }
+   ]
+  },
+  "gardevoir-mega": {
+   "name": "Mega Gardevoir",
+   "usage": 3.09,
+   "sets": [
+    {
+     "name": "Gardevoirite Modest",
+     "alignment": "Modest",
+     "spread": {
+      "hp": 0,
+      "atk": 0,
+      "def": 2,
+      "spa": 32,
+      "spd": 0,
+      "spe": 32
+     },
+     "item": "Gardevoirite",
+     "ability": "Pixilate",
+     "moves": [
+      "Expanding Force",
+      "Hyper Voice",
+      "Protect",
+      "Thunderbolt"
+     ],
+     "weight": 0.57,
+     "spread_source": "ladder (2026-10 ladder 1760+)"
+    },
+    {
+     "name": "Gardevoirite Timid",
+     "alignment": "Timid",
+     "spread": {
+      "hp": 2,
+      "atk": 0,
+      "def": 0,
+      "spa": 32,
+      "spd": 0,
+      "spe": 32
+     },
+     "item": "Gardevoirite",
+     "ability": "Pixilate",
+     "moves": [
+      "Expanding Force",
+      "Hyper Voice",
+      "Moonblast",
+      "Protect"
+     ],
+     "weight": 0.372,
+     "spread_source": "ladder (2026-10 ladder 1760+)"
+    },
+    {
+     "name": "Gardevoirite Quiet",
+     "alignment": "Quiet",
+     "spread": {
+      "hp": 16,
+      "atk": 0,
+      "def": 18,
+      "spa": 32,
+      "spd": 0,
+      "spe": 0
+     },
+     "item": "Gardevoirite",
+     "ability": "Pixilate",
+     "moves": [
+      "Expanding Force",
+      "Hyper Voice",
+      "Protect",
+      "Trick Room"
+     ],
+     "weight": 0.058,
+     "spread_source": "ladder (2026-10 ladder 1760+)"
+    }
+   ],
+   "teammates": [
+    {
+     "pokemon_id": "indeedee-f",
+     "share": 0.8372
     },
     {
      "pokemon_id": "sneasler",
-     "share": 0.0597
+     "share": 0.5698
+    },
+    {
+     "pokemon_id": "regidrago",
+     "share": 0.3721
+    },
+    {
+     "pokemon_id": "whimsicott",
+     "share": 0.2907
+    },
+    {
+     "pokemon_id": "armarouge",
+     "share": 0.1628
+    },
+    {
+     "pokemon_id": "basculegion-m",
+     "share": 0.1395
+    },
+    {
+     "pokemon_id": "milotic",
+     "share": 0.1395
+    },
+    {
+     "pokemon_id": "talonflame",
+     "share": 0.1047
+    },
+    {
+     "pokemon_id": "heatran-mega",
+     "share": 0.1047
+    },
+    {
+     "pokemon_id": "rillaboom",
+     "share": 0.0814
+    },
+    {
+     "pokemon_id": "arcanine-hisui",
+     "share": 0.0814
+    },
+    {
+     "pokemon_id": "heatran",
+     "share": 0.0698
     }
    ]
   },
   "latias": {
    "name": "Latias",
-   "usage": 2.64,
+   "usage": 2.73,
    "sets": [
     {
      "name": "Haban Berry Timid",
@@ -4363,7 +4407,7 @@
       "Protect",
       "Tailwind"
      ],
-     "weight": 0.632,
+     "weight": 0.686,
      "spread_source": "assumed"
     },
     {
@@ -4385,109 +4429,87 @@
       "Recover",
       "Tailwind"
      ],
-     "weight": 0.263,
+     "weight": 0.196,
      "spread_source": "assumed"
     },
     {
-     "name": "Sitrus Berry Calm",
-     "alignment": "Calm",
+     "name": "Sitrus Berry Timid",
+     "alignment": "Timid",
      "spread": {
-      "hp": 32,
+      "hp": 2,
       "atk": 0,
-      "def": 2,
-      "spa": 0,
-      "spd": 32,
-      "spe": 0
+      "def": 0,
+      "spa": 32,
+      "spd": 0,
+      "spe": 32
      },
      "item": "Sitrus Berry",
      "ability": "Levitate",
      "moves": [
       "Draco Meteor",
       "Mist Ball",
-      "Recover",
+      "Protect",
       "Tailwind"
      ],
-     "weight": 0.105,
+     "weight": 0.118,
      "spread_source": "assumed"
     }
    ],
    "teammates": [
     {
      "pokemon_id": "rillaboom",
-     "share": 0.8772
-    },
-    {
-     "pokemon_id": "sneasler",
-     "share": 0.4386
-    },
-    {
-     "pokemon_id": "kingambit",
-     "share": 0.4211
+     "share": 0.8684
     },
     {
      "pokemon_id": "heatran",
-     "share": 0.3333
+     "share": 0.3553
+    },
+    {
+     "pokemon_id": "kingambit",
+     "share": 0.3553
+    },
+    {
+     "pokemon_id": "sneasler",
+     "share": 0.3553
     },
     {
      "pokemon_id": "heatran-mega",
-     "share": 0.2982
-    },
-    {
-     "pokemon_id": "floette-eternal-mega",
-     "share": 0.2281
+     "share": 0.25
     },
     {
      "pokemon_id": "incineroar",
-     "share": 0.193
+     "share": 0.1974
+    },
+    {
+     "pokemon_id": "floette-eternal-mega",
+     "share": 0.1974
+    },
+    {
+     "pokemon_id": "ninetales-alola",
+     "share": 0.1711
     },
     {
      "pokemon_id": "primarina",
-     "share": 0.1754
+     "share": 0.1711
     },
     {
-     "pokemon_id": "froslass-mega",
-     "share": 0.1404
-    },
-    {
-     "pokemon_id": "glimmora-mega",
-     "share": 0.1228
+     "pokemon_id": "gengar-mega",
+     "share": 0.1447
     },
     {
      "pokemon_id": "basculegion-m",
-     "share": 0.1228
+     "share": 0.1316
     },
     {
-     "pokemon_id": "meganium-mega",
-     "share": 0.1228
+     "pokemon_id": "raichu-mega-y",
+     "share": 0.1184
     }
    ]
   },
   "glimmora-mega": {
    "name": "Mega Glimmora",
-   "usage": 2.59,
+   "usage": 2.55,
    "sets": [
-    {
-     "name": "Glimmoranite Modest",
-     "alignment": "Modest",
-     "spread": {
-      "hp": 32,
-      "atk": 0,
-      "def": 0,
-      "spa": 10,
-      "spd": 6,
-      "spe": 18
-     },
-     "item": "Glimmoranite",
-     "ability": "Adaptability",
-     "moves": [
-      "Earth Power",
-      "Power Gem",
-      "Sludge Bomb",
-      "Spiky Shield"
-     ],
-     "weight": 0.509,
-     "spread_source": "ladder (2026-10 ladder 1760+)"
-    },
     {
      "name": "Glimmoranite Timid",
      "alignment": "Timid",
@@ -4507,64 +4529,86 @@
       "Sludge Bomb",
       "Spiky Shield"
      ],
-     "weight": 0.473,
+     "weight": 0.5,
+     "spread_source": "ladder (2026-10 ladder 1760+)"
+    },
+    {
+     "name": "Glimmoranite Modest",
+     "alignment": "Modest",
+     "spread": {
+      "hp": 32,
+      "atk": 0,
+      "def": 0,
+      "spa": 10,
+      "spd": 6,
+      "spe": 18
+     },
+     "item": "Glimmoranite",
+     "ability": "Adaptability",
+     "moves": [
+      "Earth Power",
+      "Power Gem",
+      "Sludge Bomb",
+      "Spiky Shield"
+     ],
+     "weight": 0.486,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     }
    ],
    "teammates": [
     {
      "pokemon_id": "rillaboom",
-     "share": 0.4286
-    },
-    {
-     "pokemon_id": "primarina",
-     "share": 0.3571
+     "share": 0.4789
     },
     {
      "pokemon_id": "whimsicott",
-     "share": 0.3393
+     "share": 0.3662
     },
     {
-     "pokemon_id": "heatran",
-     "share": 0.3036
+     "pokemon_id": "primarina",
+     "share": 0.3099
     },
     {
      "pokemon_id": "regidrago",
-     "share": 0.3036
+     "share": 0.2817
     },
     {
      "pokemon_id": "kingambit",
-     "share": 0.2857
+     "share": 0.2817
+    },
+    {
+     "pokemon_id": "heatran",
+     "share": 0.2676
     },
     {
      "pokemon_id": "floette-eternal-mega",
-     "share": 0.1607
+     "share": 0.1831
     },
     {
      "pokemon_id": "sneasler",
-     "share": 0.1607
-    },
-    {
-     "pokemon_id": "typhlosion-hisui",
-     "share": 0.1429
-    },
-    {
-     "pokemon_id": "basculegion-m",
-     "share": 0.1429
+     "share": 0.169
     },
     {
      "pokemon_id": "staraptor-mega",
-     "share": 0.1429
+     "share": 0.1549
     },
     {
-     "pokemon_id": "sinistcha",
-     "share": 0.125
+     "pokemon_id": "typhlosion-hisui",
+     "share": 0.1408
+    },
+    {
+     "pokemon_id": "basculegion-m",
+     "share": 0.1408
+    },
+    {
+     "pokemon_id": "farigiraf",
+     "share": 0.1268
     }
    ]
   },
   "grimmsnarl": {
    "name": "Grimmsnarl",
-   "usage": 2.5,
+   "usage": 2.44,
    "sets": [
     {
      "name": "Light Clay Careful",
@@ -4585,7 +4629,7 @@
       "Reflect",
       "Spirit Break"
      ],
-     "weight": 0.562,
+     "weight": 0.548,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     },
     {
@@ -4607,7 +4651,7 @@
       "Reflect",
       "Spirit Break"
      ],
-     "weight": 0.271,
+     "weight": 0.274,
      "spread_source": "assumed"
     },
     {
@@ -4629,186 +4673,264 @@
       "Reflect",
       "Spirit Break"
      ],
-     "weight": 0.167,
+     "weight": 0.177,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     }
    ],
    "teammates": [
     {
      "pokemon_id": "archaludon",
-     "share": 0.7222
+     "share": 0.7206
     },
     {
      "pokemon_id": "pelipper",
-     "share": 0.6296
+     "share": 0.6618
     },
     {
      "pokemon_id": "charizard-mega-y",
-     "share": 0.4259
+     "share": 0.3971
     },
     {
      "pokemon_id": "venusaur",
-     "share": 0.3333
+     "share": 0.2941
     },
     {
      "pokemon_id": "basculegion-m",
-     "share": 0.2407
+     "share": 0.2794
     },
     {
      "pokemon_id": "swampert-mega",
-     "share": 0.2037
+     "share": 0.2206
     },
     {
      "pokemon_id": "rillaboom",
-     "share": 0.1481
+     "share": 0.1765
     },
     {
      "pokemon_id": "garchomp",
-     "share": 0.1481
+     "share": 0.1471
     },
     {
      "pokemon_id": "sinistcha",
-     "share": 0.1296
-    },
-    {
-     "pokemon_id": "metagross-mega",
-     "share": 0.1111
+     "share": 0.1324
     },
     {
      "pokemon_id": "dondozo",
-     "share": 0.1111
+     "share": 0.1176
     },
     {
-     "pokemon_id": "farigiraf",
-     "share": 0.0926
+     "pokemon_id": "metagross-mega",
+     "share": 0.1029
+    },
+    {
+     "pokemon_id": "raichu-mega-y",
+     "share": 0.1029
     }
    ]
   },
-  "volcarona": {
-   "name": "Volcarona",
-   "usage": 2.31,
+  "metagross-mega": {
+   "name": "Mega Metagross",
+   "usage": 2.16,
    "sets": [
     {
-     "name": "Sitrus Berry Timid",
-     "alignment": "Timid",
+     "name": "Metagrossite Jolly",
+     "alignment": "Jolly",
      "spread": {
-      "hp": 13,
-      "atk": 0,
-      "def": 30,
+      "hp": 28,
+      "atk": 8,
+      "def": 1,
       "spa": 0,
-      "spd": 0,
-      "spe": 23
+      "spd": 1,
+      "spe": 28
      },
-     "item": "Sitrus Berry",
-     "ability": "Flame Body",
+     "item": "Metagrossite",
+     "ability": "Tough Claws",
      "moves": [
-      "Overheat",
+      "Iron Head",
       "Protect",
-      "Rage Powder",
-      "Struggle Bug"
+      "Psychic Fangs",
+      "Stomping Tantrum"
      ],
-     "weight": 0.353,
+     "weight": 0.518,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     },
     {
-     "name": "Grassy Seed Modest",
-     "alignment": "Modest",
+     "name": "Metagrossite Adamant",
+     "alignment": "Adamant",
+     "spread": {
+      "hp": 31,
+      "atk": 25,
+      "def": 1,
+      "spa": 0,
+      "spd": 1,
+      "spe": 8
+     },
+     "item": "Metagrossite",
+     "ability": "Tough Claws",
+     "moves": [
+      "Iron Head",
+      "Protect",
+      "Psychic Fangs",
+      "Stomping Tantrum"
+     ],
+     "weight": 0.429,
+     "spread_source": "ladder (2026-10 ladder 1760+)"
+    },
+    {
+     "name": "Metagrossite Brave",
+     "alignment": "Brave",
      "spread": {
       "hp": 32,
-      "atk": 0,
-      "def": 11,
-      "spa": 5,
-      "spd": 1,
-      "spe": 17
+      "atk": 32,
+      "def": 0,
+      "spa": 0,
+      "spd": 2,
+      "spe": 0
      },
-     "item": "Grassy Seed",
-     "ability": "Flame Body",
+     "item": "Metagrossite",
+     "ability": "Tough Claws",
      "moves": [
-      "Heat Wave",
-      "Protect",
-      "Quiver Dance",
-      "Struggle Bug"
+      "Bullet Punch",
+      "Psychic Fangs",
+      "Steel Beam",
+      "Stomping Tantrum"
      ],
-     "weight": 0.353,
-     "spread_source": "ladder (2026-10 ladder 1760+)"
+     "weight": 0.054,
+     "spread_source": "assumed"
+    }
+   ],
+   "teammates": [
+    {
+     "pokemon_id": "whimsicott",
+     "share": 0.5167
     },
     {
-     "name": "Rocky Helmet Timid",
-     "alignment": "Timid",
+     "pokemon_id": "regidrago",
+     "share": 0.4333
+    },
+    {
+     "pokemon_id": "indeedee-f",
+     "share": 0.3667
+    },
+    {
+     "pokemon_id": "sneasler",
+     "share": 0.3
+    },
+    {
+     "pokemon_id": "basculegion-m",
+     "share": 0.2
+    },
+    {
+     "pokemon_id": "rillaboom",
+     "share": 0.2
+    },
+    {
+     "pokemon_id": "primarina",
+     "share": 0.1833
+    },
+    {
+     "pokemon_id": "farigiraf",
+     "share": 0.1667
+    },
+    {
+     "pokemon_id": "charizard-mega-y",
+     "share": 0.15
+    },
+    {
+     "pokemon_id": "incineroar",
+     "share": 0.1333
+    },
+    {
+     "pokemon_id": "ninetales-alola",
+     "share": 0.1333
+    },
+    {
+     "pokemon_id": "pelipper",
+     "share": 0.1167
+    }
+   ]
+  },
+  "swampert-mega": {
+   "name": "Mega Swampert",
+   "usage": 2.01,
+   "sets": [
+    {
+     "name": "Swampertite Adamant",
+     "alignment": "Adamant",
      "spread": {
-      "hp": 13,
-      "atk": 0,
-      "def": 30,
+      "hp": 2,
+      "atk": 32,
+      "def": 0,
       "spa": 0,
       "spd": 0,
-      "spe": 23
+      "spe": 32
      },
-     "item": "Rocky Helmet",
-     "ability": "Flame Body",
+     "item": "Swampertite",
+     "ability": "Swift Swim",
      "moves": [
-      "Overheat",
+      "High Horsepower",
+      "Ice Punch",
       "Protect",
-      "Rage Powder",
-      "Struggle Bug"
+      "Wave Crash"
      ],
-     "weight": 0.294,
+     "weight": 0.946,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     }
    ],
    "teammates": [
     {
+     "pokemon_id": "pelipper",
+     "share": 0.8036
+    },
+    {
+     "pokemon_id": "archaludon",
+     "share": 0.6607
+    },
+    {
      "pokemon_id": "rillaboom",
-     "share": 0.66
+     "share": 0.3036
     },
     {
-     "pokemon_id": "raichu-mega-y",
-     "share": 0.32
-    },
-    {
-     "pokemon_id": "kingambit",
-     "share": 0.24
-    },
-    {
-     "pokemon_id": "incineroar",
-     "share": 0.22
-    },
-    {
-     "pokemon_id": "garchomp-mega-z",
-     "share": 0.22
+     "pokemon_id": "grimmsnarl",
+     "share": 0.2679
     },
     {
      "pokemon_id": "sneasler",
-     "share": 0.22
+     "share": 0.25
     },
     {
-     "pokemon_id": "froslass-mega",
-     "share": 0.18
-    },
-    {
-     "pokemon_id": "floette-eternal-mega",
-     "share": 0.16
-    },
-    {
-     "pokemon_id": "basculegion-m",
-     "share": 0.16
-    },
-    {
-     "pokemon_id": "dondozo",
-     "share": 0.14
+     "pokemon_id": "regieleki",
+     "share": 0.1786
     },
     {
      "pokemon_id": "regidrago",
-     "share": 0.14
+     "share": 0.1786
     },
     {
-     "pokemon_id": "gholdengo",
-     "share": 0.14
+     "pokemon_id": "incineroar",
+     "share": 0.1607
+    },
+    {
+     "pokemon_id": "venusaur",
+     "share": 0.1429
+    },
+    {
+     "pokemon_id": "charizard-mega-y",
+     "share": 0.1429
+    },
+    {
+     "pokemon_id": "politoed",
+     "share": 0.1071
+    },
+    {
+     "pokemon_id": "whimsicott",
+     "share": 0.0893
     }
    ]
   },
   "venusaur": {
    "name": "Venusaur",
-   "usage": 2.22,
+   "usage": 2.01,
    "sets": [
     {
      "name": "Focus Sash Modest",
@@ -4829,7 +4951,7 @@
       "Sleep Powder",
       "Sludge Bomb"
      ],
-     "weight": 0.591,
+     "weight": 0.58,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     },
     {
@@ -4851,7 +4973,7 @@
       "Sludge Bomb",
       "Solar Beam"
      ],
-     "weight": 0.273,
+     "weight": 0.3,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     },
     {
@@ -4873,186 +4995,64 @@
       "Sleep Powder",
       "Sludge Bomb"
      ],
-     "weight": 0.136,
+     "weight": 0.12,
      "spread_source": "assumed"
     }
    ],
    "teammates": [
     {
      "pokemon_id": "charizard-mega-y",
-     "share": 0.9167
+     "share": 0.9107
     },
     {
      "pokemon_id": "garchomp",
-     "share": 0.4167
+     "share": 0.4464
     },
     {
      "pokemon_id": "archaludon",
-     "share": 0.375
+     "share": 0.3571
     },
     {
      "pokemon_id": "grimmsnarl",
-     "share": 0.375
+     "share": 0.3571
     },
     {
      "pokemon_id": "pelipper",
-     "share": 0.3542
-    },
-    {
-     "pokemon_id": "incineroar",
-     "share": 0.3125
+     "share": 0.3393
     },
     {
      "pokemon_id": "farigiraf",
-     "share": 0.2708
+     "share": 0.3036
+    },
+    {
+     "pokemon_id": "incineroar",
+     "share": 0.3036
     },
     {
      "pokemon_id": "sylveon",
-     "share": 0.2083
+     "share": 0.1964
     },
     {
      "pokemon_id": "swampert-mega",
-     "share": 0.1458
+     "share": 0.1429
     },
     {
-     "pokemon_id": "sneasler",
-     "share": 0.1042
-    },
-    {
-     "pokemon_id": "toxapex",
-     "share": 0.1042
-    },
-    {
-     "pokemon_id": "annihilape",
-     "share": 0.1042
-    }
-   ]
-  },
-  "arcanine-hisui": {
-   "name": "Arcanine-Hisui",
-   "usage": 2.13,
-   "sets": [
-    {
-     "name": "Focus Sash Jolly",
-     "alignment": "Jolly",
-     "spread": {
-      "hp": 2,
-      "atk": 32,
-      "def": 0,
-      "spa": 0,
-      "spd": 0,
-      "spe": 32
-     },
-     "item": "Focus Sash",
-     "ability": "Rock Head",
-     "moves": [
-      "Extreme Speed",
-      "Flare Blitz",
-      "Head Smash",
-      "Protect"
-     ],
-     "weight": 0.512,
-     "spread_source": "ladder (2026-10 ladder 1760+)"
-    },
-    {
-     "name": "Focus Sash Adamant",
-     "alignment": "Adamant",
-     "spread": {
-      "hp": 2,
-      "atk": 32,
-      "def": 0,
-      "spa": 0,
-      "spd": 0,
-      "spe": 32
-     },
-     "item": "Focus Sash",
-     "ability": "Rock Head",
-     "moves": [
-      "Extreme Speed",
-      "Flare Blitz",
-      "Head Smash",
-      "Protect"
-     ],
-     "weight": 0.39,
-     "spread_source": "assumed"
-    },
-    {
-     "name": "Choice Band Jolly",
-     "alignment": "Jolly",
-     "spread": {
-      "hp": 2,
-      "atk": 32,
-      "def": 0,
-      "spa": 0,
-      "spd": 0,
-      "spe": 32
-     },
-     "item": "Choice Band",
-     "ability": "Rock Head",
-     "moves": [
-      "Extreme Speed",
-      "Flare Blitz",
-      "Head Smash",
-      "Rock Slide"
-     ],
-     "weight": 0.098,
-     "spread_source": "ladder (2026-10 ladder 1760+)"
-    }
-   ],
-   "teammates": [
-    {
-     "pokemon_id": "rillaboom",
-     "share": 0.6522
-    },
-    {
-     "pokemon_id": "raichu-mega-y",
-     "share": 0.5
-    },
-    {
-     "pokemon_id": "gholdengo",
-     "share": 0.3696
-    },
-    {
-     "pokemon_id": "sneasler",
-     "share": 0.3261
-    },
-    {
-     "pokemon_id": "kingambit",
-     "share": 0.3043
-    },
-    {
-     "pokemon_id": "staraptor-mega",
-     "share": 0.2826
-    },
-    {
-     "pokemon_id": "primarina",
-     "share": 0.2609
-    },
-    {
-     "pokemon_id": "milotic",
-     "share": 0.1957
-    },
-    {
-     "pokemon_id": "latias-mega",
-     "share": 0.1739
+     "pokemon_id": "whimsicott",
+     "share": 0.125
     },
     {
      "pokemon_id": "basculegion-m",
-     "share": 0.1522
+     "share": 0.1071
     },
     {
-     "pokemon_id": "gardevoir-mega",
-     "share": 0.1304
-    },
-    {
-     "pokemon_id": "froslass-mega",
-     "share": 0.1304
+     "pokemon_id": "toxapex",
+     "share": 0.1071
     }
    ]
   },
   "raichu-mega-x": {
    "name": "Mega Raichu X",
-   "usage": 2.03,
+   "usage": 1.98,
    "sets": [
     {
      "name": "Raichunite X Jolly",
@@ -5073,7 +5073,7 @@
       "Volt Switch",
       "Volt Tackle"
      ],
-     "weight": 0.698,
+     "weight": 0.736,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     },
     {
@@ -5095,7 +5095,7 @@
       "Helping Hand",
       "Volt Tackle"
      ],
-     "weight": 0.186,
+     "weight": 0.17,
      "spread_source": "assumed"
     },
     {
@@ -5117,142 +5117,64 @@
       "Rising Voltage",
       "Volt Switch"
      ],
-     "weight": 0.116,
+     "weight": 0.094,
      "spread_source": "assumed"
     }
    ],
    "teammates": [
     {
      "pokemon_id": "regieleki",
-     "share": 0.5682
+     "share": 0.5636
     },
     {
      "pokemon_id": "sneasler",
-     "share": 0.3864
+     "share": 0.4182
+    },
+    {
+     "pokemon_id": "archaludon",
+     "share": 0.3091
+    },
+    {
+     "pokemon_id": "pelipper",
+     "share": 0.3091
     },
     {
      "pokemon_id": "whimsicott",
-     "share": 0.25
+     "share": 0.2364
     },
     {
      "pokemon_id": "garchomp",
-     "share": 0.25
+     "share": 0.2182
     },
     {
      "pokemon_id": "staraptor-mega",
-     "share": 0.2273
-    },
-    {
-     "pokemon_id": "archaludon",
-     "share": 0.2273
-    },
-    {
-     "pokemon_id": "pelipper",
-     "share": 0.2273
+     "share": 0.2
     },
     {
      "pokemon_id": "farigiraf",
-     "share": 0.2273
+     "share": 0.2
     },
     {
      "pokemon_id": "sylveon",
-     "share": 0.1591
+     "share": 0.1455
+    },
+    {
+     "pokemon_id": "basculegion-m",
+     "share": 0.1273
     },
     {
      "pokemon_id": "primarina",
-     "share": 0.1364
+     "share": 0.1273
     },
     {
      "pokemon_id": "heatran",
-     "share": 0.1136
-    },
-    {
-     "pokemon_id": "incineroar",
-     "share": 0.1136
-    }
-   ]
-  },
-  "swampert-mega": {
-   "name": "Mega Swampert",
-   "usage": 2.03,
-   "sets": [
-    {
-     "name": "Swampertite Adamant",
-     "alignment": "Adamant",
-     "spread": {
-      "hp": 2,
-      "atk": 32,
-      "def": 0,
-      "spa": 0,
-      "spd": 0,
-      "spe": 32
-     },
-     "item": "Swampertite",
-     "ability": "Swift Swim",
-     "moves": [
-      "High Horsepower",
-      "Ice Punch",
-      "Protect",
-      "Wave Crash"
-     ],
-     "weight": 0.955,
-     "spread_source": "ladder (2026-10 ladder 1760+)"
-    }
-   ],
-   "teammates": [
-    {
-     "pokemon_id": "pelipper",
-     "share": 0.7727
-    },
-    {
-     "pokemon_id": "archaludon",
-     "share": 0.6591
-    },
-    {
-     "pokemon_id": "rillaboom",
-     "share": 0.3182
-    },
-    {
-     "pokemon_id": "grimmsnarl",
-     "share": 0.25
-    },
-    {
-     "pokemon_id": "sneasler",
-     "share": 0.2273
-    },
-    {
-     "pokemon_id": "regieleki",
-     "share": 0.1818
-    },
-    {
-     "pokemon_id": "incineroar",
-     "share": 0.1818
-    },
-    {
-     "pokemon_id": "venusaur",
-     "share": 0.1591
-    },
-    {
-     "pokemon_id": "charizard-mega-y",
-     "share": 0.1591
-    },
-    {
-     "pokemon_id": "regidrago",
-     "share": 0.1591
-    },
-    {
-     "pokemon_id": "politoed",
-     "share": 0.1136
-    },
-    {
-     "pokemon_id": "gholdengo",
-     "share": 0.1136
+     "share": 0.1091
     }
    ]
   },
   "armarouge": {
    "name": "Armarouge",
-   "usage": 1.99,
+   "usage": 1.98,
    "sets": [
     {
      "name": "Weakness Policy Modest",
@@ -5273,7 +5195,7 @@
       "Endure",
       "Expanding Force"
      ],
-     "weight": 0.44,
+     "weight": 0.5,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     },
     {
@@ -5295,7 +5217,7 @@
       "Protect",
       "Wide Guard"
      ],
-     "weight": 0.32,
+     "weight": 0.267,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     },
     {
@@ -5317,68 +5239,112 @@
       "Protect",
       "Wide Guard"
      ],
-     "weight": 0.24,
+     "weight": 0.233,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     }
    ],
    "teammates": [
     {
      "pokemon_id": "indeedee-f",
-     "share": 0.8372
+     "share": 0.8364
     },
     {
      "pokemon_id": "sneasler",
-     "share": 0.4419
+     "share": 0.4364
     },
     {
      "pokemon_id": "gardevoir-mega",
-     "share": 0.3023
-    },
-    {
-     "pokemon_id": "regidrago",
-     "share": 0.186
+     "share": 0.2545
     },
     {
      "pokemon_id": "primarina",
-     "share": 0.1395
+     "share": 0.1636
+    },
+    {
+     "pokemon_id": "regidrago",
+     "share": 0.1636
     },
     {
      "pokemon_id": "rillaboom",
-     "share": 0.093
-    },
-    {
-     "pokemon_id": "tyranitar-mega",
-     "share": 0.093
-    },
-    {
-     "pokemon_id": "excadrill",
-     "share": 0.093
-    },
-    {
-     "pokemon_id": "dondozo",
-     "share": 0.093
-    },
-    {
-     "pokemon_id": "heatran",
-     "share": 0.093
+     "share": 0.1273
     },
     {
      "pokemon_id": "whimsicott",
-     "share": 0.093
+     "share": 0.1091
     },
     {
-     "pokemon_id": "indeedee-m",
-     "share": 0.093
+     "pokemon_id": "ninetales-alola",
+     "share": 0.0909
+    },
+    {
+     "pokemon_id": "basculegion-m",
+     "share": 0.0909
+    },
+    {
+     "pokemon_id": "latios",
+     "share": 0.0727
+    },
+    {
+     "pokemon_id": "staraptor-mega",
+     "share": 0.0727
+    },
+    {
+     "pokemon_id": "salamence-mega",
+     "share": 0.0727
     }
    ]
   },
-  "registeel": {
-   "name": "Registeel",
-   "usage": 1.8,
+  "volcarona": {
+   "name": "Volcarona",
+   "usage": 1.9,
    "sets": [
     {
-     "name": "Leftovers Impish",
-     "alignment": "Impish",
+     "name": "Sitrus Berry Timid",
+     "alignment": "Timid",
+     "spread": {
+      "hp": 13,
+      "atk": 0,
+      "def": 30,
+      "spa": 0,
+      "spd": 0,
+      "spe": 23
+     },
+     "item": "Sitrus Berry",
+     "ability": "Flame Body",
+     "moves": [
+      "Overheat",
+      "Protect",
+      "Rage Powder",
+      "Struggle Bug"
+     ],
+     "weight": 0.389,
+     "spread_source": "ladder (2026-10 ladder 1760+)"
+    },
+    {
+     "name": "Grassy Seed Modest",
+     "alignment": "Modest",
+     "spread": {
+      "hp": 32,
+      "atk": 0,
+      "def": 11,
+      "spa": 5,
+      "spd": 1,
+      "spe": 17
+     },
+     "item": "Grassy Seed",
+     "ability": "Flame Body",
+     "moves": [
+      "Heat Wave",
+      "Protect",
+      "Quiver Dance",
+      "Struggle Bug"
+     ],
+     "weight": 0.333,
+     "spread_source": "ladder (2026-10 ladder 1760+)"
+    },
+    {
+     "name": "Rocky Helmet Bold",
+     "alignment": "Bold",
      "spread": {
       "hp": 32,
       "atk": 0,
@@ -5387,19 +5353,319 @@
       "spd": 2,
       "spe": 0
      },
-     "item": "Leftovers",
-     "ability": "Clear Body",
+     "item": "Rocky Helmet",
+     "ability": "Flame Body",
      "moves": [
-      "Body Press",
-      "Heavy Slam",
-      "Iron Defense",
+      "Overheat",
+      "Rage Powder",
+      "Struggle Bug",
+      "Tailwind"
+     ],
+     "weight": 0.278,
+     "spread_source": "assumed"
+    }
+   ],
+   "teammates": [
+    {
+     "pokemon_id": "rillaboom",
+     "share": 0.6415
+    },
+    {
+     "pokemon_id": "raichu-mega-y",
+     "share": 0.3396
+    },
+    {
+     "pokemon_id": "kingambit",
+     "share": 0.2264
+    },
+    {
+     "pokemon_id": "incineroar",
+     "share": 0.2075
+    },
+    {
+     "pokemon_id": "garchomp-mega-z",
+     "share": 0.2075
+    },
+    {
+     "pokemon_id": "sneasler",
+     "share": 0.2075
+    },
+    {
+     "pokemon_id": "froslass-mega",
+     "share": 0.1887
+    },
+    {
+     "pokemon_id": "floette-eternal-mega",
+     "share": 0.1509
+    },
+    {
+     "pokemon_id": "basculegion-m",
+     "share": 0.1509
+    },
+    {
+     "pokemon_id": "regidrago",
+     "share": 0.1509
+    },
+    {
+     "pokemon_id": "gholdengo",
+     "share": 0.1509
+    },
+    {
+     "pokemon_id": "dondozo",
+     "share": 0.1321
+    }
+   ]
+  },
+  "arcanine-hisui": {
+   "name": "Arcanine-Hisui",
+   "usage": 1.87,
+   "sets": [
+    {
+     "name": "Focus Sash Jolly",
+     "alignment": "Jolly",
+     "spread": {
+      "hp": 2,
+      "atk": 32,
+      "def": 0,
+      "spa": 0,
+      "spd": 0,
+      "spe": 32
+     },
+     "item": "Focus Sash",
+     "ability": "Rock Head",
+     "moves": [
+      "Extreme Speed",
+      "Flare Blitz",
+      "Head Smash",
       "Protect"
      ],
-     "weight": 0.536,
+     "weight": 0.565,
+     "spread_source": "ladder (2026-10 ladder 1760+)"
+    },
+    {
+     "name": "Focus Sash Adamant",
+     "alignment": "Adamant",
+     "spread": {
+      "hp": 2,
+      "atk": 32,
+      "def": 0,
+      "spa": 0,
+      "spd": 0,
+      "spe": 32
+     },
+     "item": "Focus Sash",
+     "ability": "Rock Head",
+     "moves": [
+      "Extreme Speed",
+      "Flare Blitz",
+      "Head Smash",
+      "Protect"
+     ],
+     "weight": 0.348,
      "spread_source": "assumed"
     },
     {
-     "name": "Leftovers Careful",
+     "name": "Choice Band Jolly",
+     "alignment": "Jolly",
+     "spread": {
+      "hp": 2,
+      "atk": 32,
+      "def": 0,
+      "spa": 0,
+      "spd": 0,
+      "spe": 32
+     },
+     "item": "Choice Band",
+     "ability": "Rock Head",
+     "moves": [
+      "Extreme Speed",
+      "Flare Blitz",
+      "Head Smash",
+      "Rock Slide"
+     ],
+     "weight": 0.087,
+     "spread_source": "ladder (2026-10 ladder 1760+)"
+    }
+   ],
+   "teammates": [
+    {
+     "pokemon_id": "rillaboom",
+     "share": 0.6731
+    },
+    {
+     "pokemon_id": "raichu-mega-y",
+     "share": 0.4808
+    },
+    {
+     "pokemon_id": "gholdengo",
+     "share": 0.3462
+    },
+    {
+     "pokemon_id": "sneasler",
+     "share": 0.3462
+    },
+    {
+     "pokemon_id": "kingambit",
+     "share": 0.3269
+    },
+    {
+     "pokemon_id": "staraptor-mega",
+     "share": 0.2692
+    },
+    {
+     "pokemon_id": "primarina",
+     "share": 0.25
+    },
+    {
+     "pokemon_id": "milotic",
+     "share": 0.1923
+    },
+    {
+     "pokemon_id": "latias-mega",
+     "share": 0.1731
+    },
+    {
+     "pokemon_id": "basculegion-m",
+     "share": 0.1538
+    },
+    {
+     "pokemon_id": "froslass-mega",
+     "share": 0.1538
+    },
+    {
+     "pokemon_id": "gardevoir-mega",
+     "share": 0.1346
+    }
+   ]
+  },
+  "talonflame": {
+   "name": "Talonflame",
+   "usage": 1.76,
+   "sets": [
+    {
+     "name": "Sharp Beak Jolly",
+     "alignment": "Jolly",
+     "spread": {
+      "hp": 2,
+      "atk": 32,
+      "def": 0,
+      "spa": 0,
+      "spd": 0,
+      "spe": 32
+     },
+     "item": "Sharp Beak",
+     "ability": "Gale Wings",
+     "moves": [
+      "Brave Bird",
+      "Flare Blitz",
+      "Protect",
+      "Tailwind"
+     ],
+     "weight": 0.677,
+     "spread_source": "assumed"
+    },
+    {
+     "name": "Expert Belt Jolly",
+     "alignment": "Jolly",
+     "spread": {
+      "hp": 2,
+      "atk": 32,
+      "def": 0,
+      "spa": 0,
+      "spd": 0,
+      "spe": 32
+     },
+     "item": "Expert Belt",
+     "ability": "Gale Wings",
+     "moves": [
+      "Dual Wingbeat",
+      "Flare Blitz",
+      "Protect",
+      "Tailwind"
+     ],
+     "weight": 0.161,
+     "spread_source": "assumed"
+    },
+    {
+     "name": "Focus Sash Jolly",
+     "alignment": "Jolly",
+     "spread": {
+      "hp": 2,
+      "atk": 32,
+      "def": 0,
+      "spa": 0,
+      "spd": 0,
+      "spe": 32
+     },
+     "item": "Focus Sash",
+     "ability": "Gale Wings",
+     "moves": [
+      "Brave Bird",
+      "Flare Blitz",
+      "Protect",
+      "Tailwind"
+     ],
+     "weight": 0.161,
+     "spread_source": "assumed"
+    }
+   ],
+   "teammates": [
+    {
+     "pokemon_id": "regidrago",
+     "share": 0.551
+    },
+    {
+     "pokemon_id": "rillaboom",
+     "share": 0.3061
+    },
+    {
+     "pokemon_id": "sneasler",
+     "share": 0.2449
+    },
+    {
+     "pokemon_id": "garchomp",
+     "share": 0.2449
+    },
+    {
+     "pokemon_id": "froslass-mega",
+     "share": 0.2041
+    },
+    {
+     "pokemon_id": "primarina",
+     "share": 0.1837
+    },
+    {
+     "pokemon_id": "indeedee-f",
+     "share": 0.1837
+    },
+    {
+     "pokemon_id": "gardevoir-mega",
+     "share": 0.1837
+    },
+    {
+     "pokemon_id": "basculegion-m",
+     "share": 0.1633
+    },
+    {
+     "pokemon_id": "regieleki",
+     "share": 0.1633
+    },
+    {
+     "pokemon_id": "kingambit",
+     "share": 0.1429
+    },
+    {
+     "pokemon_id": "floette-eternal-mega",
+     "share": 0.1429
+    }
+   ]
+  },
+  "annihilape": {
+   "name": "Annihilape",
+   "usage": 1.76,
+   "sets": [
+    {
+     "name": "Sitrus Berry Careful",
      "alignment": "Careful",
      "spread": {
       "hp": 32,
@@ -5409,216 +5675,116 @@
       "spd": 32,
       "spe": 0
      },
-     "item": "Leftovers",
-     "ability": "Clear Body",
+     "item": "Sitrus Berry",
+     "ability": "Defiant",
      "moves": [
-      "Body Press",
-      "Heavy Slam",
-      "Iron Defense",
-      "Protect"
+      "Bulk Up",
+      "Drain Punch",
+      "Protect",
+      "Rage Fist"
      ],
-     "weight": 0.357,
+     "weight": 0.686,
      "spread_source": "assumed"
     },
     {
-     "name": "Leftovers Bold",
-     "alignment": "Bold",
+     "name": "Choice Scarf Adamant",
+     "alignment": "Adamant",
      "spread": {
-      "hp": 32,
-      "atk": 0,
-      "def": 32,
+      "hp": 2,
+      "atk": 32,
+      "def": 0,
       "spa": 0,
-      "spd": 2,
-      "spe": 0
+      "spd": 0,
+      "spe": 32
      },
-     "item": "Leftovers",
-     "ability": "Clear Body",
+     "item": "Choice Scarf",
+     "ability": "Defiant",
      "moves": [
-      "Body Press",
-      "Explosion",
-      "Heavy Slam",
-      "Iron Defense"
+      "Close Combat",
+      "Phantom Force",
+      "Rock Tomb",
+      "U-turn"
      ],
-     "weight": 0.107,
-     "spread_source": "assumed"
+     "weight": 0.2,
+     "spread_source": "ladder (2026-10 ladder 1760+)"
+    },
+    {
+     "name": "Assault Vest Adamant",
+     "alignment": "Adamant",
+     "spread": {
+      "hp": 2,
+      "atk": 32,
+      "def": 0,
+      "spa": 0,
+      "spd": 0,
+      "spe": 32
+     },
+     "item": "Assault Vest",
+     "ability": "Defiant",
+     "moves": [
+      "Gunk Shot",
+      "Ice Punch",
+      "Rage Fist",
+      "Storm Throw"
+     ],
+     "weight": 0.114,
+     "spread_source": "ladder (2026-10 ladder 1760+)"
     }
    ],
    "teammates": [
     {
      "pokemon_id": "rillaboom",
-     "share": 0.5641
-    },
-    {
-     "pokemon_id": "incineroar",
-     "share": 0.359
-    },
-    {
-     "pokemon_id": "whimsicott",
-     "share": 0.2564
-    },
-    {
-     "pokemon_id": "regidrago",
-     "share": 0.2308
-    },
-    {
-     "pokemon_id": "terrakion",
-     "share": 0.2051
+     "share": 0.6735
     },
     {
      "pokemon_id": "raichu-mega-y",
-     "share": 0.1795
+     "share": 0.6122
     },
     {
-     "pokemon_id": "primarina",
-     "share": 0.1795
+     "pokemon_id": "latios",
+     "share": 0.449
     },
     {
-     "pokemon_id": "regieleki",
-     "share": 0.1538
+     "pokemon_id": "ninetales-alola",
+     "share": 0.4286
     },
     {
-     "pokemon_id": "milotic",
-     "share": 0.1282
+     "pokemon_id": "heatran-mega",
+     "share": 0.4286
     },
     {
-     "pokemon_id": "floette-eternal-mega",
-     "share": 0.1026
-    },
-    {
-     "pokemon_id": "sneasler",
-     "share": 0.1026
-    },
-    {
-     "pokemon_id": "basculegion-m",
-     "share": 0.1026
-    }
-   ]
-  },
-  "politoed": {
-   "name": "Politoed",
-   "usage": 1.76,
-   "sets": [
-    {
-     "name": "Mystic Water Modest",
-     "alignment": "Modest",
-     "spread": {
-      "hp": 32,
-      "atk": 0,
-      "def": 0,
-      "spa": 30,
-      "spd": 0,
-      "spe": 4
-     },
-     "item": "Mystic Water",
-     "ability": "Drizzle",
-     "moves": [
-      "Helping Hand",
-      "Ice Beam",
-      "Protect",
-      "Weather Ball"
-     ],
-     "weight": 0.368,
-     "spread_source": "ladder (2026-10 ladder 1760+)"
-    },
-    {
-     "name": "Sitrus Berry Bold",
-     "alignment": "Bold",
-     "spread": {
-      "hp": 32,
-      "atk": 0,
-      "def": 32,
-      "spa": 0,
-      "spd": 2,
-      "spe": 0
-     },
-     "item": "Sitrus Berry",
-     "ability": "Drizzle",
-     "moves": [
-      "Icy Wind",
-      "Muddy Water",
-      "Protect",
-      "Weather Ball"
-     ],
-     "weight": 0.316,
-     "spread_source": "assumed"
-    },
-    {
-     "name": "Sitrus Berry Calm",
-     "alignment": "Calm",
-     "spread": {
-      "hp": 32,
-      "atk": 0,
-      "def": 24,
-      "spa": 0,
-      "spd": 7,
-      "spe": 3
-     },
-     "item": "Sitrus Berry",
-     "ability": "Drizzle",
-     "moves": [
-      "Encore",
-      "Perish Song",
-      "Protect",
-      "Weather Ball"
-     ],
-     "weight": 0.316,
-     "spread_source": "ladder (2026-10 ladder 1760+)"
-    }
-   ],
-   "teammates": [
-    {
-     "pokemon_id": "archaludon",
-     "share": 0.6579
-    },
-    {
-     "pokemon_id": "rillaboom",
-     "share": 0.6053
-    },
-    {
-     "pokemon_id": "incineroar",
-     "share": 0.5263
-    },
-    {
-     "pokemon_id": "gengar-mega",
-     "share": 0.4474
-    },
-    {
-     "pokemon_id": "farigiraf",
-     "share": 0.1842
-    },
-    {
-     "pokemon_id": "kingambit",
-     "share": 0.1316
+     "pokemon_id": "whimsicott",
+     "share": 0.1633
     },
     {
      "pokemon_id": "charizard-mega-y",
-     "share": 0.1316
+     "share": 0.1633
     },
     {
-     "pokemon_id": "swampert-mega",
-     "share": 0.1316
+     "pokemon_id": "heatran",
+     "share": 0.1224
     },
     {
-     "pokemon_id": "grimmsnarl",
-     "share": 0.1316
+     "pokemon_id": "farigiraf",
+     "share": 0.102
     },
     {
-     "pokemon_id": "sneasler",
-     "share": 0.1053
+     "pokemon_id": "indeedee-f",
+     "share": 0.102
     },
     {
-     "pokemon_id": "sinistcha",
-     "share": 0.0789
+     "pokemon_id": "primarina",
+     "share": 0.102
     },
     {
-     "pokemon_id": "garchomp-mega-z",
-     "share": 0.0789
+     "pokemon_id": "incineroar",
+     "share": 0.102
     }
    ]
   },
   "flamigo": {
    "name": "Flamigo",
-   "usage": 1.76,
+   "usage": 1.72,
    "sets": [
     {
      "name": "Focus Sash Jolly",
@@ -5639,7 +5805,29 @@
       "Dual Wingbeat",
       "Wide Guard"
      ],
-     "weight": 0.619,
+     "weight": 0.654,
+     "spread_source": "assumed"
+    },
+    {
+     "name": "Choice Scarf Adamant",
+     "alignment": "Adamant",
+     "spread": {
+      "hp": 2,
+      "atk": 32,
+      "def": 0,
+      "spa": 0,
+      "spd": 0,
+      "spe": 32
+     },
+     "item": "Choice Scarf",
+     "ability": "Scrappy",
+     "moves": [
+      "Brave Bird",
+      "Close Combat",
+      "Throat Chop",
+      "U-turn"
+     ],
+     "weight": 0.192,
      "spread_source": "assumed"
     },
     {
@@ -5661,133 +5849,67 @@
       "Throat Chop",
       "U-turn"
      ],
-     "weight": 0.19,
-     "spread_source": "assumed"
-    },
-    {
-     "name": "Life Orb Jolly",
-     "alignment": "Jolly",
-     "spread": {
-      "hp": 2,
-      "atk": 32,
-      "def": 0,
-      "spa": 0,
-      "spd": 0,
-      "spe": 32
-     },
-     "item": "Life Orb",
-     "ability": "Scrappy",
-     "moves": [
-      "Brave Bird",
-      "Close Combat",
-      "Upper Hand",
-      "Wide Guard"
-     ],
-     "weight": 0.19,
+     "weight": 0.154,
      "spread_source": "assumed"
     }
    ],
    "teammates": [
     {
      "pokemon_id": "rillaboom",
-     "share": 0.6053
-    },
-    {
-     "pokemon_id": "dondozo",
-     "share": 0.3421
-    },
-    {
-     "pokemon_id": "tatsugiri-mega",
-     "share": 0.3158
+     "share": 0.6042
     },
     {
      "pokemon_id": "primarina",
-     "share": 0.2368
+     "share": 0.2708
+    },
+    {
+     "pokemon_id": "dondozo",
+     "share": 0.2708
+    },
+    {
+     "pokemon_id": "tatsugiri-mega",
+     "share": 0.25
     },
     {
      "pokemon_id": "incineroar",
-     "share": 0.2368
+     "share": 0.2083
+    },
+    {
+     "pokemon_id": "heatran",
+     "share": 0.1875
     },
     {
      "pokemon_id": "heatran-mega",
-     "share": 0.2105
-    },
-    {
-     "pokemon_id": "whimsicott",
-     "share": 0.1579
-    },
-    {
-     "pokemon_id": "basculegion-m",
-     "share": 0.1316
+     "share": 0.1875
     },
     {
      "pokemon_id": "raichu-mega-y",
-     "share": 0.1316
+     "share": 0.1458
     },
     {
-     "pokemon_id": "latias-mega",
-     "share": 0.1316
+     "pokemon_id": "whimsicott",
+     "share": 0.1458
     },
     {
      "pokemon_id": "farigiraf",
-     "share": 0.1316
+     "share": 0.1458
     },
     {
-     "pokemon_id": "gholdengo",
-     "share": 0.1316
+     "pokemon_id": "regieleki",
+     "share": 0.125
+    },
+    {
+     "pokemon_id": "basculegion-m",
+     "share": 0.125
     }
    ]
   },
-  "metagross-mega": {
-   "name": "Mega Metagross",
-   "usage": 1.66,
+  "registeel": {
+   "name": "Registeel",
+   "usage": 1.65,
    "sets": [
     {
-     "name": "Metagrossite Adamant",
-     "alignment": "Adamant",
-     "spread": {
-      "hp": 31,
-      "atk": 25,
-      "def": 1,
-      "spa": 0,
-      "spd": 1,
-      "spe": 8
-     },
-     "item": "Metagrossite",
-     "ability": "Tough Claws",
-     "moves": [
-      "Iron Head",
-      "Protect",
-      "Psychic Fangs",
-      "Stomping Tantrum"
-     ],
-     "weight": 0.5,
-     "spread_source": "ladder (2026-10 ladder 1760+)"
-    },
-    {
-     "name": "Metagrossite Jolly",
-     "alignment": "Jolly",
-     "spread": {
-      "hp": 28,
-      "atk": 8,
-      "def": 1,
-      "spa": 0,
-      "spd": 1,
-      "spe": 28
-     },
-     "item": "Metagrossite",
-     "ability": "Tough Claws",
-     "moves": [
-      "Iron Head",
-      "Protect",
-      "Psychic Fangs",
-      "Stomping Tantrum"
-     ],
-     "weight": 0.412,
-     "spread_source": "ladder (2026-10 ladder 1760+)"
-    },
-    {
-     "name": "Metagrossite Impish",
+     "name": "Leftovers Impish",
      "alignment": "Impish",
      "spread": {
       "hp": 32,
@@ -5797,75 +5919,19 @@
       "spd": 2,
       "spe": 0
      },
-     "item": "Metagrossite",
-     "ability": "Tough Claws",
+     "item": "Leftovers",
+     "ability": "Clear Body",
      "moves": [
       "Body Press",
-      "Cosmic Power",
-      "Earthquake",
-      "Rest"
+      "Heavy Slam",
+      "Iron Defense",
+      "Protect"
      ],
-     "weight": 0.088,
+     "weight": 0.485,
      "spread_source": "assumed"
-    }
-   ],
-   "teammates": [
-    {
-     "pokemon_id": "whimsicott",
-     "share": 0.4444
     },
     {
-     "pokemon_id": "indeedee-f",
-     "share": 0.4167
-    },
-    {
-     "pokemon_id": "regidrago",
-     "share": 0.3889
-    },
-    {
-     "pokemon_id": "sneasler",
-     "share": 0.2222
-    },
-    {
-     "pokemon_id": "basculegion-m",
-     "share": 0.2222
-    },
-    {
-     "pokemon_id": "ninetales-alola",
-     "share": 0.1944
-    },
-    {
-     "pokemon_id": "rillaboom",
-     "share": 0.1944
-    },
-    {
-     "pokemon_id": "charizard-mega-y",
-     "share": 0.1667
-    },
-    {
-     "pokemon_id": "staraptor-mega",
-     "share": 0.1667
-    },
-    {
-     "pokemon_id": "grimmsnarl",
-     "share": 0.1667
-    },
-    {
-     "pokemon_id": "primarina",
-     "share": 0.1667
-    },
-    {
-     "pokemon_id": "sinistcha",
-     "share": 0.1389
-    }
-   ]
-  },
-  "annihilape": {
-   "name": "Annihilape",
-   "usage": 1.66,
-   "sets": [
-    {
-     "name": "Sitrus Berry Careful",
+     "name": "Leftovers Careful",
      "alignment": "Careful",
      "spread": {
       "hp": 32,
@@ -5875,460 +5941,94 @@
       "spd": 32,
       "spe": 0
      },
-     "item": "Sitrus Berry",
-     "ability": "Defiant",
+     "item": "Leftovers",
+     "ability": "Clear Body",
      "moves": [
-      "Bulk Up",
-      "Drain Punch",
-      "Protect",
-      "Rage Fist"
-     ],
-     "weight": 0.64,
-     "spread_source": "assumed"
-    },
-    {
-     "name": "Choice Scarf Adamant",
-     "alignment": "Adamant",
-     "spread": {
-      "hp": 2,
-      "atk": 32,
-      "def": 0,
-      "spa": 0,
-      "spd": 0,
-      "spe": 32
-     },
-     "item": "Choice Scarf",
-     "ability": "Defiant",
-     "moves": [
-      "Ice Punch",
-      "Phantom Force",
-      "Rock Slide",
-      "Storm Throw"
-     ],
-     "weight": 0.24,
-     "spread_source": "ladder (2026-10 ladder 1760+)"
-    },
-    {
-     "name": "Assault Vest Adamant",
-     "alignment": "Adamant",
-     "spread": {
-      "hp": 2,
-      "atk": 32,
-      "def": 0,
-      "spa": 0,
-      "spd": 0,
-      "spe": 32
-     },
-     "item": "Assault Vest",
-     "ability": "Defiant",
-     "moves": [
-      "Close Combat",
-      "Ice Punch",
-      "Rage Fist",
-      "Stomping Tantrum"
-     ],
-     "weight": 0.12,
-     "spread_source": "ladder (2026-10 ladder 1760+)"
-    }
-   ],
-   "teammates": [
-    {
-     "pokemon_id": "rillaboom",
-     "share": 0.6667
-    },
-    {
-     "pokemon_id": "raichu-mega-y",
-     "share": 0.5556
-    },
-    {
-     "pokemon_id": "latios",
-     "share": 0.4444
-    },
-    {
-     "pokemon_id": "heatran-mega",
-     "share": 0.4167
-    },
-    {
-     "pokemon_id": "ninetales-alola",
-     "share": 0.3611
-    },
-    {
-     "pokemon_id": "charizard-mega-y",
-     "share": 0.1944
-    },
-    {
-     "pokemon_id": "primarina",
-     "share": 0.1389
-    },
-    {
-     "pokemon_id": "incineroar",
-     "share": 0.1389
-    },
-    {
-     "pokemon_id": "venusaur",
-     "share": 0.1389
-    },
-    {
-     "pokemon_id": "whimsicott",
-     "share": 0.1389
-    },
-    {
-     "pokemon_id": "indeedee-f",
-     "share": 0.1111
-    },
-    {
-     "pokemon_id": "gholdengo",
-     "share": 0.1111
-    }
-   ]
-  },
-  "talonflame": {
-   "name": "Talonflame",
-   "usage": 1.62,
-   "sets": [
-    {
-     "name": "Sharp Beak Jolly",
-     "alignment": "Jolly",
-     "spread": {
-      "hp": 2,
-      "atk": 32,
-      "def": 0,
-      "spa": 0,
-      "spd": 0,
-      "spe": 32
-     },
-     "item": "Sharp Beak",
-     "ability": "Gale Wings",
-     "moves": [
-      "Brave Bird",
-      "Flare Blitz",
-      "Protect",
-      "Tailwind"
-     ],
-     "weight": 0.708,
-     "spread_source": "assumed"
-    },
-    {
-     "name": "Focus Sash Jolly",
-     "alignment": "Jolly",
-     "spread": {
-      "hp": 2,
-      "atk": 32,
-      "def": 0,
-      "spa": 0,
-      "spd": 0,
-      "spe": 32
-     },
-     "item": "Focus Sash",
-     "ability": "Gale Wings",
-     "moves": [
-      "Brave Bird",
-      "Flare Blitz",
-      "Protect",
-      "Tailwind"
-     ],
-     "weight": 0.167,
-     "spread_source": "assumed"
-    },
-    {
-     "name": "Life Orb Jolly",
-     "alignment": "Jolly",
-     "spread": {
-      "hp": 2,
-      "atk": 32,
-      "def": 0,
-      "spa": 0,
-      "spd": 0,
-      "spe": 32
-     },
-     "item": "Life Orb",
-     "ability": "Gale Wings",
-     "moves": [
-      "Brave Bird",
-      "Dual Wingbeat",
-      "Flare Blitz",
-      "Tailwind"
-     ],
-     "weight": 0.125,
-     "spread_source": "assumed"
-    }
-   ],
-   "teammates": [
-    {
-     "pokemon_id": "regidrago",
-     "share": 0.5429
-    },
-    {
-     "pokemon_id": "garchomp",
-     "share": 0.3143
-    },
-    {
-     "pokemon_id": "rillaboom",
-     "share": 0.2571
-    },
-    {
-     "pokemon_id": "froslass-mega",
-     "share": 0.2
-    },
-    {
-     "pokemon_id": "basculegion-m",
-     "share": 0.1714
-    },
-    {
-     "pokemon_id": "primarina",
-     "share": 0.1714
-    },
-    {
-     "pokemon_id": "kingambit",
-     "share": 0.1714
-    },
-    {
-     "pokemon_id": "floette-eternal-mega",
-     "share": 0.1714
-    },
-    {
-     "pokemon_id": "regieleki",
-     "share": 0.1429
-    },
-    {
-     "pokemon_id": "dondozo",
-     "share": 0.1429
-    },
-    {
-     "pokemon_id": "sneasler",
-     "share": 0.1429
-    },
-    {
-     "pokemon_id": "raichu-mega-y",
-     "share": 0.1429
-    }
-   ]
-  },
-  "indeedee-m": {
-   "name": "Indeedee",
-   "usage": 1.53,
-   "sets": [
-    {
-     "name": "Choice Scarf Modest",
-     "alignment": "Modest",
-     "spread": {
-      "hp": 2,
-      "atk": 0,
-      "def": 0,
-      "spa": 32,
-      "spd": 0,
-      "spe": 32
-     },
-     "item": "Choice Scarf",
-     "ability": "Psychic Surge",
-     "moves": [
-      "Expanding Force",
-      "Mystical Fire",
-      "Protect",
-      "Trick"
-     ],
-     "weight": 0.435,
-     "spread_source": "ladder (2026-10 ladder 1760+)"
-    },
-    {
-     "name": "Focus Sash Timid",
-     "alignment": "Timid",
-     "spread": {
-      "hp": 2,
-      "atk": 0,
-      "def": 0,
-      "spa": 32,
-      "spd": 0,
-      "spe": 32
-     },
-     "item": "Focus Sash",
-     "ability": "Psychic Surge",
-     "moves": [
-      "Expanding Force",
-      "Hyper Voice",
-      "Imprison",
-      "Trick Room"
-     ],
-     "weight": 0.391,
-     "spread_source": "ladder (2026-10 ladder 1760+)"
-    },
-    {
-     "name": "Rocky Helmet Hasty",
-     "alignment": "Hasty",
-     "spread": {
-      "hp": 2,
-      "atk": 0,
-      "def": 0,
-      "spa": 32,
-      "spd": 0,
-      "spe": 32
-     },
-     "item": "Rocky Helmet",
-     "ability": "Psychic Surge",
-     "moves": [
-      "Expanding Force",
-      "Helping Hand",
-      "Hyper Voice",
+      "Body Press",
+      "Heavy Slam",
+      "Iron Defense",
       "Protect"
      ],
-     "weight": 0.174,
-     "spread_source": "assumed"
-    }
-   ],
-   "teammates": [
-    {
-     "pokemon_id": "sneasler",
-     "share": 0.5152
-    },
-    {
-     "pokemon_id": "regidrago",
-     "share": 0.303
-    },
-    {
-     "pokemon_id": "whimsicott",
-     "share": 0.2424
-    },
-    {
-     "pokemon_id": "staraptor-mega",
-     "share": 0.2121
-    },
-    {
-     "pokemon_id": "floette-eternal-mega",
-     "share": 0.1818
-    },
-    {
-     "pokemon_id": "rillaboom",
-     "share": 0.1515
-    },
-    {
-     "pokemon_id": "latios",
-     "share": 0.1515
-    },
-    {
-     "pokemon_id": "charizard-mega-y",
-     "share": 0.1515
-    },
-    {
-     "pokemon_id": "gardevoir-mega",
-     "share": 0.1212
-    },
-    {
-     "pokemon_id": "milotic",
-     "share": 0.1212
-    },
-    {
-     "pokemon_id": "tyranitar-mega",
-     "share": 0.1212
-    },
-    {
-     "pokemon_id": "excadrill",
-     "share": 0.1212
-    }
-   ]
-  },
-  "latios-mega": {
-   "name": "Mega Latios",
-   "usage": 1.43,
-   "sets": [
-    {
-     "name": "Latiosite Timid",
-     "alignment": "Timid",
-     "spread": {
-      "hp": 2,
-      "atk": 0,
-      "def": 0,
-      "spa": 32,
-      "spd": 0,
-      "spe": 32
-     },
-     "item": "Latiosite",
-     "ability": "Levitate",
-     "moves": [
-      "Draco Meteor",
-      "Luster Purge",
-      "Protect",
-      "Tailwind"
-     ],
-     "weight": 0.871,
+     "weight": 0.424,
      "spread_source": "assumed"
     },
     {
-     "name": "Latiosite Modest",
-     "alignment": "Modest",
+     "name": "Leftovers Bold",
+     "alignment": "Bold",
      "spread": {
-      "hp": 2,
+      "hp": 32,
       "atk": 0,
-      "def": 0,
-      "spa": 32,
-      "spd": 0,
-      "spe": 32
+      "def": 32,
+      "spa": 0,
+      "spd": 2,
+      "spe": 0
      },
-     "item": "Latiosite",
-     "ability": "Levitate",
+     "item": "Leftovers",
+     "ability": "Clear Body",
      "moves": [
-      "Dragon Pulse",
-      "Luster Purge",
-      "Psych Up",
-      "Stored Power"
+      "Body Press",
+      "Explosion",
+      "Heavy Slam",
+      "Iron Defense"
      ],
-     "weight": 0.129,
+     "weight": 0.091,
      "spread_source": "assumed"
     }
    ],
    "teammates": [
     {
      "pokemon_id": "rillaboom",
-     "share": 0.5806
+     "share": 0.587
     },
     {
      "pokemon_id": "incineroar",
-     "share": 0.3871
+     "share": 0.3043
     },
     {
      "pokemon_id": "whimsicott",
-     "share": 0.3548
+     "share": 0.2609
     },
     {
-     "pokemon_id": "heatran",
-     "share": 0.2581
+     "pokemon_id": "regidrago",
+     "share": 0.2391
     },
     {
      "pokemon_id": "primarina",
-     "share": 0.2258
-    },
-    {
-     "pokemon_id": "sneasler",
-     "share": 0.1935
+     "share": 0.2174
     },
     {
      "pokemon_id": "terrakion",
-     "share": 0.1935
+     "share": 0.1957
+    },
+    {
+     "pokemon_id": "regieleki",
+     "share": 0.1522
+    },
+    {
+     "pokemon_id": "raichu-mega-y",
+     "share": 0.1522
+    },
+    {
+     "pokemon_id": "sneasler",
+     "share": 0.1304
     },
     {
      "pokemon_id": "basculegion-m",
-     "share": 0.1935
+     "share": 0.1087
     },
     {
-     "pokemon_id": "heatran-mega",
-     "share": 0.1613
+     "pokemon_id": "charizard-mega-y",
+     "share": 0.1087
     },
     {
-     "pokemon_id": "ninetales-alola",
-     "share": 0.1613
-    },
-    {
-     "pokemon_id": "kingambit",
-     "share": 0.1613
-    },
-    {
-     "pokemon_id": "farigiraf",
-     "share": 0.129
+     "pokemon_id": "milotic",
+     "share": 0.1087
     }
    ]
   },
   "meganium-mega": {
    "name": "Mega Meganium",
-   "usage": 1.39,
+   "usage": 1.55,
    "sets": [
     {
      "name": "Meganiumite Modest",
@@ -6349,7 +6049,7 @@
       "Solar Beam",
       "Weather Ball"
      ],
-     "weight": 0.6,
+     "weight": 0.651,
      "spread_source": "assumed"
     },
     {
@@ -6371,67 +6071,67 @@
       "Solar Beam",
       "Weather Ball"
      ],
-     "weight": 0.367,
+     "weight": 0.326,
      "spread_source": "assumed"
     }
    ],
    "teammates": [
     {
-     "pokemon_id": "pelipper",
-     "share": 0.4333
-    },
-    {
      "pokemon_id": "sneasler",
-     "share": 0.3333
+     "share": 0.4419
     },
     {
-     "pokemon_id": "farigiraf",
-     "share": 0.2667
-    },
-    {
-     "pokemon_id": "rillaboom",
-     "share": 0.2667
+     "pokemon_id": "pelipper",
+     "share": 0.3953
     },
     {
      "pokemon_id": "kingambit",
-     "share": 0.2333
-    },
-    {
-     "pokemon_id": "latias",
-     "share": 0.2333
-    },
-    {
-     "pokemon_id": "archaludon",
-     "share": 0.2
-    },
-    {
-     "pokemon_id": "heatran",
-     "share": 0.2
-    },
-    {
-     "pokemon_id": "whimsicott",
-     "share": 0.1667
+     "share": 0.2558
     },
     {
      "pokemon_id": "basculegion-m",
-     "share": 0.1333
+     "share": 0.2326
     },
     {
-     "pokemon_id": "tatsugiri-mega",
-     "share": 0.1
+     "pokemon_id": "farigiraf",
+     "share": 0.2093
+    },
+    {
+     "pokemon_id": "latias",
+     "share": 0.186
+    },
+    {
+     "pokemon_id": "rillaboom",
+     "share": 0.186
+    },
+    {
+     "pokemon_id": "archaludon",
+     "share": 0.1628
+    },
+    {
+     "pokemon_id": "heatran",
+     "share": 0.1628
     },
     {
      "pokemon_id": "regidrago",
-     "share": 0.1
+     "share": 0.1395
+    },
+    {
+     "pokemon_id": "incineroar",
+     "share": 0.1163
+    },
+    {
+     "pokemon_id": "whimsicott",
+     "share": 0.1163
     }
    ]
   },
-  "typhlosion-hisui": {
-   "name": "Typhlosion-Hisui",
-   "usage": 1.29,
+  "latios-mega": {
+   "name": "Mega Latios",
+   "usage": 1.47,
    "sets": [
     {
-     "name": "Choice Specs Timid",
+     "name": "Latiosite Timid",
      "alignment": "Timid",
      "spread": {
       "hp": 2,
@@ -6441,19 +6141,19 @@
       "spd": 0,
       "spe": 32
      },
-     "item": "Choice Specs",
-     "ability": "Blaze",
+     "item": "Latiosite",
+     "ability": "Levitate",
      "moves": [
-      "Eruption",
-      "Fire Blast",
-      "Focus Blast",
-      "Shadow Ball"
+      "Draco Meteor",
+      "Luster Purge",
+      "Protect",
+      "Tailwind"
      ],
-     "weight": 0.5,
+     "weight": 0.805,
      "spread_source": "assumed"
     },
     {
-     "name": "Choice Scarf Modest",
+     "name": "Latiosite Modest",
      "alignment": "Modest",
      "spread": {
       "hp": 2,
@@ -6463,94 +6163,294 @@
       "spd": 0,
       "spe": 32
      },
-     "item": "Choice Scarf",
-     "ability": "Blaze",
+     "item": "Latiosite",
+     "ability": "Levitate",
      "moves": [
-      "Eruption",
-      "Heat Wave",
-      "Overheat",
-      "Shadow Ball"
+      "Dragon Pulse",
+      "Luster Purge",
+      "Psych Up",
+      "Stored Power"
      ],
-     "weight": 0.273,
-     "spread_source": "assumed"
-    },
-    {
-     "name": "Choice Specs Modest",
-     "alignment": "Modest",
-     "spread": {
-      "hp": 2,
-      "atk": 0,
-      "def": 0,
-      "spa": 32,
-      "spd": 0,
-      "spe": 32
-     },
-     "item": "Choice Specs",
-     "ability": "Blaze",
-     "moves": [
-      "Eruption",
-      "Heat Wave",
-      "Overheat",
-      "Shadow Ball"
-     ],
-     "weight": 0.227,
+     "weight": 0.195,
      "spread_source": "assumed"
     }
    ],
    "teammates": [
     {
-     "pokemon_id": "whimsicott",
-     "share": 0.6786
+     "pokemon_id": "rillaboom",
+     "share": 0.5854
     },
     {
-     "pokemon_id": "regidrago",
-     "share": 0.5
+     "pokemon_id": "whimsicott",
+     "share": 0.3171
+    },
+    {
+     "pokemon_id": "incineroar",
+     "share": 0.3171
+    },
+    {
+     "pokemon_id": "heatran",
+     "share": 0.2927
     },
     {
      "pokemon_id": "primarina",
-     "share": 0.3214
-    },
-    {
-     "pokemon_id": "glimmora-mega",
-     "share": 0.2857
+     "share": 0.2927
     },
     {
      "pokemon_id": "sneasler",
-     "share": 0.25
-    },
-    {
-     "pokemon_id": "dondozo",
-     "share": 0.2143
-    },
-    {
-     "pokemon_id": "staraptor-mega",
-     "share": 0.1429
-    },
-    {
-     "pokemon_id": "rillaboom",
-     "share": 0.1429
+     "share": 0.1951
     },
     {
      "pokemon_id": "farigiraf",
-     "share": 0.1429
+     "share": 0.1463
     },
     {
-     "pokemon_id": "tatsugiri-mega",
-     "share": 0.1429
+     "pokemon_id": "raichu-mega-y",
+     "share": 0.1463
+    },
+    {
+     "pokemon_id": "ninetales-alola",
+     "share": 0.1463
+    },
+    {
+     "pokemon_id": "terrakion",
+     "share": 0.1463
+    },
+    {
+     "pokemon_id": "basculegion-m",
+     "share": 0.1463
+    },
+    {
+     "pokemon_id": "heatran-mega",
+     "share": 0.122
+    }
+   ]
+  },
+  "politoed": {
+   "name": "Politoed",
+   "usage": 1.47,
+   "sets": [
+    {
+     "name": "Sitrus Berry Bold",
+     "alignment": "Bold",
+     "spread": {
+      "hp": 32,
+      "atk": 0,
+      "def": 32,
+      "spa": 0,
+      "spd": 2,
+      "spe": 0
+     },
+     "item": "Sitrus Berry",
+     "ability": "Drizzle",
+     "moves": [
+      "Haze",
+      "Hypnosis",
+      "Protect",
+      "Weather Ball"
+     ],
+     "weight": 0.35,
+     "spread_source": "assumed"
+    },
+    {
+     "name": "Mystic Water Modest",
+     "alignment": "Modest",
+     "spread": {
+      "hp": 32,
+      "atk": 0,
+      "def": 0,
+      "spa": 30,
+      "spd": 0,
+      "spe": 4
+     },
+     "item": "Mystic Water",
+     "ability": "Drizzle",
+     "moves": [
+      "Helping Hand",
+      "Ice Beam",
+      "Protect",
+      "Weather Ball"
+     ],
+     "weight": 0.35,
+     "spread_source": "ladder (2026-10 ladder 1760+)"
+    },
+    {
+     "name": "Sitrus Berry Calm",
+     "alignment": "Calm",
+     "spread": {
+      "hp": 32,
+      "atk": 0,
+      "def": 24,
+      "spa": 0,
+      "spd": 7,
+      "spe": 3
+     },
+     "item": "Sitrus Berry",
+     "ability": "Drizzle",
+     "moves": [
+      "Encore",
+      "Perish Song",
+      "Protect",
+      "Weather Ball"
+     ],
+     "weight": 0.3,
+     "spread_source": "ladder (2026-10 ladder 1760+)"
+    }
+   ],
+   "teammates": [
+    {
+     "pokemon_id": "rillaboom",
+     "share": 0.6341
+    },
+    {
+     "pokemon_id": "archaludon",
+     "share": 0.6341
+    },
+    {
+     "pokemon_id": "incineroar",
+     "share": 0.5366
+    },
+    {
+     "pokemon_id": "gengar-mega",
+     "share": 0.4634
+    },
+    {
+     "pokemon_id": "farigiraf",
+     "share": 0.1707
+    },
+    {
+     "pokemon_id": "swampert-mega",
+     "share": 0.1463
+    },
+    {
+     "pokemon_id": "kingambit",
+     "share": 0.122
+    },
+    {
+     "pokemon_id": "charizard-mega-y",
+     "share": 0.122
+    },
+    {
+     "pokemon_id": "sneasler",
+     "share": 0.122
+    },
+    {
+     "pokemon_id": "grimmsnarl",
+     "share": 0.122
+    },
+    {
+     "pokemon_id": "regieleki",
+     "share": 0.0732
+    },
+    {
+     "pokemon_id": "sinistcha",
+     "share": 0.0732
+    }
+   ]
+  },
+  "delphox-mega": {
+   "name": "Mega Delphox",
+   "usage": 1.44,
+   "sets": [
+    {
+     "name": "Delphoxite Timid",
+     "alignment": "Timid",
+     "spread": {
+      "hp": 9,
+      "atk": 0,
+      "def": 14,
+      "spa": 11,
+      "spd": 0,
+      "spe": 32
+     },
+     "item": "Delphoxite",
+     "ability": "Levitate",
+     "moves": [
+      "Heat Wave",
+      "Nasty Plot",
+      "Protect",
+      "Psychic"
+     ],
+     "weight": 0.923,
+     "spread_source": "ladder (2026-10 ladder 1760+)"
+    },
+    {
+     "name": "Delphoxite Modest",
+     "alignment": "Modest",
+     "spread": {
+      "hp": 2,
+      "atk": 0,
+      "def": 0,
+      "spa": 32,
+      "spd": 0,
+      "spe": 32
+     },
+     "item": "Delphoxite",
+     "ability": "Levitate",
+     "moves": [
+      "Calm Mind",
+      "Dazzling Gleam",
+      "Expanding Force",
+      "Focus Blast"
+     ],
+     "weight": 0.051,
+     "spread_source": "assumed"
+    }
+   ],
+   "teammates": [
+    {
+     "pokemon_id": "sneasler",
+     "share": 0.475
+    },
+    {
+     "pokemon_id": "rillaboom",
+     "share": 0.35
+    },
+    {
+     "pokemon_id": "kingambit",
+     "share": 0.35
+    },
+    {
+     "pokemon_id": "regidrago",
+     "share": 0.325
+    },
+    {
+     "pokemon_id": "whimsicott",
+     "share": 0.325
+    },
+    {
+     "pokemon_id": "gholdengo",
+     "share": 0.25
     },
     {
      "pokemon_id": "garchomp",
-     "share": 0.1429
+     "share": 0.2
     },
     {
-     "pokemon_id": "latios-mega",
-     "share": 0.1071
+     "pokemon_id": "incineroar",
+     "share": 0.2
+    },
+    {
+     "pokemon_id": "staraptor-mega",
+     "share": 0.175
+    },
+    {
+     "pokemon_id": "sinistcha",
+     "share": 0.175
+    },
+    {
+     "pokemon_id": "ninetales-alola",
+     "share": 0.125
+    },
+    {
+     "pokemon_id": "basculegion-m",
+     "share": 0.125
     }
    ]
   },
   "dragonite": {
    "name": "Dragonite",
-   "usage": 1.29,
+   "usage": 1.44,
    "sets": [
     {
      "name": "Choice Band Adamant",
@@ -6571,7 +6471,7 @@
       "Outrage",
       "Stomping Tantrum"
      ],
-     "weight": 0.545,
+     "weight": 0.613,
      "spread_source": "assumed"
     },
     {
@@ -6593,7 +6493,7 @@
       "Low Kick",
       "Scale Shot"
      ],
-     "weight": 0.318,
+     "weight": 0.29,
      "spread_source": "assumed"
     },
     {
@@ -6615,64 +6515,264 @@
       "Ice Spinner",
       "Stomping Tantrum"
      ],
-     "weight": 0.136,
+     "weight": 0.097,
      "spread_source": "assumed"
     }
    ],
    "teammates": [
     {
-     "pokemon_id": "regieleki",
-     "share": 0.5
-    },
-    {
      "pokemon_id": "rillaboom",
-     "share": 0.5
+     "share": 0.55
     },
     {
-     "pokemon_id": "whimsicott",
-     "share": 0.2857
-    },
-    {
-     "pokemon_id": "sneasler",
-     "share": 0.25
+     "pokemon_id": "regieleki",
+     "share": 0.45
     },
     {
      "pokemon_id": "incineroar",
-     "share": 0.25
+     "share": 0.275
+    },
+    {
+     "pokemon_id": "whimsicott",
+     "share": 0.275
     },
     {
      "pokemon_id": "floette-eternal-mega",
-     "share": 0.25
-    },
-    {
-     "pokemon_id": "heatran",
-     "share": 0.2143
-    },
-    {
-     "pokemon_id": "gholdengo",
-     "share": 0.2143
+     "share": 0.225
     },
     {
      "pokemon_id": "tatsugiri-mega",
-     "share": 0.2143
+     "share": 0.225
+    },
+    {
+     "pokemon_id": "sneasler",
+     "share": 0.225
     },
     {
      "pokemon_id": "kingambit",
-     "share": 0.1786
+     "share": 0.2
+    },
+    {
+     "pokemon_id": "froslass-mega",
+     "share": 0.2
+    },
+    {
+     "pokemon_id": "heatran",
+     "share": 0.2
+    },
+    {
+     "pokemon_id": "gholdengo",
+     "share": 0.2
     },
     {
      "pokemon_id": "heatran-mega",
-     "share": 0.1786
+     "share": 0.15
+    }
+   ]
+  },
+  "regirock": {
+   "name": "Regirock",
+   "usage": 1.4,
+   "sets": [
+    {
+     "name": "Grassy Seed Impish",
+     "alignment": "Impish",
+     "spread": {
+      "hp": 32,
+      "atk": 0,
+      "def": 32,
+      "spa": 0,
+      "spd": 2,
+      "spe": 0
+     },
+     "item": "Grassy Seed",
+     "ability": "Clear Body",
+     "moves": [
+      "Body Press",
+      "Iron Defense",
+      "Protect",
+      "Rock Slide"
+     ],
+     "weight": 0.938,
+     "spread_source": "assumed"
+    }
+   ],
+   "teammates": [
+    {
+     "pokemon_id": "rillaboom",
+     "share": 0.8974
     },
     {
-     "pokemon_id": "farigiraf",
-     "share": 0.1429
+     "pokemon_id": "incineroar",
+     "share": 0.7436
+    },
+    {
+     "pokemon_id": "raichu-mega-y",
+     "share": 0.6667
+    },
+    {
+     "pokemon_id": "floette-eternal-mega",
+     "share": 0.641
+    },
+    {
+     "pokemon_id": "basculegion-m",
+     "share": 0.5897
+    },
+    {
+     "pokemon_id": "primarina",
+     "share": 0.1795
+    },
+    {
+     "pokemon_id": "garchomp-mega-z",
+     "share": 0.1282
+    },
+    {
+     "pokemon_id": "heatran",
+     "share": 0.1026
+    },
+    {
+     "pokemon_id": "regidrago",
+     "share": 0.1026
+    },
+    {
+     "pokemon_id": "regieleki",
+     "share": 0.0769
+    },
+    {
+     "pokemon_id": "charizard-mega-y",
+     "share": 0.0769
+    },
+    {
+     "pokemon_id": "sneasler",
+     "share": 0.0769
+    }
+   ]
+  },
+  "indeedee-m": {
+   "name": "Indeedee",
+   "usage": 1.37,
+   "sets": [
+    {
+     "name": "Choice Scarf Modest",
+     "alignment": "Modest",
+     "spread": {
+      "hp": 2,
+      "atk": 0,
+      "def": 0,
+      "spa": 32,
+      "spd": 0,
+      "spe": 32
+     },
+     "item": "Choice Scarf",
+     "ability": "Psychic Surge",
+     "moves": [
+      "Expanding Force",
+      "Terrain Pulse",
+      "Tri Attack",
+      "Trick"
+     ],
+     "weight": 0.462,
+     "spread_source": "ladder (2026-10 ladder 1760+)"
+    },
+    {
+     "name": "Focus Sash Timid",
+     "alignment": "Timid",
+     "spread": {
+      "hp": 2,
+      "atk": 0,
+      "def": 0,
+      "spa": 32,
+      "spd": 0,
+      "spe": 32
+     },
+     "item": "Focus Sash",
+     "ability": "Psychic Surge",
+     "moves": [
+      "Expanding Force",
+      "Hyper Voice",
+      "Imprison",
+      "Trick Room"
+     ],
+     "weight": 0.346,
+     "spread_source": "ladder (2026-10 ladder 1760+)"
+    },
+    {
+     "name": "Rocky Helmet Hasty",
+     "alignment": "Hasty",
+     "spread": {
+      "hp": 2,
+      "atk": 0,
+      "def": 0,
+      "spa": 32,
+      "spd": 0,
+      "spe": 32
+     },
+     "item": "Rocky Helmet",
+     "ability": "Psychic Surge",
+     "moves": [
+      "Expanding Force",
+      "Helping Hand",
+      "Hyper Voice",
+      "Protect"
+     ],
+     "weight": 0.192,
+     "spread_source": "assumed"
+    }
+   ],
+   "teammates": [
+    {
+     "pokemon_id": "sneasler",
+     "share": 0.4737
+    },
+    {
+     "pokemon_id": "regidrago",
+     "share": 0.2895
+    },
+    {
+     "pokemon_id": "whimsicott",
+     "share": 0.2368
+    },
+    {
+     "pokemon_id": "floette-eternal-mega",
+     "share": 0.1842
+    },
+    {
+     "pokemon_id": "rillaboom",
+     "share": 0.1842
+    },
+    {
+     "pokemon_id": "staraptor-mega",
+     "share": 0.1842
+    },
+    {
+     "pokemon_id": "incineroar",
+     "share": 0.1316
+    },
+    {
+     "pokemon_id": "gardevoir-mega",
+     "share": 0.1316
+    },
+    {
+     "pokemon_id": "milotic",
+     "share": 0.1316
+    },
+    {
+     "pokemon_id": "latios",
+     "share": 0.1316
+    },
+    {
+     "pokemon_id": "charizard-mega-y",
+     "share": 0.1316
+    },
+    {
+     "pokemon_id": "tatsugiri-mega",
+     "share": 0.1053
     }
    ]
   },
   "torkoal": {
    "name": "Torkoal",
-   "usage": 1.25,
+   "usage": 1.29,
    "sets": [
     {
      "name": "Charcoal Quiet",
@@ -6693,7 +6793,7 @@
       "Protect",
       "Weather Ball"
      ],
-     "weight": 0.727,
+     "weight": 0.714,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     },
     {
@@ -6715,7 +6815,7 @@
       "Protect",
       "Weather Ball"
      ],
-     "weight": 0.182,
+     "weight": 0.214,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     },
     {
@@ -6737,7 +6837,7 @@
       "Eruption",
       "Heat Wave"
      ],
-     "weight": 0.091,
+     "weight": 0.071,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     }
    ],
@@ -6748,34 +6848,30 @@
     },
     {
      "pokemon_id": "rillaboom",
-     "share": 0.2222
-    },
-    {
-     "pokemon_id": "primarina",
-     "share": 0.1852
-    },
-    {
-     "pokemon_id": "regidrago",
-     "share": 0.1852
+     "share": 0.3333
     },
     {
      "pokemon_id": "indeedee-f",
-     "share": 0.1852
+     "share": 0.1944
     },
     {
-     "pokemon_id": "whimsicott",
-     "share": 0.1481
+     "pokemon_id": "primarina",
+     "share": 0.1944
     },
     {
      "pokemon_id": "kingambit",
-     "share": 0.1481
-    },
-    {
-     "pokemon_id": "armarouge",
-     "share": 0.1481
+     "share": 0.1389
     },
     {
      "pokemon_id": "heatran-mega",
+     "share": 0.1389
+    },
+    {
+     "pokemon_id": "regidrago",
+     "share": 0.1389
+    },
+    {
+     "pokemon_id": "whimsicott",
      "share": 0.1111
     },
     {
@@ -6783,119 +6879,23 @@
      "share": 0.1111
     },
     {
-     "pokemon_id": "sneasler",
+     "pokemon_id": "camerupt-mega",
      "share": 0.1111
     },
     {
      "pokemon_id": "sylveon",
      "share": 0.1111
-    }
-   ]
-  },
-  "regirock": {
-   "name": "Regirock",
-   "usage": 1.25,
-   "sets": [
-    {
-     "name": "Grassy Seed Impish",
-     "alignment": "Impish",
-     "spread": {
-      "hp": 32,
-      "atk": 0,
-      "def": 32,
-      "spa": 0,
-      "spd": 2,
-      "spe": 0
-     },
-     "item": "Grassy Seed",
-     "ability": "Clear Body",
-     "moves": [
-      "Body Press",
-      "Iron Defense",
-      "Protect",
-      "Rock Slide"
-     ],
-     "weight": 0.909,
-     "spread_source": "assumed"
-    }
-   ],
-   "teammates": [
-    {
-     "pokemon_id": "rillaboom",
-     "share": 0.8519
     },
     {
-     "pokemon_id": "incineroar",
-     "share": 0.7407
-    },
-    {
-     "pokemon_id": "raichu-mega-y",
-     "share": 0.6296
-    },
-    {
-     "pokemon_id": "floette-eternal-mega",
-     "share": 0.5926
-    },
-    {
-     "pokemon_id": "basculegion-m",
-     "share": 0.5926
-    },
-    {
-     "pokemon_id": "primarina",
-     "share": 0.1852
-    },
-    {
-     "pokemon_id": "garchomp-mega-z",
-     "share": 0.1481
-    },
-    {
-     "pokemon_id": "regidrago",
+     "pokemon_id": "armarouge",
      "share": 0.1111
-    },
-    {
-     "pokemon_id": "regieleki",
-     "share": 0.1111
-    },
-    {
-     "pokemon_id": "charizard-mega-y",
-     "share": 0.1111
-    },
-    {
-     "pokemon_id": "heatran",
-     "share": 0.1111
-    },
-    {
-     "pokemon_id": "regigigas",
-     "share": 0.0741
     }
    ]
   },
   "glimmora": {
    "name": "Glimmora",
-   "usage": 1.25,
+   "usage": 1.26,
    "sets": [
-    {
-     "name": "Life Orb Modest",
-     "alignment": "Modest",
-     "spread": {
-      "hp": 2,
-      "atk": 0,
-      "def": 0,
-      "spa": 32,
-      "spd": 0,
-      "spe": 32
-     },
-     "item": "Life Orb",
-     "ability": "Toxic Debris",
-     "moves": [
-      "Earth Power",
-      "Power Gem",
-      "Sludge Bomb",
-      "Spiky Shield"
-     ],
-     "weight": 0.35,
-     "spread_source": "ladder (2026-10 ladder 1760+)"
-    },
     {
      "name": "Focus Sash Modest",
      "alignment": "Modest",
@@ -6915,7 +6915,7 @@
       "Sludge Bomb",
       "Spiky Shield"
      ],
-     "weight": 0.35,
+     "weight": 0.346,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     },
     {
@@ -6932,69 +6932,213 @@
      "item": "Focus Sash",
      "ability": "Toxic Debris",
      "moves": [
+      "Earth Power",
       "Mortal Spin",
+      "Power Gem",
+      "Spiky Shield"
+     ],
+     "weight": 0.346,
+     "spread_source": "ladder (2026-10 ladder 1760+)"
+    },
+    {
+     "name": "Life Orb Modest",
+     "alignment": "Modest",
+     "spread": {
+      "hp": 2,
+      "atk": 0,
+      "def": 0,
+      "spa": 32,
+      "spd": 0,
+      "spe": 32
+     },
+     "item": "Life Orb",
+     "ability": "Toxic Debris",
+     "moves": [
+      "Earth Power",
       "Power Gem",
       "Sludge Bomb",
       "Spiky Shield"
      ],
-     "weight": 0.3,
+     "weight": 0.308,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     }
    ],
    "teammates": [
     {
-     "pokemon_id": "whimsicott",
-     "share": 0.5556
+     "pokemon_id": "dondozo",
+     "share": 0.5143
     },
     {
-     "pokemon_id": "dondozo",
-     "share": 0.4815
+     "pokemon_id": "whimsicott",
+     "share": 0.5143
     },
     {
      "pokemon_id": "tatsugiri-mega",
-     "share": 0.3333
+     "share": 0.3429
     },
     {
      "pokemon_id": "regidrago",
-     "share": 0.2963
+     "share": 0.3143
     },
     {
      "pokemon_id": "staraptor-mega",
-     "share": 0.2593
-    },
-    {
-     "pokemon_id": "froslass-mega",
-     "share": 0.2222
-    },
-    {
-     "pokemon_id": "garchomp",
-     "share": 0.1852
+     "share": 0.2286
     },
     {
      "pokemon_id": "charizard-mega-y",
-     "share": 0.1852
+     "share": 0.2
+    },
+    {
+     "pokemon_id": "froslass-mega",
+     "share": 0.2
     },
     {
      "pokemon_id": "rillaboom",
-     "share": 0.1852
+     "share": 0.2
     },
     {
-     "pokemon_id": "regieleki",
-     "share": 0.1481
+     "pokemon_id": "indeedee-f",
+     "share": 0.1429
+    },
+    {
+     "pokemon_id": "garchomp",
+     "share": 0.1429
+    },
+    {
+     "pokemon_id": "incineroar",
+     "share": 0.1429
+    },
+    {
+     "pokemon_id": "heatran",
+     "share": 0.1143
+    }
+   ]
+  },
+  "typhlosion-hisui": {
+   "name": "Typhlosion-Hisui",
+   "usage": 1.22,
+   "sets": [
+    {
+     "name": "Choice Specs Timid",
+     "alignment": "Timid",
+     "spread": {
+      "hp": 2,
+      "atk": 0,
+      "def": 0,
+      "spa": 32,
+      "spd": 0,
+      "spe": 32
+     },
+     "item": "Choice Specs",
+     "ability": "Blaze",
+     "moves": [
+      "Eruption",
+      "Fire Blast",
+      "Focus Blast",
+      "Shadow Ball"
+     ],
+     "weight": 0.462,
+     "spread_source": "assumed"
+    },
+    {
+     "name": "Choice Scarf Modest",
+     "alignment": "Modest",
+     "spread": {
+      "hp": 2,
+      "atk": 0,
+      "def": 0,
+      "spa": 32,
+      "spd": 0,
+      "spe": 32
+     },
+     "item": "Choice Scarf",
+     "ability": "Blaze",
+     "moves": [
+      "Eruption",
+      "Overheat",
+      "Shadow Ball",
+      "Will-O-Wisp"
+     ],
+     "weight": 0.346,
+     "spread_source": "assumed"
+    },
+    {
+     "name": "Choice Scarf Timid",
+     "alignment": "Timid",
+     "spread": {
+      "hp": 2,
+      "atk": 0,
+      "def": 0,
+      "spa": 32,
+      "spd": 0,
+      "spe": 32
+     },
+     "item": "Choice Scarf",
+     "ability": "Blaze",
+     "moves": [
+      "Curse",
+      "Eruption",
+      "Shadow Ball",
+      "Will-O-Wisp"
+     ],
+     "weight": 0.192,
+     "spread_source": "assumed"
+    }
+   ],
+   "teammates": [
+    {
+     "pokemon_id": "whimsicott",
+     "share": 0.6471
+    },
+    {
+     "pokemon_id": "regidrago",
+     "share": 0.5294
     },
     {
      "pokemon_id": "primarina",
-     "share": 0.1111
+     "share": 0.3235
     },
     {
-     "pokemon_id": "kingambit",
-     "share": 0.1111
+     "pokemon_id": "sneasler",
+     "share": 0.2941
+    },
+    {
+     "pokemon_id": "glimmora-mega",
+     "share": 0.2941
+    },
+    {
+     "pokemon_id": "dondozo",
+     "share": 0.1765
+    },
+    {
+     "pokemon_id": "staraptor-mega",
+     "share": 0.1471
+    },
+    {
+     "pokemon_id": "rillaboom",
+     "share": 0.1471
+    },
+    {
+     "pokemon_id": "swampert-mega",
+     "share": 0.1176
+    },
+    {
+     "pokemon_id": "pelipper",
+     "share": 0.1176
+    },
+    {
+     "pokemon_id": "meganium-mega",
+     "share": 0.1176
+    },
+    {
+     "pokemon_id": "latios-mega",
+     "share": 0.1176
     }
    ]
   },
   "dragapult": {
    "name": "Dragapult",
-   "usage": 1.16,
+   "usage": 1.19,
    "sets": [
     {
      "name": "Choice Band Jolly",
@@ -7015,7 +7159,29 @@
       "Psychic Fangs",
       "U-turn"
      ],
-     "weight": 0.55,
+     "weight": 0.615,
+     "spread_source": "ladder (2026-10 ladder 1760+)"
+    },
+    {
+     "name": "Life Orb Modest",
+     "alignment": "Modest",
+     "spread": {
+      "hp": 2,
+      "atk": 0,
+      "def": 0,
+      "spa": 32,
+      "spd": 0,
+      "spe": 32
+     },
+     "item": "Life Orb",
+     "ability": "Clear Body",
+     "moves": [
+      "Draco Meteor",
+      "Light Screen",
+      "Shadow Ball",
+      "Will-O-Wisp"
+     ],
+     "weight": 0.192,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     },
     {
@@ -7037,189 +7203,67 @@
       "Psychic Fangs",
       "U-turn"
      ],
-     "weight": 0.25,
+     "weight": 0.192,
      "spread_source": "assumed"
-    },
-    {
-     "name": "Life Orb Modest",
-     "alignment": "Modest",
-     "spread": {
-      "hp": 2,
-      "atk": 0,
-      "def": 0,
-      "spa": 32,
-      "spd": 0,
-      "spe": 32
-     },
-     "item": "Life Orb",
-     "ability": "Clear Body",
-     "moves": [
-      "Draco Meteor",
-      "Light Screen",
-      "Shadow Ball",
-      "Will-O-Wisp"
-     ],
-     "weight": 0.2,
-     "spread_source": "ladder (2026-10 ladder 1760+)"
     }
    ],
    "teammates": [
     {
      "pokemon_id": "rillaboom",
-     "share": 0.76
+     "share": 0.7273
     },
     {
      "pokemon_id": "heatran",
-     "share": 0.4
+     "share": 0.4545
     },
     {
      "pokemon_id": "primarina",
-     "share": 0.36
-    },
-    {
-     "pokemon_id": "staraptor-mega",
-     "share": 0.2
-    },
-    {
-     "pokemon_id": "farigiraf",
-     "share": 0.2
-    },
-    {
-     "pokemon_id": "incineroar",
-     "share": 0.2
-    },
-    {
-     "pokemon_id": "glimmora-mega",
-     "share": 0.16
+     "share": 0.3333
     },
     {
      "pokemon_id": "sneasler",
-     "share": 0.16
+     "share": 0.2424
+    },
+    {
+     "pokemon_id": "staraptor-mega",
+     "share": 0.2424
+    },
+    {
+     "pokemon_id": "milotic",
+     "share": 0.1818
     },
     {
      "pokemon_id": "regieleki",
-     "share": 0.16
-    },
-    {
-     "pokemon_id": "indeedee-f",
-     "share": 0.12
-    },
-    {
-     "pokemon_id": "sylveon",
-     "share": 0.12
-    },
-    {
-     "pokemon_id": "camerupt-mega",
-     "share": 0.12
-    }
-   ]
-  },
-  "delphox-mega": {
-   "name": "Mega Delphox",
-   "usage": 1.16,
-   "sets": [
-    {
-     "name": "Delphoxite Timid",
-     "alignment": "Timid",
-     "spread": {
-      "hp": 9,
-      "atk": 0,
-      "def": 14,
-      "spa": 11,
-      "spd": 0,
-      "spe": 32
-     },
-     "item": "Delphoxite",
-     "ability": "Levitate",
-     "moves": [
-      "Heat Wave",
-      "Nasty Plot",
-      "Protect",
-      "Psychic"
-     ],
-     "weight": 0.92,
-     "spread_source": "ladder (2026-10 ladder 1760+)"
-    }
-   ],
-   "teammates": [
-    {
-     "pokemon_id": "sneasler",
-     "share": 0.48
-    },
-    {
-     "pokemon_id": "kingambit",
-     "share": 0.4
-    },
-    {
-     "pokemon_id": "regidrago",
-     "share": 0.36
-    },
-    {
-     "pokemon_id": "whimsicott",
-     "share": 0.32
-    },
-    {
-     "pokemon_id": "rillaboom",
-     "share": 0.32
-    },
-    {
-     "pokemon_id": "gholdengo",
-     "share": 0.28
-    },
-    {
-     "pokemon_id": "staraptor-mega",
-     "share": 0.24
-    },
-    {
-     "pokemon_id": "incineroar",
-     "share": 0.24
-    },
-    {
-     "pokemon_id": "sinistcha",
-     "share": 0.24
+     "share": 0.1818
     },
     {
      "pokemon_id": "farigiraf",
-     "share": 0.16
+     "share": 0.1818
     },
     {
-     "pokemon_id": "basculegion-m",
-     "share": 0.16
+     "pokemon_id": "indeedee-f",
+     "share": 0.1515
     },
     {
-     "pokemon_id": "floette-eternal-mega",
-     "share": 0.16
+     "pokemon_id": "glimmora-mega",
+     "share": 0.1515
+    },
+    {
+     "pokemon_id": "incineroar",
+     "share": 0.1515
+    },
+    {
+     "pokemon_id": "gardevoir-mega",
+     "share": 0.1212
     }
    ]
   },
-  "regigigas": {
-   "name": "Regigigas",
+  "cobalion": {
+   "name": "Cobalion",
    "usage": 1.11,
    "sets": [
     {
-     "name": "Assault Vest Adamant",
-     "alignment": "Adamant",
-     "spread": {
-      "hp": 2,
-      "atk": 32,
-      "def": 0,
-      "spa": 0,
-      "spd": 0,
-      "spe": 32
-     },
-     "item": "Assault Vest",
-     "ability": "Slow Start",
-     "moves": [
-      "Heavy Slam",
-      "High Horsepower",
-      "Knock Off",
-      "Thunder"
-     ],
-     "weight": 0.667,
-     "spread_source": "assumed"
-    },
-    {
-     "name": "Sitrus Berry Impish",
+     "name": "Grassy Seed Impish",
      "alignment": "Impish",
      "spread": {
       "hp": 32,
@@ -7229,20 +7273,20 @@
       "spd": 2,
       "spe": 0
      },
-     "item": "Sitrus Berry",
-     "ability": "Slow Start",
+     "item": "Grassy Seed",
+     "ability": "Justified",
      "moves": [
-      "Crush Grip",
-      "Protect",
-      "Thunder Wave",
-      "Wide Guard"
+      "Body Press",
+      "Iron Defense",
+      "Iron Head",
+      "Protect"
      ],
-     "weight": 0.167,
+     "weight": 0.722,
      "spread_source": "assumed"
     },
     {
-     "name": "Life Orb Adamant",
-     "alignment": "Adamant",
+     "name": "Life Orb Jolly",
+     "alignment": "Jolly",
      "spread": {
       "hp": 2,
       "atk": 32,
@@ -7252,171 +7296,93 @@
       "spe": 32
      },
      "item": "Life Orb",
-     "ability": "Slow Start",
+     "ability": "Justified",
      "moves": [
-      "Double-Edge",
-      "Drain Punch",
-      "High Horsepower",
-      "Protect"
+      "Iron Head",
+      "Protect",
+      "Sacred Sword",
+      "Zen Headbutt"
      ],
      "weight": 0.167,
      "spread_source": "assumed"
+    },
+    {
+     "name": "Grassy Seed Jolly",
+     "alignment": "Jolly",
+     "spread": {
+      "hp": 2,
+      "atk": 32,
+      "def": 0,
+      "spa": 0,
+      "spd": 0,
+      "spe": 32
+     },
+     "item": "Grassy Seed",
+     "ability": "Justified",
+     "moves": [
+      "Body Press",
+      "Iron Defense",
+      "Iron Head",
+      "Protect"
+     ],
+     "weight": 0.111,
+     "spread_source": "assumed"
     }
    ],
    "teammates": [
     {
-     "pokemon_id": "whimsicott",
-     "share": 0.4583
-    },
-    {
-     "pokemon_id": "indeedee-f",
-     "share": 0.25
-    },
-    {
-     "pokemon_id": "heatran-mega",
-     "share": 0.2083
-    },
-    {
-     "pokemon_id": "sneasler",
-     "share": 0.2083
-    },
-    {
-     "pokemon_id": "regieleki",
-     "share": 0.1667
-    },
-    {
-     "pokemon_id": "tatsugiri-mega",
-     "share": 0.1667
+     "pokemon_id": "rillaboom",
+     "share": 0.6774
     },
     {
      "pokemon_id": "incineroar",
-     "share": 0.1667
+     "share": 0.3871
     },
     {
-     "pokemon_id": "basculegion-m",
-     "share": 0.125
-    },
-    {
-     "pokemon_id": "regidrago",
-     "share": 0.125
-    },
-    {
-     "pokemon_id": "dondozo",
-     "share": 0.125
-    },
-    {
-     "pokemon_id": "rillaboom",
-     "share": 0.125
-    },
-    {
-     "pokemon_id": "glimmora-mega",
-     "share": 0.125
-    }
-   ]
-  },
-  "sceptile-mega": {
-   "name": "Mega Sceptile",
-   "usage": 1.06,
-   "sets": [
-    {
-     "name": "Sceptilite Timid",
-     "alignment": "Timid",
-     "spread": {
-      "hp": 2,
-      "atk": 0,
-      "def": 0,
-      "spa": 32,
-      "spd": 0,
-      "spe": 32
-     },
-     "item": "Sceptilite",
-     "ability": "Lightning Rod",
-     "moves": [
-      "Detect",
-      "Dragon Pulse",
-      "Earth Power",
-      "Energy Ball"
-     ],
-     "weight": 0.783,
-     "spread_source": "assumed"
-    },
-    {
-     "name": "Sceptilite Modest",
-     "alignment": "Modest",
-     "spread": {
-      "hp": 2,
-      "atk": 0,
-      "def": 0,
-      "spa": 32,
-      "spd": 0,
-      "spe": 32
-     },
-     "item": "Sceptilite",
-     "ability": "Lightning Rod",
-     "moves": [
-      "Dragon Pulse",
-      "Earth Power",
-      "Leaf Storm",
-      "Protect"
-     ],
-     "weight": 0.217,
-     "spread_source": "assumed"
-    }
-   ],
-   "teammates": [
-    {
-     "pokemon_id": "sneasler",
-     "share": 0.5652
-    },
-    {
-     "pokemon_id": "gardevoir-mega",
-     "share": 0.4348
-    },
-    {
-     "pokemon_id": "indeedee-f",
-     "share": 0.4348
-    },
-    {
-     "pokemon_id": "heatran",
-     "share": 0.2609
-    },
-    {
-     "pokemon_id": "regieleki",
-     "share": 0.1739
-    },
-    {
-     "pokemon_id": "rillaboom",
-     "share": 0.1739
+     "pokemon_id": "whimsicott",
+     "share": 0.2903
     },
     {
      "pokemon_id": "ninetales-alola",
-     "share": 0.087
+     "share": 0.2581
     },
     {
-     "pokemon_id": "basculegion-m",
-     "share": 0.087
+     "pokemon_id": "gengar-mega",
+     "share": 0.2581
     },
     {
-     "pokemon_id": "farigiraf",
-     "share": 0.087
+     "pokemon_id": "latias",
+     "share": 0.2258
     },
     {
-     "pokemon_id": "froslass-mega",
-     "share": 0.087
+     "pokemon_id": "primarina",
+     "share": 0.2258
     },
     {
-     "pokemon_id": "staraptor-mega",
-     "share": 0.087
+     "pokemon_id": "heatran",
+     "share": 0.1935
     },
     {
-     "pokemon_id": "regidrago",
-     "share": 0.087
+     "pokemon_id": "raichu-mega-y",
+     "share": 0.1935
+    },
+    {
+     "pokemon_id": "regieleki",
+     "share": 0.1613
+    },
+    {
+     "pokemon_id": "tatsugiri-mega",
+     "share": 0.129
+    },
+    {
+     "pokemon_id": "archaludon",
+     "share": 0.0968
     }
    ]
   },
   "toxapex": {
    "name": "Toxapex",
-   "usage": 1.06,
+   "usage": 1.11,
    "sets": [
     {
      "name": "Leftovers Bold",
@@ -7437,7 +7403,7 @@
       "Toxic",
       "Wide Guard"
      ],
-     "weight": 0.6,
+     "weight": 0.577,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     },
     {
@@ -7459,7 +7425,7 @@
       "Toxic",
       "Wide Guard"
      ],
-     "weight": 0.25,
+     "weight": 0.308,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     },
     {
@@ -7481,158 +7447,158 @@
       "Toxic",
       "Wide Guard"
      ],
-     "weight": 0.15,
+     "weight": 0.115,
      "spread_source": "assumed"
     }
    ],
    "teammates": [
     {
      "pokemon_id": "incineroar",
-     "share": 0.5652
+     "share": 0.5484
     },
     {
      "pokemon_id": "garchomp",
-     "share": 0.4348
+     "share": 0.4839
     },
     {
      "pokemon_id": "rillaboom",
-     "share": 0.3478
+     "share": 0.3871
     },
     {
      "pokemon_id": "heatran",
-     "share": 0.3478
-    },
-    {
-     "pokemon_id": "charizard-mega-y",
-     "share": 0.3043
-    },
-    {
-     "pokemon_id": "sneasler",
-     "share": 0.2609
+     "share": 0.3548
     },
     {
      "pokemon_id": "froslass-mega",
-     "share": 0.2609
+     "share": 0.3226
+    },
+    {
+     "pokemon_id": "charizard-mega-y",
+     "share": 0.2903
+    },
+    {
+     "pokemon_id": "sneasler",
+     "share": 0.2581
     },
     {
      "pokemon_id": "venusaur",
-     "share": 0.2174
+     "share": 0.1935
     },
     {
-     "pokemon_id": "sinistcha",
-     "share": 0.1739
-    },
-    {
-     "pokemon_id": "talonflame",
-     "share": 0.1739
+     "pokemon_id": "regieleki",
+     "share": 0.1613
     },
     {
      "pokemon_id": "sylveon",
-     "share": 0.1739
+     "share": 0.1613
+    },
+    {
+     "pokemon_id": "ninetales-alola",
+     "share": 0.129
     },
     {
      "pokemon_id": "garchomp-mega-z",
-     "share": 0.1304
+     "share": 0.129
     }
    ]
   },
-  "dragonite-mega": {
-   "name": "Mega Dragonite",
-   "usage": 1.02,
+  "scovillain-mega": {
+   "name": "Mega Scovillain",
+   "usage": 1.08,
    "sets": [
     {
-     "name": "Dragoninite Modest",
-     "alignment": "Modest",
+     "name": "Scovillainite Bold",
+     "alignment": "Bold",
      "spread": {
-      "hp": 2,
+      "hp": 32,
       "atk": 0,
-      "def": 0,
-      "spa": 32,
-      "spd": 0,
-      "spe": 32
+      "def": 15,
+      "spa": 0,
+      "spd": 15,
+      "spe": 4
      },
-     "item": "Dragoninite",
-     "ability": "Multiscale",
+     "item": "Scovillainite",
+     "ability": "Spicy Spray",
      "moves": [
-      "Dragon Pulse",
-      "Flamethrower",
+      "Leech Seed",
+      "Overheat",
       "Protect",
-      "Tailwind"
+      "Rage Powder"
      ],
-     "weight": 0.773,
+     "weight": 0.533,
      "spread_source": "ladder (2026-10 ladder 1760+)"
     },
     {
-     "name": "Dragoninite Timid",
-     "alignment": "Timid",
+     "name": "Scovillainite Calm",
+     "alignment": "Calm",
      "spread": {
-      "hp": 2,
+      "hp": 32,
       "atk": 0,
-      "def": 0,
-      "spa": 32,
-      "spd": 0,
-      "spe": 32
+      "def": 14,
+      "spa": 0,
+      "spd": 20,
+      "spe": 0
      },
-     "item": "Dragoninite",
-     "ability": "Multiscale",
+     "item": "Scovillainite",
+     "ability": "Spicy Spray",
      "moves": [
-      "Dragon Pulse",
-      "Heat Wave",
+      "Leech Seed",
+      "Overheat",
       "Protect",
-      "Tailwind"
+      "Rage Powder"
      ],
-     "weight": 0.182,
-     "spread_source": "assumed"
+     "weight": 0.433,
+     "spread_source": "ladder (2026-10 ladder 1760+)"
     }
    ],
    "teammates": [
     {
-     "pokemon_id": "sneasler",
-     "share": 0.4545
-    },
-    {
      "pokemon_id": "rillaboom",
-     "share": 0.4091
+     "share": 0.4
     },
     {
      "pokemon_id": "basculegion-m",
-     "share": 0.3636
+     "share": 0.3667
     },
     {
-     "pokemon_id": "kingambit",
-     "share": 0.3182
+     "pokemon_id": "sneasler",
+     "share": 0.3
     },
     {
-     "pokemon_id": "incineroar",
-     "share": 0.2273
+     "pokemon_id": "heatran",
+     "share": 0.3
     },
     {
-     "pokemon_id": "regieleki",
-     "share": 0.2273
+     "pokemon_id": "regidrago",
+     "share": 0.2667
     },
     {
      "pokemon_id": "whimsicott",
-     "share": 0.1818
+     "share": 0.2333
     },
     {
-     "pokemon_id": "gholdengo",
-     "share": 0.1818
+     "pokemon_id": "regieleki",
+     "share": 0.2333
+    },
+    {
+     "pokemon_id": "pelipper",
+     "share": 0.2
+    },
+    {
+     "pokemon_id": "archaludon",
+     "share": 0.2
+    },
+    {
+     "pokemon_id": "kingambit",
+     "share": 0.2
     },
     {
      "pokemon_id": "froslass-mega",
-     "share": 0.1818
+     "share": 0.2
     },
     {
-     "pokemon_id": "arcanine-hisui",
-     "share": 0.1818
-    },
-    {
-     "pokemon_id": "farigiraf",
-     "share": 0.1364
-    },
-    {
-     "pokemon_id": "primarina",
-     "share": 0.1364
+     "pokemon_id": "gholdengo",
+     "share": 0.1333
     }
    ]
   }

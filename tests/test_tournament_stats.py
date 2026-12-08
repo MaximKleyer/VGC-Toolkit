@@ -49,6 +49,9 @@ def test_aggregate_win_rates_teammates_and_matchups():
     assert mons["sneasler"]["matchups"][-1][1] == 100.0
     pair = next(p for p in out["pairs"] if p["mons"] == ["incineroar", "sneasler"])
     assert pair["win_rate"] == 75.0 and pair["usage"] == 50.0
+    best, worst = out["sixes"]
+    assert sorted(best["mons"]) == sorted(SIX_A) and best["teams"] == 10 and best["win_rate"] == 75.0
+    assert best["top8"] == 10 and best["best"] == 1 and worst["top8"] == 0 and best["score"] > worst["score"]
 
 
 def test_endpoint_shapes():

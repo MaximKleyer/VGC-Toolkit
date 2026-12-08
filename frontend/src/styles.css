@@ -1755,3 +1755,4 @@ table.pretty tbody tr:hover td { background: var(--accent-soft); }
 @media (max-width: 1000px) { .rp-setup { grid-template-columns: 1fr; } .rp-actions { padding-top: 0; } }
 .rp-send { display: inline-flex; gap: 4px; }
 .rp-send button { padding: 3px 9px; font-size: 11px; }
+.ts-six .mono.small { min-width: 64px; }
