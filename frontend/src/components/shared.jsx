@@ -713,6 +713,10 @@ const SPRITE_FIXES = {
   'mime-jr': 'mimejr',
   'porygon-z': 'porygonz',
   'ho-oh': 'hooh',
+  'indeedee-m': 'indeedee',
+  'floette-eternal-mega': 'floette-mega',
+  'tatsugiri-mega': 'tatsugiri-curlymega',
+  'meowstic-m-mega': 'meowstic-mmega',
 };
 
 export function spriteId(id) {
@@ -725,33 +729,39 @@ export function spriteId(id) {
     .replace(/^meowstic-m$/, 'meowstic');
 }
 
-// Candidate sprite names, most-likely first. Showdown's filename
-// conventions vary (suffix joined, all punctuation stripped), and brand-new
-// Champions/Z-A megas may not exist at all — those fall back to the base
-// form's sprite rather than a placeholder.
-function spriteCandidates(id) {
+// Sprite addresses to try, best first. Showdown's file names vary (suffix joined,
+// all punctuation stripped) and its folders don't all hold the same Pokémon: the
+// newest Megas are only in gen5/ or as an animated ani/ gif. Every folder is tried
+// for the exact form before falling back to the base form's sprite.
+const SPRITE_BASE = 'https://play.pokemonshowdown.com/sprites';
+// Showdown's home/ image for these is a blank Poké Ball placeholder.
+const HOME_PLACEHOLDER = new Set(['floette-eternal']);
+export function spriteUrls(id) {
   const sid = spriteId(id);
   const names = [sid];
   const parts = sid.split('-');
   if (parts.length >= 3) names.push(`${parts[0]}-${parts.slice(1).join('')}`);
   if (parts.length >= 2) names.push(parts.join(''));
+  const urls = [];
+  const stills = (n) => {
+    if (!HOME_PLACEHOLDER.has(n)) urls.push(`${SPRITE_BASE}/home/${n}.png`);
+    urls.push(`${SPRITE_BASE}/dex/${n}.png`);
+  };
+  names.forEach(stills);
+  for (const n of names) urls.push(`${SPRITE_BASE}/gen5/${n}.png`, `${SPRITE_BASE}/ani/${n}.gif`);
   if (/-mega/.test(id)) {
-    // New megas missing from the CDN fall back to the base form's sprite.
-    names.push(spriteId(id.replace(/-mega(-[xyz])?$/, '')));
+    const base = spriteId(id.replace(/-mega(-[xyz])?$/, ''));
+    stills(base);
+    urls.push(`${SPRITE_BASE}/gen5/${base}.png`);
   }
-  return [...new Set(names)];
+  return [...new Set(urls)];
 }
 
 export function Sprite({ id, size = 72, title }) {
   const [stage, setStage] = useState(0);
   useEffect(() => setStage(0), [id]);
   if (!id) return null;
-  const urls = [];
-  for (const n of spriteCandidates(id)) {
-    urls.push(`https://play.pokemonshowdown.com/sprites/home/${n}.png`);
-    urls.push(`https://play.pokemonshowdown.com/sprites/dex/${n}.png`);
-  }
-  urls.push(`https://play.pokemonshowdown.com/sprites/gen5/${spriteId(id)}.png`);
+  const urls = spriteUrls(id);
   if (stage >= urls.length)
     return (
       <div className="sprite-fallback" title={title || undefined}

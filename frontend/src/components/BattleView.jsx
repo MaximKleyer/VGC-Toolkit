@@ -8,19 +8,31 @@ import { TypeChip, FieldEffects, ItemIcon } from './shared.jsx';
 
 export const toID = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 // Showdown species name -> sprite file id ("Charizard-Mega-Y" -> "charizard-megay").
-export function psSpriteId(species) {
+// A few names carry a hyphen that isn't a form ("Kommo-o", "Porygon-Z" -> "kommoo", "porygonz").
+const HYPHEN_NAMES = ['kommoo', 'hakamoo', 'jangmoo', 'porygonz', 'hooh', 'tinglu', 'chienpao', 'wochien', 'chiyu'];
+const spriteParts = (species) => {
   const s = String(species || '');
+  const whole = toID(s);
+  const plain = HYPHEN_NAMES.find((n) => whole.startsWith(n));
+  if (plain) return [plain, whole.slice(plain.length)];
   const i = s.indexOf('-');
-  return i < 0 ? toID(s) : `${toID(s.slice(0, i))}-${toID(s.slice(i + 1))}`;
+  return i < 0 ? [whole, ''] : [toID(s.slice(0, i)), toID(s.slice(i + 1))];
+};
+export function psSpriteId(species) {
+  const [base, form] = spriteParts(species);
+  return form ? `${base}-${form}` : base;
 }
 const SPRITES = 'https://play.pokemonshowdown.com/sprites';
 
+// The newest Megas have no back sprite (and some only an animated front one): the right
+// form seen from the front beats the base form seen from behind.
 export function BattleSprite({ species, back, size = 96, className = '' }) {
   const id = psSpriteId(species);
-  const base = toID(String(species).split('-')[0]);
+  const [base] = spriteParts(species);
+  const fronts = [`${SPRITES}/gen5/${id}.png`, `${SPRITES}/ani/${id}.gif`, `${SPRITES}/dex/${id}.png`, `${SPRITES}/home/${id}.png`];
   const urls = back
-    ? [`${SPRITES}/gen5-back/${id}.png`, `${SPRITES}/gen5-back/${base}.png`, `${SPRITES}/gen5/${id}.png`]
-    : [`${SPRITES}/gen5/${id}.png`, `${SPRITES}/home/${id}.png`, `${SPRITES}/gen5/${base}.png`];
+    ? [`${SPRITES}/gen5-back/${id}.png`, `${SPRITES}/ani-back/${id}.gif`, ...fronts, `${SPRITES}/gen5-back/${base}.png`]
+    : [...fronts, `${SPRITES}/gen5/${base}.png`];
   const [i, setI] = useState(0);
   useEffect(() => setI(0), [species, back]);
   if (i >= urls.length) {
