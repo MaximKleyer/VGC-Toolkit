@@ -60,7 +60,7 @@ class TestCoherentTeams:
         assert all(t["pokemon_id"] in meta for t in top["teammates"])
 
     def test_members_are_real_ladder_partners_of_the_seed(self):
-        meta = dataio.meta_sets()["pokemon"]
+        meta = dataio.meta_sets("M-B")["pokemon"]     # the same regulation the teams are built for
         hits = 0
         for s in range(20):
             members = practice.random_meta_team("M-B", seed=s)
