@@ -455,6 +455,7 @@ class MatchupMatrixRequest(BaseModel):
     trick_room: bool = False
     my_tailwind: bool = False
     their_tailwind: bool = False
+    entry_effects: bool = True      # Intimidate, Download, auras ... as both come in
     regulation: str = dataio.DEFAULT_REGULATION
 
 
@@ -466,7 +467,8 @@ def matchup_matrix_route(req: MatchupMatrixRequest):
         return matchup_matrix.matchup_matrix(
             [{"combatant": m.pokemon.to_combatant(), "moves": [x for x in m.moves if x]} for m in req.team],
             regulation=req.regulation, top_n=req.top_n, opponents=req.opponents or None,
-            trick_room=req.trick_room, my_tailwind=req.my_tailwind, their_tailwind=req.their_tailwind)
+            trick_room=req.trick_room, my_tailwind=req.my_tailwind, their_tailwind=req.their_tailwind,
+            entry_effects=req.entry_effects)
     except KeyError as e:
         raise HTTPException(status_code=404, detail=str(e))
 

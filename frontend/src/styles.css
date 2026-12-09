@@ -1803,3 +1803,16 @@ table.pretty tbody tr:hover td { background: var(--accent-soft); }
 .mx-line-table td { padding: 3px 8px 3px 0; border: none !important; background: none !important; vertical-align: middle; }
 .mx-line-table td:nth-child(2) { width: 34%; min-width: 130px; }
 @media (max-width: 1000px) { .mx-detail-cols { grid-template-columns: 1fr; } }
+.mx-effects { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+/* One-Pokémon matchup table: room between the columns, pills and bars that don't run together */
+.mx-single th, .mx-single td { padding-left: 14px; padding-right: 14px; text-align: left; }
+.mx-single td { padding-top: 9px; padding-bottom: 9px; }
+.mx-single th:first-child, .mx-single td:first-child { padding-right: 4px; width: 28px; }
+.mx-single th:nth-child(4), .mx-single th:nth-child(5) { width: 24%; }
+.mx-single td:nth-child(5) { border-left: 1px solid var(--border); }
+.mx-single td:nth-child(4), .mx-single td:nth-child(5) { padding-left: 18px; padding-right: 18px; }
+.mx-single .mx-best { gap: 6px 12px; min-width: 250px; }
+.mx-single .mx-best .move-pill { justify-self: start; }
+.mx-single .mx-best > .mono { justify-self: end; white-space: nowrap; color: var(--muted); }
+.mx-single .row-actions { justify-content: flex-end; }
+.mx-single .mon-cell { gap: 12px; }

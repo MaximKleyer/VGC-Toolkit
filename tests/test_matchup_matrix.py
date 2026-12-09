@@ -73,3 +73,57 @@ def test_endpoint():
     assert c.post("/api/matchup/matrix", json={**body, "opponents": ["not-a-pokemon"]}).json()["missing"] == ["not-a-pokemon"]
     bad = {**body, "team": [{"pokemon": {"pokemon_id": "missingno"}, "moves": []}]}
     assert c.post("/api/matchup/matrix", json=bad).status_code == 404
+
+
+# ---------- switch-in effects ----------
+
+def _mon(pid, ability=None, item=None, **sp):
+    return Combatant(pid, spread=SPSpread(**sp), alignment="Adamant", ability=ability, item=item)
+
+
+def _vs_incineroar(mine, moves, **kw):
+    """The duel against an Intimidate Incineroar set from the meta sets."""
+    out = mm.matchup_matrix([{"combatant": mine, "moves": moves}], REG, opponents=["incineroar"], **kw)
+    s = next(x for x in out["opponents"][0]["sets"] if x["ability"] == "Intimidate")
+    return s, s["vs"][0]
+
+
+def test_intimidate_lowers_physical_damage_and_can_be_switched_off():
+    garchomp = _mon("garchomp", ability="Rough Skin", atk=32, spe=32)
+    s, on = _vs_incineroar(garchomp, ["Earthquake"])
+    _, off = _vs_incineroar(garchomp, ["Earthquake"], entry_effects=False)
+    theirs = Combatant("incineroar", spread=SPSpread.from_dict(s["spread"]), alignment=s["alignment"],
+                       ability=s["ability"], item=s["item"])
+    dropped = calculate(Combatant("garchomp", spread=SPSpread(atk=32, spe=32), alignment="Adamant",
+                                  ability="Rough Skin", stages={"atk": -1}), theirs, "Earthquake", Field())
+    assert on["mine"][0]["pct_range"] == dropped["pct_range"] < off["mine"][0]["pct_range"]
+    assert any("Intimidate" in e and "Attack -1" in e for e in on["effects"]) and off["effects"] == []
+
+
+def test_intimidate_answers():
+    stages = lambda c: mm._entry_effects(c, _mon("incineroar", ability="Intimidate"))[0].stages
+    assert stages(_mon("kingambit", ability="Defiant")) == {"atk": 1}
+    assert stages(_mon("milotic", ability="Competitive")) == {"atk": -1, "spa": 2}
+    assert stages(_mon("milotic", ability="Competitive", item="White Herb")) == {"atk": 0, "spa": 2}
+    assert stages(_mon("metagross", ability="Clear Body")) == {}
+    assert stages(_mon("garchomp", ability="Rough Skin", item="Clear Amulet")) == {}
+    assert stages(_mon("mabosstiff", ability="Guard Dog")) == {"atk": 1}
+    assert stages(_mon("serperior", ability="Contrary")) == {"atk": 1}
+    mine, theirs, _, notes = mm._entry_effects(_mon("corviknight", ability="Mirror Armor"), _mon("incineroar", ability="Intimidate"))
+    assert mine.stages == {} and theirs.stages == {"atk": -1} and "bounced" in notes[0]
+    # and it works the other way round: your Intimidate into their Defiant
+    mine, theirs, _, _ = mm._entry_effects(_mon("incineroar", ability="Intimidate"), _mon("kingambit", ability="Defiant"))
+    assert theirs.stages == {"atk": 1} and mine.stages == {}
+
+
+def test_download_aura_unnerve_and_cloud_nine():
+    wall = Combatant("milotic", spread=SPSpread(hp=32, spd=32), alignment="Calm")     # Def lower than Sp. Def
+    mine, _, _, notes = mm._entry_effects(_mon("porygon-z", ability="Download"), wall)
+    assert mine.stages == {"atk": 1} and "Download" in notes[0]
+    _, _, flags, _ = mm._entry_effects(_mon("garchomp"), _mon("floette-eternal-mega", ability="Fairy Aura"))
+    assert flags == {"fairy_aura": True}
+    mine, theirs, _, notes = mm._entry_effects(_mon("heatran", ability="Flash Fire", item="Shuca Berry"),
+                                               _mon("tyranitar", ability="Unnerve"))
+    assert mine.item is None and "Shuca Berry" in notes[0]
+    sun = mm._duel(_mon("charizard-mega-y"), ["Heat Wave"], _mon("milotic", ability="Cloud Nine"), ["Surf"], False, False, False)
+    assert sun["weather"] == "none" and any("Cloud Nine" in e for e in sun["effects"])

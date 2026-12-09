@@ -86,6 +86,12 @@ function Detail({ opp, set, duel, member, onCalc }) {
           <span className="dim"> · calculated in {[duel.weather !== 'none' ? duel.weather : '', duel.terrain !== 'none' ? `${duel.terrain} terrain` : ''].filter(Boolean).join(' and ')}</span>
         )}
       </div>
+      {duel.effects?.length > 0 && (
+        <div className="small mx-effects">
+          <span className="ts-col-head">On switching in</span>
+          {duel.effects.map((e) => <span key={e} className="ts-chip">{e}</span>)}
+        </div>
+      )}
     </div>
   );
 }
@@ -124,7 +130,7 @@ export default function Matchups({ team, build, buildPanel, sendToCalc }) {
   const [scope, setScope] = useState('one');
   const [pool, setPool] = useState('20');
   const [oneId, setOneId] = useState('');
-  const [field, setField] = useState({ trick_room: false, my_tailwind: false, their_tailwind: false });
+  const [field, setField] = useState({ trick_room: false, my_tailwind: false, their_tailwind: false, entry_effects: true });
   const [data, setData] = useState(null);
   const [slots, setSlots] = useState([]);      // the builds the current result was run with
   const [busy, setBusy] = useState(false);
@@ -200,8 +206,9 @@ export default function Matchups({ team, build, buildPanel, sendToCalc }) {
             </label>
           )}
           <div className="row toggles">
-            {[['trick_room', 'Trick Room'], ['my_tailwind', 'Your Tailwind'], ['their_tailwind', 'Their Tailwind']].map(([k, label]) => (
-              <label key={k} className="toggle small"><input type="checkbox" checked={field[k]} onChange={() => toggle(k)} /> {label}</label>
+            {[['trick_room', 'Trick Room'], ['my_tailwind', 'Your Tailwind'], ['their_tailwind', 'Their Tailwind'],
+              ['entry_effects', 'Switch-in effects', 'Intimidate (and Defiant, Competitive, Clear Body and the rest that answer it), Download, Fairy and Dark Aura, Unnerve and Cloud Nine, applied as if both Pokémon had just come in']].map(([k, label, tip]) => (
+              <label key={k} className="toggle small" title={tip}><input type="checkbox" checked={field[k]} onChange={() => toggle(k)} /> {label}</label>
             ))}
           </div>
           <p className="dim small">
@@ -294,7 +301,7 @@ export default function Matchups({ team, build, buildPanel, sendToCalc }) {
                               return (
                                 <td key={i}>
                                   <button type="button" className={`mx-cell v-${d.verdict} ${openIdx === i ? 'open' : ''}`} onClick={() => flip(i)}
-                                    title={`${VERDICT[d.verdict][0]}: ${VERDICT[d.verdict][1]}\nYou: ${up ? `${up.move} ${up.pct_range[0]}–${up.pct_range[1]}%` : 'no damaging move'}\nIt: ${dn ? `${dn.move} ${dn.pct_range[0]}–${dn.pct_range[1]}%` : 'no damaging move'}\n${speedWord(d)} (${d.my_speed} vs ${d.their_speed})\nClick for every move`}>
+                                    title={`${VERDICT[d.verdict][0]}: ${VERDICT[d.verdict][1]}\nYou: ${up ? `${up.move} ${up.pct_range[0]}–${up.pct_range[1]}%` : 'no damaging move'}\nIt: ${dn ? `${dn.move} ${dn.pct_range[0]}–${dn.pct_range[1]}%` : 'no damaging move'}\n${speedWord(d)} (${d.my_speed} vs ${d.their_speed})${d.effects?.length ? `\n${d.effects.join('\n')}` : ''}\nClick for every move`}>
                                     <span><i className="mx-arrow">▲</i> {up ? koText(up) : '—'}</span>
                                     <span><i className="mx-arrow">▼</i> {dn ? koText(dn) : '—'}</span>
                                     <span className="mx-spd">{d.first === 'you' ? 'faster' : d.first === 'them' ? 'slower' : 'speed tie'}</span>
@@ -328,7 +335,8 @@ export default function Matchups({ team, build, buildPanel, sendToCalc }) {
             Each pairing is read as a one-on-one trade: whoever needs fewer hits wins it, and Speed decides when the hits are equal.
             A KO in n hits counts once its chance reaches 50%. ▲ is your best move into it, ▼ its best move into you.
             Not counted: partners, Protect, switching, critical hits, secondary effects and accuracy. Spread moves include the doubles reduction,
-            and a weather or terrain set by either Pokémon's ability is assumed to be up.
+            and a weather or terrain set by either Pokémon's ability is assumed to be up. With "Switch-in effects" on, Intimidate, Download,
+            the auras, Unnerve and Cloud Nine are applied as if both had just come in; the detail view lists what was applied.
           </p>
         </section>
       )}
