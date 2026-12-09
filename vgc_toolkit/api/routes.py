@@ -13,7 +13,7 @@ import os
 from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel, Field, model_validator
 
-from vgc_toolkit.core import (team_preview, damage, dataio,
+from vgc_toolkit.core import (team_preview, damage, dataio, matchup_matrix,
                                matchup, practice, speed, stats, teams, playbook, weakness)
 
 router = APIRouter(prefix="/api")
@@ -439,6 +439,34 @@ def matchup_threats_team(req: TeamThreatScanRequest):
             regulation=req.regulation, top_n=req.top_n,
             practical=req.practical, use_meta_sets=req.use_meta_sets,
             meta_only=req.meta_only)
+    except KeyError as e:
+        raise HTTPException(status_code=404, detail=str(e))
+
+
+class MatrixMember(BaseModel):
+    pokemon: CombatantIn
+    moves: list[str] = Field(default_factory=list, max_length=4)
+
+
+class MatchupMatrixRequest(BaseModel):
+    team: list[MatrixMember] = Field(..., min_length=1, max_length=6)
+    top_n: int = Field(20, ge=1, le=40)
+    opponents: list[str] | None = Field(None, max_length=40)
+    trick_room: bool = False
+    my_tailwind: bool = False
+    their_tailwind: bool = False
+    regulation: str = dataio.DEFAULT_REGULATION
+
+
+@router.post("/matchup/matrix")
+def matchup_matrix_route(req: MatchupMatrixRequest):
+    """Your Pokemon against the common sets of the most used Pokemon, every
+    damaging move both ways with both spreads, plus speed and a trade verdict."""
+    try:
+        return matchup_matrix.matchup_matrix(
+            [{"combatant": m.pokemon.to_combatant(), "moves": [x for x in m.moves if x]} for m in req.team],
+            regulation=req.regulation, top_n=req.top_n, opponents=req.opponents or None,
+            trick_room=req.trick_room, my_tailwind=req.my_tailwind, their_tailwind=req.their_tailwind)
     except KeyError as e:
         raise HTTPException(status_code=404, detail=str(e))
 

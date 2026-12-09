@@ -5,6 +5,7 @@ import {
   MoveSelect, PokemonPicker, Sprite, StatPointsEditor, TypeChip, AbilityNote, abilityTitle,
   useFullMon, useLearnset, ItemPicker, ItemIcon, DamageBar, MovePill,
 } from './shared.jsx';
+import Matchups from './Matchups.jsx';
 
 const DEF_SPEED_LABELS = {
   outspeeds_even_uninvested: ['Outspeeds (even 0 SP)', 'speed-bad'],
@@ -156,7 +157,7 @@ export default function ThreatScan({ team, sendToCalc }) {
     : metaStale ? `This ladder data is from Regulation ${metaReg}, ${metaLag} regulations behind ${regulation}; refresh it`
     : metaLag === 1 ? `Ladder data is from Regulation ${metaReg}, the newest published; ${regulation} stats will exist once its ladder has run`
     : undefined;
-  const [mode, setMode] = useState('threats');
+  const [mode, setMode] = useState('matchups');
   const [build, setBuild] = useState(emptyBuild);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
@@ -285,14 +286,20 @@ export default function ThreatScan({ team, sendToCalc }) {
   return (
     <div className="page">
       <div className="segmented mode-switch">
-        {[['threats', 'Threats to me'], ['offense', 'Who I threaten'],
+        {[['matchups', 'Matchups'], ['threats', 'Threats to me'], ['offense', 'Who I threaten'],
           ['survive', 'Survival calc']].map(([v, label]) => (
           <button key={v} className={mode === v ? 'on' : ''}
             onClick={() => setMode(v)}>{label}</button>
         ))}
       </div>
 
-      <div className="calc-grid">
+      {mode === 'matchups' && (
+        <Matchups team={team} build={build} sendToCalc={sendToCalc}
+          buildPanel={<BuildPanel build={build} setBuild={setBuild} team={team} title="Your Pokémon"
+            note="Used when the scan is set to This Pokémon. Its moves and spread are what gets calculated." />} />
+      )}
+
+      {mode !== 'matchups' && <div className="calc-grid">
         <BuildPanel build={build} setBuild={setBuild} team={team}
           title={mode === 'offense' ? 'Your attacker' : 'Your build'}
           note={mode === 'survive'
@@ -479,7 +486,7 @@ export default function ThreatScan({ team, sendToCalc }) {
             </>
           )}
         </section>
-      </div>
+      </div>}
 
       {error && <div className="errors banner">{error}</div>}
 

@@ -52,7 +52,7 @@ const savedMode = (v) => (v === 'light' || v === 'daylight' ? 'light' : 'dark');
 const HEROES = {
   builder: ['Build', 'Team Builder', 'Assemble your six, check legality, and get the playbook check and weakness review as you go.'],
   damage: ['Calculate', 'Damage Calc', 'Exact Champions damage rolls with SP spreads, abilities, items, weather and terrain.'],
-  threats: ['Scout', 'Threat Scan', 'Every popular ladder set against your team: who threatens whom, and how hard.'],
+  threats: ['Scout', 'Threat Scan', "Your Pokémon against the format's most used sets: every move both ways, speed, and who wins the trade."],
   preview: ['Plan', 'Team Preview', 'See their six, choose your four and your lead, with the reasons behind each choice.'],
   battle: ['Practice', 'Battle', 'Play your team against the bot on the real Showdown engine, with a turn read every turn.'],
   replays: ['Review', 'Replays', 'Paste your Showdown replay links: your record, picks, leads, matchups and move usage, worked out for you.'],
